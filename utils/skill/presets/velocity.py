@@ -533,7 +533,7 @@ VELOCITY_SKILLS = {
         "icon": "velocity",
         "cooldown": 8,
         "cost": 60,
-        "trigger": {"style": "Pace", "last_corner": True},
+        "trigger": {"style": "Pace", "last_corner": True, "position_group": "front"},
         "target": {"scope": "self", "limit": 1},
         "effects": [
             {"type": "cap_floor", "value": 5, "duration": "this_roll"},
