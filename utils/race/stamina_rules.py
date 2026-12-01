@@ -9,6 +9,9 @@ from utils.race.race_lane import get_lane_stamina_base_cost, get_lane_stamina_co
 
 SUNNY_STAMINA_COST = 10
 DRAFTING_STAMINA_FACTOR = 0.90
+GUT_PACK_LANE_STAMINA_REDUCTION_PERCENT = 2
+GUT_BLOCKED_BONUS_PER_GUT = 3
+GUT_BLOCKED_MAX_COUNT = 2
 
 
 @dataclass(frozen=True)
@@ -29,6 +32,7 @@ def calculate_roll_stamina_cost(
     is_sunny: bool,
     has_drafting_bonus: bool,
     turn: int | None = None,
+    gut_lane_reduction_percent: float = 0.0,
 ) -> RollStaminaCost:
     """Return the single authoritative stamina formula for a race roll.
 
@@ -51,6 +55,10 @@ def calculate_roll_stamina_cost(
         configured_multiplier = effect.get("stamina_multiplier", 1.0)
         multiplier = float(1.0 if configured_multiplier is None else configured_multiplier)
         lane_cost = int(round(base_lane_cost * multiplier))
+        if gut_lane_reduction_percent > 0:
+            lane_cost = int(
+                round(lane_cost * (1 - min(100.0, gut_lane_reduction_percent) / 100))
+            )
 
     total = lane_cost + path_cost + weather_cost
     if uses_lane_system and has_drafting_bonus:

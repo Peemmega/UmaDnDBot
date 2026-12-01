@@ -25,8 +25,8 @@ class RaceVelocityBonusTests(unittest.TestCase):
             self.assertEqual(player["race_velocity_bonus"], expected)
 
     def test_adept_skills_choose_effect_for_phase_and_ai(self):
-        for skill_id, path_type, amount, flat in (("vel_023", 2, 6, 10), ("vel_024", 1, 3, 20),
-                                                  ("vel_001", 2, 6, 30), ("vel_007", 1, 3, 40)):
+        for skill_id, path_type, amount, flat in (("vel_023", 2, 3, 20), ("vel_024", 1, 3, 20),
+                                                  ("vel_001", 2, 5, 20), ("vel_007", 1, 5, 20)):
             for turn in (1, 4, 7, 10):
                 with self.subTest(skill=skill_id, turn=turn):
                     player = {"style": "Pace", "score": 0, "wit_mana": 200,
@@ -50,15 +50,15 @@ class RaceVelocityBonusTests(unittest.TestCase):
             "style": "Pace", "score": 0, "wit_mana": 200,
             "skills": {1: "vel_033"}, "skill_cooldowns": {},
             "race_profile": {"stamina": 1, "gut": 0},
-            "stamina_stat": 1, "max_stamina": 900, "stamina_left": 50,
-            "turn_stamina_before_roll": 50, "current_lane": 2,
+            "stamina_stat": 1, "max_stamina": 900, "stamina_left": 900,
+            "turn_stamina_before_roll": 900, "current_lane": 2,
         }
         game = {"turn": 4, "max_turn": 12, "path": [1] * 12, "players": {"runner": player}}
         with patch.object(manager, "get_game", return_value=game):
             self.assertTrue(manager.execute_skill_core(1, "runner", "vel_033")[0])
-            self.assertEqual(player["race_velocity_bonus"], 3)
+            self.assertEqual(player["race_velocity_bonus"], 4)
             self.assertTrue(manager.execute_skill_core(1, "runner", "vel_033", ignore_cooldown=True)[0])
-        self.assertEqual(player["race_velocity_bonus"], 6)
+        self.assertEqual(player["race_velocity_bonus"], 8)
 
         totals = []
         for consume in (True, False, False):
@@ -68,7 +68,7 @@ class RaceVelocityBonusTests(unittest.TestCase):
                 path_effect={}, score_map={"runner": 0}, consume_stamina=consume,
             )
             totals.append(result["total"])
-            self.assertIn("+6RACE", result["bonus_display"])
+            self.assertIn("+8RACE", result["bonus_display"])
         self.assertEqual(totals[0], totals[1])
         self.assertEqual(totals[1], totals[2])
         player["race_velocity_bonus"] = 0
@@ -77,7 +77,7 @@ class RaceVelocityBonusTests(unittest.TestCase):
             game=game, user_id="runner", game_player=player, result=result,
             path_effect={}, score_map={"runner": 0}, consume_stamina=False,
         )
-        self.assertEqual(totals[0] - result["total"], 6)
+        self.assertEqual(totals[0] - result["total"], 8)
 
 
 if __name__ == "__main__":

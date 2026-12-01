@@ -25,27 +25,11 @@ class GutBonusTests(unittest.TestCase):
             after_advance=lambda: None,
         )
 
-    def test_carry_halves_each_turn_without_going_below_base(self):
+    def test_base_bonus_is_one_per_gut_and_pack_no_longer_adds(self):
         first = self.roll(2)
-        self.assertEqual(first["gut_bonus"], 30)
-        self.assertEqual(first["total"], 44)
-        self.player["gut_bonus_current"] = first["gut_bonus"]
-        self.advance()
-        second = self.roll(0, "White")
-        self.assertEqual(second["gut_bonus"], 15)
-        self.player["gut_bonus_current"] = second["gut_bonus"]
-        self.advance()
-        third = self.roll(0, "White")
-        self.assertEqual(third["gut_carried_bonus"], 7)
-        self.assertEqual(third["gut_bonus"], 10)
-
-    def test_new_pack_bonus_replaces_smaller_carry(self):
-        self.player["gut_bonus_carried"] = 15
-        result = self.roll(1)
-        self.assertEqual(result["gut_bonus"], 20)
-        self.player["gut_bonus_current"] = result["gut_bonus"]
-        self.advance()
-        self.assertEqual(self.player["gut_bonus_carried"], 10)
+        self.assertEqual(first["gut_bonus"], 5)
+        self.assertEqual(first["total"], 19)
+        self.assertEqual(self.roll(0, "White")["gut_bonus"], 5)
 
     def test_repeated_rolls_do_not_halve_or_mutate_carry(self):
         self.player["gut_bonus_carried"] = 15
@@ -66,9 +50,9 @@ class GutBonusTests(unittest.TestCase):
             score_map={"runner": 0, "other": 5}, turn=5, max_turn=8,
             player_map={"runner": self.player, "other": other},
         )
-        self.assertEqual(result["gut_base_bonus"], 10)
-        self.assertEqual(result["gut_pack_bonus"], 10)
-        self.assertEqual(result["gut_bonus"], 20)
+        self.assertEqual(result["gut_base_bonus"], 5)
+        self.assertEqual(result["gut_pack_bonus"], 0)
+        self.assertEqual(result["gut_bonus"], 5)
 
     def test_wit_reroll_attempts_do_not_consume_carry(self):
         self.player["gut_bonus_carried"] = 15
@@ -81,6 +65,79 @@ class GutBonusTests(unittest.TestCase):
         self.assertEqual(result["gut_bonus"], 15)
         self.assertEqual(self.player["gut_bonus_carried"], 15)
         self.assertEqual(self.player["gut_bonus_current"], 15)
+
+    def test_speed_raises_dice_minimum_per_point(self):
+        stats = {"speed": 3, "stamina": 1, "power": 1, "gut": 1}
+        player = {"style": "Pace", "score": 0, "current_max_speed": 20}
+        seen = []
+
+        def fake_randint(low, high):
+            seen.append(low)
+            return high
+
+        with patch("utils.race.race_dice.random.randint", side_effect=fake_randint):
+            roll_by_rule({"d": 1}, stats, player, {"phase": 1})
+            stats["speed"] = 1
+            roll_by_rule({"d": 1}, stats, player, {"phase": 1})
+        self.assertEqual(seen[0] - seen[1], 2)
+
+    def test_pack_reduces_lane_stamina_by_two_percent_per_gut(self):
+        from utils.race.stamina_rules import calculate_roll_stamina_cost
+
+        player = {"current_lane": 2}
+        base = calculate_roll_stamina_cost(
+            player, {}, uses_lane_system=True, is_sunny=False, has_drafting_bonus=False, turn=5
+        ).lane_cost
+        reduced = calculate_roll_stamina_cost(
+            player, {}, uses_lane_system=True, is_sunny=False, has_drafting_bonus=False,
+            turn=5, gut_lane_reduction_percent=10,
+        ).lane_cost
+        self.assertEqual(reduced, round(base * 0.9))
+
+    def _blocked_bonus(self, blockers, turn, carried=0):
+        from utils.game import manager
+
+        players = {"runner": {"score": 0, "current_lane": 2, "style": "Pace",
+                              "race_profile": {"gut": 5, "power": 0, "stamina": 1},
+                              "max_stamina": 900, "stamina_left": 900,
+                              "turn_stamina_before_roll": 900}}
+        for index in range(blockers):
+            players[f"b{index}"] = {"score": 10 + index, "current_lane": 2}
+        game = {"turn": turn, "max_turn": 8, "path": [1] * 8, "players": players}
+        dice_gut = max(5, carried) if turn >= 5 else 0
+        result = {"total": 100 + dice_gut, "bonus_display": "-", "gut_base_bonus": 5 if turn >= 5 else 0,
+                  "gut_carried_bonus": carried, "gut_bonus": dice_gut}
+        manager.apply_lane_tactics_to_result(
+            game=game, user_id="runner", game_player=players["runner"], result=result,
+            path_effect={}, score_map={k: v["score"] for k, v in players.items()},
+            consume_stamina=False,
+        )
+        return result["gut_bonus"], result["blocked_count"], result["total"]
+
+    def test_blocked_runners_award_three_per_gut_up_to_two(self):
+        # Gut bonus = base 5 + 15 per blocked runner (max 2); total starts at 100 + dice gut 5.
+        self.assertEqual(self._blocked_bonus(1, 5)[:2], (20, 1))
+        self.assertEqual(self._blocked_bonus(2, 5)[:2], (35, 2))
+        self.assertEqual(self._blocked_bonus(3, 5)[:2], (35, 3))
+        self.assertEqual(self._blocked_bonus(2, 1)[:2], (0, 2))
+
+    def test_blocked_bonus_adds_only_the_difference_to_dice_gut(self):
+        _, _, none = self._blocked_bonus(0, 5)
+        _, _, two = self._blocked_bonus(2, 5)
+        self.assertGreater(two, none)
+
+    def test_carried_bonus_wins_when_larger_than_new_blocked_bonus(self):
+        self.assertEqual(self._blocked_bonus(1, 5, carried=40)[0], 40)
+        self.assertEqual(self._blocked_bonus(2, 5, carried=10)[0], 35)
+
+    def test_blocked_bonus_carries_half_and_never_below_base(self):
+        self.player["gut_bonus_current"] = 35
+        self.advance()
+        self.assertEqual(self.player["gut_bonus_carried"], 17)
+        self.assertEqual(self.roll(0, "White")["gut_bonus"], 17)
+        self.player["gut_bonus_current"] = 6
+        self.advance()
+        self.assertEqual(self.roll(0, "White")["gut_bonus"], 5)
 
 
 if __name__ == "__main__":

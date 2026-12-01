@@ -1,27 +1,23 @@
 MAX_SPEED_PHASE = {
     "Front": {
         "start": 16,
-        "mid": 21,
+        "mid": 22,
         "late": 22,
-        "last_spurt": 23,
     },
     "Pace": {
         "start": 16,
-        "mid": 19,
-        "late": 21,
-        "last_spurt": 24,
+        "mid": 20,
+        "late": 24,
     },
     "Late": {
         "start": 14,
         "mid": 18,
-        "late": 23,
-        "last_spurt": 23,
+        "late": 24,
     },
     "End": {
         "start": 14,
         "mid": 18,
-        "late": 20,
-        "last_spurt": 25,
+        "late": 26,
     },
 }
 

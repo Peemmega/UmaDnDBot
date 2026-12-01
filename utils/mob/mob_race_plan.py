@@ -79,7 +79,7 @@ def _projected_speed(game, player, turn):
     speed =float(player.get("current_max_speed", 20) or 20)
     for future_turn in range(int(game.get("turn", 1)) + 1, turn + 1):
         phase = get_phase_from_turn(future_turn, int(game.get("max_turn", 1)))
-        phase_key = "last_spurt" if phase == 4 else "late" if phase == 3 else "mid"
+        phase_key = "late" if phase >= 3 else "mid"
         limit = MAX_SPEED_PHASE[style][phase_key] + float(stats.get("effective_speed", race_stats.get("speed", 0))) + float(player.get("zone_speed_cap_bonus", 0) or 0)
         speed = min(limit, speed + (ACCELERATION_BASE + ACCELERATION_SCALE[style][phase - 1] * power) * aptitude)
     return speed
@@ -149,7 +149,7 @@ def _action_value(game, player, turn, rule, effects, zone, stamina_by_turn=None)
     power = (player.get("race_profile") or {}).get("power", 1)
     stats = player.get("effective_race_stats") or {}
     race_stats = player.get("race_profile") or {}
-    phase_key = "last_spurt" if phase == 4 else "late" if phase == 3 else "mid"
+    phase_key = "late" if phase >= 3 else "mid"
     speed_limit = MAX_SPEED_PHASE[style][phase_key] + float(stats.get("effective_speed", race_stats.get("speed", 0))) + float(player.get("zone_speed_cap_bonus", 0) or 0) + (zone["race_speed"] if zone else 0)
     acceleration = min(max(0, speed_limit - speed), ACCELERATION_BASE + ACCELERATION_SCALE[style][phase - 1] * float(power) * acceleration_power_factor(game) * accel) if accel else 0
     if turn == game.get("turn") and player.get("current_lane") in (game.get("wet_lanes") or []):

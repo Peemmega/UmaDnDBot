@@ -5,10 +5,10 @@ from utils.dice.dice_presets import MAX_SPEED_PHASE
 from utils.race.race_weather import is_wet_lane
 
 ACCELERATION_SCALE = {
-    "Front": (0.12, 0.1, 0.08, 0.08),
+    "Front": (0.12, 0.1, 0.09, 0.09),
     "Pace": (0.10, 0.10, 0.10, 0.10),
-    "Late": (0.08, 0.08, 0.12, 0.1),
-    "End": (0.08, 0.08, 0.11, 0.11),
+    "Late": (0.08, 0.08, 0.14, 0.1),
+    "End": (0.07, 0.08, 0.12, 0.13),
 }
 
 ACCELERATION_BASE = 0.8
@@ -41,9 +41,7 @@ def incrase_speed_by_acceleration(game, player: dict, multiple):
     style_rule = MAX_SPEED_PHASE[style]
     scale_up = ACCELERATION_SCALE[style][phase - 1]
 
-    if phase == 4:
-        speed_cap_base = style_rule["last_spurt"]
-    elif phase == 3:
+    if phase >= 3:
         speed_cap_base = style_rule["late"]
     else:
         speed_cap_base = style_rule["mid"]

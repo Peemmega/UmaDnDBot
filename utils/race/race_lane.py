@@ -8,6 +8,7 @@ LANE_MAX = 6
 LANE_DRAFT_FACTOR = 0.90
 LANE_BLOCK_PENALTY_STEP = 0.10
 LANE_BLOCK_PENALTY_CAP = 0.20
+LANE_BLOCK_POWER_FLOOR = 0.05
 LANE_STAMINA_BASE_COSTS = {
     1: 90,
     2: 100,
@@ -90,7 +91,9 @@ def calculate_lane_block_penalty(
 
     raw_blocking_penalty = blocked_count * LANE_BLOCK_PENALTY_STEP
     power_reduction = max(0.0, float(power_stat) / 100.0)
-    power_adjusted_penalty = max(0.0, raw_blocking_penalty - power_reduction)
+    # Power alone can never cut a Blocked penalty below the floor.
+    power_floor = min(raw_blocking_penalty, LANE_BLOCK_POWER_FLOOR)
+    power_adjusted_penalty = max(power_floor, raw_blocking_penalty - power_reduction)
     reduced_penalty = max(0.0, power_adjusted_penalty - max(0, block_reduction_levels) * 0.10)
     blocking_penalty = min(LANE_BLOCK_PENALTY_CAP, reduced_penalty)
     final_score = int(round(int(base_score or 0) * (1 - blocking_penalty)))

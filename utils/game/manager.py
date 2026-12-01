@@ -46,7 +46,13 @@ from utils.race.runtime_stamina import (
     set_runtime_stamina,
     sync_runtime_stamina,
 )
-from utils.race.stamina_rules import calculate_roll_stamina_cost
+from utils.display_helpers import get_stat_icon
+from utils.race.stamina_rules import (
+    GUT_BLOCKED_BONUS_PER_GUT,
+    GUT_BLOCKED_MAX_COUNT,
+    GUT_PACK_LANE_STAMINA_REDUCTION_PERCENT,
+    calculate_roll_stamina_cost,
+)
 from utils.game_config import STAMINA_PENALTY_BASE_PERCENT, STAMINA_PENALTY_GUTS_REDUCTION
 from utils.race.result_display import (
     format_bonus_display,
@@ -234,6 +240,8 @@ def apply_lane_tactics_to_result(
     blocked_count = 0
     blocked_runner_ids: list[str] = []
     blocking_penalty = 0.0
+    gut_blocked_bonus = 0
+    gut_extra_applied = 0
     drafting_active = False
     lane_cost = 0
     path_stamina_cost = 0
@@ -279,8 +287,43 @@ def apply_lane_tactics_to_result(
         ]
         blocking_penalty = float(block_info["blocking_penalty"])
         final_total = int(block_info["final_score"])
+        # Gut: Phase 3-4, +3 x Gut per runner our score blocked into (max 2).
+        if (
+            get_phase_from_turn(
+                int(game.get("turn", 1) or 1), int(game.get("max_turn", 1) or 1)
+            )
+            >= 3
+        ):
+            gut_blocked_bonus = (
+                min(blocked_count, GUT_BLOCKED_MAX_COUNT)
+                * GUT_BLOCKED_BONUS_PER_GUT
+                * int(race_profile.get("gut", 0) or 0)
+            )
+            # Like the carried bonus, the Blocked bonus replaces a smaller
+            # one: Gut = max(base + blocked, carried). The dice already
+            # included max(base, carried), so only the difference is added.
+            gut_base = int(result.get("gut_base_bonus", 0) or 0)
+            gut_carried = int(result.get("gut_carried_bonus", 0) or 0)
+            dice_gut = int(result.get("gut_bonus", 0) or 0)
+            effective_gut = max(gut_base + gut_blocked_bonus, gut_carried)
+            gut_extra_applied = max(0, effective_gut - dice_gut)
+            final_total += gut_extra_applied
+            result["gut_bonus"] = max(dice_gut, effective_gut)
         drafting_active = has_drafting_bonus(temp_player, working_players)
         temp_player["score"] = int(temp_player.get("score", 0)) + final_total
+
+    # Gut: while in the pack during Phase 3-4, lane stamina cost drops 2% per Gut.
+    gut_lane_reduction_percent = 0.0
+    if (
+        result.get("distance_color") == "Gold"
+        and get_phase_from_turn(
+            int(game.get("turn", 1) or 1), int(game.get("max_turn", 1) or 1)
+        )
+        >= 3
+    ):
+        gut_lane_reduction_percent = GUT_PACK_LANE_STAMINA_REDUCTION_PERCENT * int(
+            race_profile.get("gut", 0) or 0
+        )
 
     stamina_cost = calculate_roll_stamina_cost(
         game_player,
@@ -289,6 +332,7 @@ def apply_lane_tactics_to_result(
         is_sunny=is_sunny(game),
         has_drafting_bonus=drafting_active,
         turn=game.get("turn"),
+        gut_lane_reduction_percent=gut_lane_reduction_percent,
     )
     lane_cost = stamina_cost.lane_cost
     path_stamina_cost = stamina_cost.path_cost
@@ -320,6 +364,8 @@ def apply_lane_tactics_to_result(
     if blocking_penalty > 0:
         block_bonus = f"-{int(blocking_penalty * 100)}%BLOCK"
         append_bonus(block_bonus)
+    if gut_extra_applied > 0:
+        append_bonus(f"+{gut_extra_applied}{get_stat_icon('GUT')}")
     if drafting_active:
         append_bonus("DRAFT", include_in_preview=False)
     if weather_stamina_cost:
@@ -333,6 +379,7 @@ def apply_lane_tactics_to_result(
     result["race_velocity_bonus"] = race_bonus
     result["total"] = final_total
     result["total_display"] = str(final_total)
+    result["gut_blocked_bonus"] = gut_blocked_bonus
     result["blocked_count"] = blocked_count
     result["blocked_runner_ids"] = blocked_runner_ids
     result["blocking_penalty"] = blocking_penalty
@@ -1564,7 +1611,8 @@ def use_rush(channel_id: int, user_id: int):
         snapshot["current_stamina"] - rush_cost,
     )
 
-    move_forward = 20
+    # Rush distance scales with the runner's current speed.
+    move_forward = max(1, int(round(float(player.get("current_max_speed", 0) or 0))))
     player["score"] += move_forward
     player["used_rush"] = True
     player["action_locked"] = True

@@ -10,6 +10,9 @@ from utils.race.rank_display import (
     get_player_lane,
 )
 
+# Speed raises the dice minimum by this much per Speed point.
+SPEED_DICE_FLOOR_PER_POINT = 1
+
 
 def _lane_match(
     player_id, other_id, player_map: dict | None, tolerance: int = 1
@@ -178,6 +181,7 @@ def roll_by_rule(
         math.floor(max_dice_value * 0.25)
         + path_effect.get("extra_floor_from_wit", 0)
         + extra_floor
+        + int(player_stats.get("speed", 1) or 0) * SPEED_DICE_FLOOR_PER_POINT
     )
 
     max_dice_value = max(max_dice_value, roll_min)
@@ -202,19 +206,15 @@ def roll_by_rule(
     effective_stats = game_player.get("effective_race_stats") or {}
     distance_percent = int(effective_stats.get("distance_percent", 0))
 
-    nearby_count = min(context.get("nearby_count", 0), 2)
     gut_scale = player_stats.get("gut", 1)
     gut_base_bonus = 0
+    # Kept for result compatibility; the Blocked-runner Gut bonus is applied
+    # in manager.apply_lane_tactics_to_result where blocked_count is known.
     gut_pack_bonus = 0
     gut_carried_bonus = 0
 
     if context.get("phase", 1) >= 3:
-        gut_base_bonus = gut_scale * 2
-        gut_pack_bonus = (
-            nearby_count * gut_scale * 2
-            if context.get("distance_color") == "Gold"
-            else 0
-        )
+        gut_base_bonus = gut_scale * 1
         gut_carried_bonus = max(0, int(game_player.get("gut_bonus_carried", 0) or 0))
 
     total_gut_bonus = max(gut_base_bonus + gut_pack_bonus, gut_carried_bonus)

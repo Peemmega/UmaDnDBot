@@ -1269,8 +1269,8 @@ def _increase_web_timing_speed(player: dict, finish_distance: int) -> None:
         "Early": "mid",
         "Middle": "mid",
         "Final Corner": "late",
-        "Final Straight": "last_spurt",
-        "Finished": "last_spurt",
+        "Final Straight": "late",
+        "Finished": "late",
     }.get(phase, "mid")
     race_profile = player.get("race_profile") or {}
     effective_stats = player.get("effective_race_stats") or {}
