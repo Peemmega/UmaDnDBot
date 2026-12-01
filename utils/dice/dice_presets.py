@@ -21,6 +21,15 @@ MAX_SPEED_PHASE = {
     },
 }
 
+# Each Speed point raises the starting current speed by this much.
+SPEED_START_BONUS_PER_POINT = 1
+
+
+def get_start_speed(style: str, speed_stat: int | float = 0) -> int:
+    """Starting current speed: the style's base plus the Speed stat bonus."""
+    return MAX_SPEED_PHASE[style]["start"] + int(speed_stat or 0) * SPEED_START_BONUS_PER_POINT
+
+
 DICE_PRESET = {
     "Front": {
         "White": {

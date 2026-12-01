@@ -85,7 +85,7 @@ from utils.skill.skill_effect_registry import (
     apply_registered_skill_effects,
 )
 from utils.skill.skill_manager import describe_effect
-from utils.dice.dice_presets import MAX_SPEED_PHASE
+from utils.dice.dice_presets import MAX_SPEED_PHASE, get_start_speed
 from utils.in_game_manager import incrase_speed_by_acceleration
 
 from utils.icon_presets import Status_Icon_Type, ICONS
@@ -1176,7 +1176,9 @@ def start_game(channel_id: int):
 
         refresh_player_race_aptitudes(player, game)
 
-        player["current_max_speed"] = MAX_SPEED_PHASE[player["style"]]["start"]
+        player["current_max_speed"] = get_start_speed(
+            player["style"], player["race_profile"].get("speed", 0)
+        )
         player["wit_mana"] = 100 + (player["race_profile"]["wit"] * 10)
 
     activate_passive_skills(channel_id)

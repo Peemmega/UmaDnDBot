@@ -10,9 +10,6 @@ from utils.race.rank_display import (
     get_player_lane,
 )
 
-# Speed raises the dice minimum by this much per Speed point.
-SPEED_DICE_FLOOR_PER_POINT = 1
-
 
 def _lane_match(
     player_id, other_id, player_map: dict | None, tolerance: int = 1
@@ -181,7 +178,6 @@ def roll_by_rule(
         math.floor(max_dice_value * 0.25)
         + path_effect.get("extra_floor_from_wit", 0)
         + extra_floor
-        + int(player_stats.get("speed", 1) or 0) * SPEED_DICE_FLOOR_PER_POINT
     )
 
     max_dice_value = max(max_dice_value, roll_min)

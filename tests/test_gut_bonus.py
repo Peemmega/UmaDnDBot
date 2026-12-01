@@ -66,20 +66,22 @@ class GutBonusTests(unittest.TestCase):
         self.assertEqual(self.player["gut_bonus_carried"], 15)
         self.assertEqual(self.player["gut_bonus_current"], 15)
 
-    def test_speed_raises_dice_minimum_per_point(self):
-        stats = {"speed": 3, "stamina": 1, "power": 1, "gut": 1}
-        player = {"style": "Pace", "score": 0, "current_max_speed": 20}
+    def test_speed_raises_starting_speed_not_dice_minimum(self):
+        from utils.dice.dice_presets import MAX_SPEED_PHASE, get_start_speed
+
+        self.assertEqual(get_start_speed("Pace", 0), MAX_SPEED_PHASE["Pace"]["start"])
+        self.assertEqual(get_start_speed("Pace", 5), MAX_SPEED_PHASE["Pace"]["start"] + 5)
         seen = []
 
         def fake_randint(low, high):
             seen.append(low)
             return high
 
+        player = {"style": "Pace", "score": 0, "current_max_speed": 20}
         with patch("utils.race.race_dice.random.randint", side_effect=fake_randint):
-            roll_by_rule({"d": 1}, stats, player, {"phase": 1})
-            stats["speed"] = 1
-            roll_by_rule({"d": 1}, stats, player, {"phase": 1})
-        self.assertEqual(seen[0] - seen[1], 2)
+            roll_by_rule({"d": 1}, {"speed": 3, "gut": 1}, player, {"phase": 1})
+            roll_by_rule({"d": 1}, {"speed": 1, "gut": 1}, player, {"phase": 1})
+        self.assertEqual(seen[0], seen[1])
 
     def test_pack_reduces_lane_stamina_by_two_percent_per_gut(self):
         from utils.race.stamina_rules import calculate_roll_stamina_cost
