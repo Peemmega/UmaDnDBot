@@ -4,6 +4,7 @@ from utils.zone.zone_preset import (
     DEFAULT_ZONE_IMAGE, 
     ZONE_POINT_COST, 
     ZONE_FIELDS,
+    ZONE_MAX_PER_FIELD,
     ZONE_VALUE,
     normalize_zone_build,
 )
@@ -67,6 +68,9 @@ def upgrade_zone_stat(user_id: int, field: str, amount: int = 1) -> tuple[bool, 
 
     if left < cost:
         return False, f"Zone point ไม่พอ (ต้องใช้ {cost})"
+
+    if int(build.get(field, 0)) + amount > ZONE_MAX_PER_FIELD:
+        return False, f"เลือกรายการนี้ได้ไม่เกิน {ZONE_MAX_PER_FIELD} ครั้ง"
 
     build[field] = int(build.get(field, 0)) + amount
     set_player_zone_build(user_id, build)

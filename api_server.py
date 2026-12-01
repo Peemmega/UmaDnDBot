@@ -69,7 +69,7 @@ from utils.database import (
 from pydantic import BaseModel, Field
 from fastapi.middleware.cors import CORSMiddleware
 from PIL import Image, ImageOps, UnidentifiedImageError
-from utils.zone.zone_preset import ZONE_POINT_COST, normalize_zone_build
+from utils.zone.zone_preset import ZONE_MAX_PER_FIELD, ZONE_POINT_COST, normalize_zone_build
 from utils.game_config import (
     AUTO_TURN_SKIP_COOLDOWN_SECONDS,
     MAX_APTITUDE_LEVEL,
@@ -1927,6 +1927,13 @@ def api_update_player_zone(payload: ZoneUpdatePayload):
         key: max(0, int(value))
         for key, value in normalize_zone_build(payload.build).items()
     }
+
+    over_limit = [key for key, value in safe_build.items() if value > ZONE_MAX_PER_FIELD]
+    if over_limit:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Each zone item can be picked at most {ZONE_MAX_PER_FIELD} times: {', '.join(over_limit)}",
+        )
 
     used_points = calc_zone_used(safe_build)
 

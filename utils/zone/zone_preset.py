@@ -30,6 +30,9 @@ ZONE_POINT_COST = {
     "reduce_block_penalty": 1,
 }
 
+# Each Zone item can be picked at most this many times.
+ZONE_MAX_PER_FIELD = 3
+
 ZONE_VALUE = {
     "flat": 20,
     "add_dkh": 1,

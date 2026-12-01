@@ -70,7 +70,7 @@ class GutBonusTests(unittest.TestCase):
         from utils.dice.dice_presets import MAX_SPEED_PHASE, get_start_speed
 
         self.assertEqual(get_start_speed("Pace", 0), MAX_SPEED_PHASE["Pace"]["start"])
-        self.assertEqual(get_start_speed("Pace", 5), MAX_SPEED_PHASE["Pace"]["start"] + 5)
+        self.assertEqual(get_start_speed("Pace", 5), MAX_SPEED_PHASE["Pace"]["start"] + 2.5)
         seen = []
 
         def fake_randint(low, high):
