@@ -257,10 +257,8 @@ def apply_lane_tactics_to_result(
         )
 
     race_profile = game_player.get("race_profile") or {}
-    effective_stats = game_player.get("effective_race_stats") or {}
-    power_stat = int(
-        effective_stats.get("effective_power", race_profile.get("power", 0)) or 0
-    )
+    # Track aptitude only boosts acceleration; block reduction uses base Power.
+    power_stat = int(race_profile.get("power", 0) or 0)
     stamina_debuff_percent = get_stamina_debuff_percent(game_player)
 
     if supports_lane:

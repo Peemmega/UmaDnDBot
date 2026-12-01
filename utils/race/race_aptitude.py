@@ -130,7 +130,7 @@ def build_aptitude_debug_lines(effective_stats: dict | None) -> list[str]:
     return [
         (
             f"Track Aptitude {effective_stats.get('track_rank', 'E')} "
-            f"({effective_stats.get('track_percent', 0):+d}% Power)"
+            f"({effective_stats.get('track_percent', 0):+d}% Acceleration)"
         ),
         (
             f"Distance Aptitude {effective_stats.get('distance_rank', 'E')} "
@@ -144,9 +144,5 @@ def build_aptitude_debug_lines(effective_stats: dict | None) -> list[str]:
 
 
 def get_roll_race_stats(player: dict) -> dict:
-    race_profile = ((player or {}).get("race_profile") or {}).copy()
-    effective_stats = (player or {}).get("effective_race_stats") or {}
-    race_profile["power"] = int(
-        effective_stats.get("effective_power", race_profile.get("power", 0))
-    )
-    return race_profile
+    # Track aptitude only boosts acceleration; roll Power stays at base.
+    return ((player or {}).get("race_profile") or {}).copy()
