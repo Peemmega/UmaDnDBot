@@ -4,22 +4,17 @@ from __future__ import annotations
 
 
 def rank_race_players(game: dict) -> list[tuple[object, dict]]:
-    """Return final standings using the active race mode's progress metric."""
-    timing_mode = game.get("race_mode") == "web_timing"
+    """Return final standings ordered by race score."""
     return sorted(
         game.get("players", {}).items(),
-        key=lambda item: int(
-            item[1].get("web_distance", item[1].get("score", 0))
-            if timing_mode
-            else item[1].get("score", 0)
-        ),
+        key=lambda item: int(item[1].get("score", 0) or 0),
         reverse=True,
     )
 
 
 def serialize_race_standing(item: tuple[object, dict], rank: int = 1) -> dict:
     player_id, player = item
-    distance = int(player.get("web_distance", player.get("score", 0)) or 0)
+    distance = int(player.get("score", 0) or 0)
     return {
         "rank": rank,
         "id": str(player_id),

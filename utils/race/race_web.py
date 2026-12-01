@@ -1,15 +1,14 @@
 from __future__ import annotations
 
 import asyncio
-import random
 import time
 import uuid
 from typing import Any
 
 from fastapi import WebSocket
+from PIL import Image
 
 from utils.database import ensure_player
-from utils.dice.dice_presets import MAX_SPEED_PHASE
 from utils.game_manager import (
     add_mob_from_preset,
     apply_lane_tactics_to_result,
@@ -36,7 +35,6 @@ from utils.game_manager import (
     update_player_score,
     use_block,
     refresh_player_profile_snapshot,
-    refresh_player_race_aptitudes,
     queue_player_lane_change,
     use_reroll,
     use_rush,
@@ -55,22 +53,10 @@ from utils.race.race_presets import (
     get_path_effect,
 )
 from utils.race.race_visibility import (
-    build_timing_gauge_config,
     serialize_room,
     serialize_room_summary,
 )
-from utils.race.web_timing_config import (
-    BOT_TIMING_POLL_INTERVAL_SECONDS,
-    DEFAULT_GAUGE_HALF_CYCLE_MS,
-    TIMING_MIN_INTERVAL_SECONDS,
-    WEB_TIMING_MIN_HALF_CYCLE_MS,
-    get_web_timing_start_delay_seconds,
-)
 from utils.zone.zone_manager import apply_zone_in_game
-from utils.race.web_timing_engine import (
-    apply_web_timing_gain,
-    initialize_web_timing_race,
-)
 from utils.profile_images import resolve_player_render_image
 from utils.race.race_history import record_race_action
 from utils.race.race_completion import finalize_race
@@ -86,7 +72,6 @@ STALE_IDLE_ROOM_SECONDS = 3 * 60 * 60
 class RaceWebManager:
     def __init__(self) -> None:
         self.connections: dict[str, set[WebSocket]] = {}
-        self.web_timing_bot_tasks: dict[str, asyncio.Task] = {}
         self.classic_bot_tasks: dict[str, asyncio.Task] = {}
         self.preview_png_cache: dict[tuple[str, str, int], bytes] = {}
         self.preview_webp_cache: dict[tuple[str, str, int], bytes] = {}
@@ -265,10 +250,9 @@ class RaceWebManager:
     def _close_room(self, room_id: str) -> None:
         """Drop a web room and everything the manager keeps for it."""
         games.pop(room_id, None)
-        for tasks in (self.web_timing_bot_tasks, self.classic_bot_tasks):
-            task = tasks.pop(room_id, None)
-            if task is not None and not task.done():
-                task.cancel()
+        task = self.classic_bot_tasks.pop(room_id, None)
+        if task is not None and not task.done():
+            task.cancel()
         self._drop_preview_cache(room_id)
 
     def sweep_stale_rooms(self) -> list[str]:
@@ -318,13 +302,10 @@ class RaceWebManager:
         avatar_url: str = "",
         stage_key: str = DEFAULT_STAGE_KEY,
         style: str = "Pace",
-        gameplay_mode: str = "timing",
         record_type: str = "practice",
     ) -> dict:
         if stage_key not in RACE_PRESET:
             raise ValueError("Race stage not found")
-        if gameplay_mode not in {"timing", "manual"}:
-            raise ValueError("Race gameplay mode must be timing or manual")
         if record_type not in {"official", "practice"}:
             raise ValueError("Race record type must be official or practice")
 
@@ -337,10 +318,8 @@ class RaceWebManager:
         game = self._get_room(room_id)
         game["room_id"] = room_id
         game["phase"] = "waiting"
-        game["web_gameplay_mode"] = gameplay_mode
-        game["race_mode"] = (
-            "web_timing" if gameplay_mode == "timing" else "discord_classic"
-        )
+        game["web_gameplay_mode"] = "manual"
+        game["race_mode"] = "discord_classic"
         game["record_type"] = record_type
         game["web_action_logs"] = []
         self._log(game, f"{username} created {game.get('stage_name')}")
@@ -453,27 +432,12 @@ class RaceWebManager:
 
         game = self._get_room(room_id)
         self._log_pending_passive_skill_activations(game)
-        game.setdefault("web_gameplay_mode", "timing")
-        game.setdefault(
-            "race_mode",
-            (
-                "web_timing"
-                if game["web_gameplay_mode"] == "timing"
-                else "discord_classic"
-            ),
-        )
-        if game["race_mode"] == "web_timing":
-            self._initialize_web_timing_race(game)
-            self._start_web_timing_bot_loop(room_id)
         self._log(game, "Race started")
-        if game["race_mode"] != "web_timing":
-            self._start_classic_bot_loop(room_id)
+        self._start_classic_bot_loop(room_id)
         return serialize_room(self._get_room(room_id), room_id, str(user_id))
 
     def run(self, room_id: str, user_id: str) -> dict:
         game = self._get_room(room_id)
-        if game.get("web_gameplay_mode") == "timing":
-            raise ValueError("This web race uses the timing gauge")
         ok, message = can_player_roll(room_id, str(user_id))
         if not ok:
             raise ValueError(message)
@@ -489,16 +453,6 @@ class RaceWebManager:
 
         player = payload["game_player"]
         result = payload["result"]
-        if use_wit:
-            record_race_action(
-                game,
-                str(user_id),
-                "wit_reroll",
-                {
-                    "minimum_total": old_total,
-                    "rerolls_left": player.get("wit_reroll_left", 0),
-                },
-            )
         self._log(
             game,
             f"{player.get('display_name') or player.get('username') or user_id} ran +{result.get('total', 0)}",
@@ -511,58 +465,6 @@ class RaceWebManager:
         player["web_last_roll_result"] = result
         self._store_roll_preview_context(player, payload)
         self._advance_if_ready(room_id)
-        return serialize_room(self._get_room(room_id), room_id, str(user_id))
-
-    def timing(
-        self,
-        room_id: str,
-        user_id: str,
-        cycle_id: int,
-        timing_score: float,
-        timing_offset: float = 0.0,
-        phase: str | None = None,
-    ) -> dict:
-        game = self._get_room(room_id)
-        if game.get("race_mode") != "web_timing":
-            raise ValueError("This web race uses manual Run")
-        if not game.get("started") or game.get("ended"):
-            raise ValueError("Race is not running")
-
-        player_id, player = self._find_player_entry(game, str(user_id))
-        if player is None:
-            raise ValueError("Player is not in this race room")
-        if player.get("is_mob"):
-            raise ValueError("Bot timing is controlled by the server")
-
-        current_cycle = int(cycle_id)
-        if current_cycle < 1:
-            raise ValueError("Timing cycle must be positive")
-
-        submitted_cycles = player.setdefault("web_timing_submitted_cycles", set())
-        if current_cycle in submitted_cycles:
-            raise ValueError("Timing already submitted for this cycle")
-        last_cycle = int(player.get("web_timing_last_cycle", 0))
-        if current_cycle <= last_cycle:
-            raise ValueError("Timing cycle is older than the latest submission")
-
-        now = time.time()
-        last_submit_at = float(player.get("web_timing_last_submit_at", 0.0))
-        if last_submit_at and now - last_submit_at < TIMING_MIN_INTERVAL_SECONDS:
-            raise ValueError("Timing submission is too fast")
-
-        score = _clamp(float(timing_score), 0.0, 1.0)
-        offset = _clamp(float(timing_offset), -1.0, 1.0)
-        self._execute_web_timing_gain(
-            room_id,
-            str(player_id),
-            cycle_id=current_cycle,
-            timing_score=score,
-            timing_offset=offset,
-            client_phase=phase,
-        )
-        player["web_timing_last_submit_at"] = now
-        player["web_timing_last_cycle"] = current_cycle
-        submitted_cycles.add(current_cycle)
         return serialize_room(self._get_room(room_id), room_id, str(user_id))
 
     def reroll(self, room_id: str, user_id: str, use_wit: bool = False) -> dict:
@@ -684,8 +586,6 @@ class RaceWebManager:
 
     def zone(self, room_id: str, user_id: str) -> dict:
         game = self._get_room(room_id)
-        if game.get("race_mode") == "web_timing":
-            raise ValueError("Zone activates automatically in web timing races")
         player = game.get("players", {}).get(str(user_id))
         if player is None:
             raise ValueError("Player is not in this race room")
@@ -840,8 +740,7 @@ class RaceWebManager:
     def _start_classic_bot_loop(self, room_id: str) -> None:
         game = self._get_room(room_id)
         if (
-            game.get("race_mode") == "web_timing"
-            or not game.get("started")
+            not game.get("started")
             or game.get("ended")
             or not any(
                 player.get("is_mob") for player in game.get("players", {}).values()
@@ -931,165 +830,6 @@ class RaceWebManager:
                 f"{self._player_label(user_id, player)} used {payload.get('skill_name', 'Passive skill')}",
                 payload,
             )
-
-    def _initialize_web_timing_race(self, game: dict) -> None:
-        stage = RACE_PRESET.get(game.get("stage_key"), {})
-        entered_zone = initialize_web_timing_race(
-            game,
-            stage,
-            refresh_player=refresh_player_race_aptitudes,
-            start_delay_seconds=get_web_timing_start_delay_seconds(),
-            bot_half_cycle_seconds=lambda player: self._get_bot_timing_half_cycle_seconds(
-                game, player
-            ),
-        )
-        for player_id in entered_zone:
-            self._log(
-                game,
-                f"{self._player_label(player_id, game['players'][player_id])} entered Zone!",
-            )
-
-    def _start_web_timing_bot_loop(self, room_id: str) -> None:
-        game = self._get_room(room_id)
-        if not any(player.get("is_mob") for player in game.get("players", {}).values()):
-            return
-        existing_task = self.web_timing_bot_tasks.get(room_id)
-        if existing_task and not existing_task.done():
-            return
-        try:
-            loop = asyncio.get_running_loop()
-        except RuntimeError:
-            return
-        task = loop.create_task(self._run_web_timing_bot_loop(room_id))
-        self.web_timing_bot_tasks[room_id] = task
-        task.add_done_callback(
-            lambda finished_task: self._clear_web_timing_bot_task(
-                room_id, finished_task
-            )
-        )
-
-    def _clear_web_timing_bot_task(
-        self, room_id: str, finished_task: asyncio.Task
-    ) -> None:
-        if self.web_timing_bot_tasks.get(room_id) is finished_task:
-            self.web_timing_bot_tasks.pop(room_id, None)
-
-    async def _run_web_timing_bot_loop(self, room_id: str) -> None:
-        while True:
-            try:
-                game = self._get_room(room_id)
-            except ValueError:
-                return
-            if (
-                game.get("race_mode") != "web_timing"
-                or not game.get("started")
-                or game.get("ended")
-            ):
-                return
-            if self._process_due_web_timing_mobs(room_id):
-                await self.broadcast(room_id)
-            await asyncio.sleep(BOT_TIMING_POLL_INTERVAL_SECONDS)
-
-    def _get_bot_timing_half_cycle_seconds(self, game: dict, player: dict) -> float:
-        gauge = build_timing_gauge_config(game, player)
-        return (
-            max(
-                WEB_TIMING_MIN_HALF_CYCLE_MS,
-                float(gauge.get("half_cycle_ms") or DEFAULT_GAUGE_HALF_CYCLE_MS),
-            )
-            / 1000.0
-        )
-
-    def _process_due_web_timing_mobs(self, room_id: str) -> bool:
-        game = self._get_room(room_id)
-        now = time.monotonic()
-        changed = False
-        for player_id, player in list(game.get("players", {}).items()):
-            if game.get("ended"):
-                return changed
-            if not player.get("is_mob"):
-                continue
-            next_submit_at = float(player.get("web_timing_next_auto_submit_at") or 0.0)
-            if not next_submit_at:
-                player["web_timing_next_auto_submit_at"] = (
-                    now + self._get_bot_timing_half_cycle_seconds(game, player)
-                )
-                continue
-            if now < next_submit_at:
-                continue
-            cycle_id = int(player.get("web_timing_last_cycle", 0)) + 1
-            submitted_cycles = player.setdefault("web_timing_submitted_cycles", set())
-            _timing_tier, timing_score = roll_bot_timing_result()
-            self._execute_web_timing_gain(
-                room_id,
-                str(player_id),
-                cycle_id=cycle_id,
-                timing_score=timing_score,
-                timing_offset=round(
-                    random.uniform(-1.0, 1.0) * (1.0 - timing_score), 3
-                ),
-                client_phase=None,
-                is_bot=True,
-            )
-            player["web_timing_last_cycle"] = cycle_id
-            submitted_cycles.add(cycle_id)
-            player["web_timing_next_auto_submit_at"] = (
-                now + self._get_bot_timing_half_cycle_seconds(game, player)
-            )
-            changed = True
-        return changed
-
-    def _execute_web_timing_gain(
-        self,
-        room_id: str,
-        user_id: str,
-        *,
-        cycle_id: int,
-        timing_score: float,
-        timing_offset: float,
-        client_phase: str | None,
-        is_bot: bool = False,
-    ) -> None:
-        game = self._get_room(room_id)
-        event = apply_web_timing_gain(
-            game,
-            user_id,
-            cycle_id=cycle_id,
-            timing_score=timing_score,
-            timing_offset=timing_offset,
-        )
-        player = event["player"]
-        if event["entered_zone"]:
-            self._log(game, f"{self._player_label(user_id, player)} entered Zone!")
-        self._log(
-            game,
-            f"{self._player_label(user_id, player)} timed {event['result']['timing_tier']} +{event['distance_gain']}m",
-            {
-                "timing": event["latest"],
-                "effective_stats": player.get("effective_race_stats"),
-                "aptitude_bonus": player.get("aptitude_bonus"),
-                "client_phase": client_phase,
-                "is_bot": is_bot,
-            },
-        )
-        record_race_action(
-            game,
-            user_id,
-            "timing",
-            {
-                "cycle_id": cycle_id,
-                "timing_tier": event["result"]["timing_tier"],
-                "timing_score": event["result"]["timing_score"],
-                "distance_gain": event["distance_gain"],
-                "distance_total": event["distance"],
-            },
-        )
-        if event["finished"]:
-            self._finish_web_timing_race(game, str(user_id))
-
-    def _finish_web_timing_race(self, game: dict, winner_id: str) -> None:
-        ranked, result, _history_id = finalize_race(game, winner_id=winner_id)
-        self._log(game, "Race finished", result)
 
     def _execute_reroll_core(
         self,
@@ -1268,92 +1008,6 @@ def _current_buff_payload(player: dict) -> dict:
     }
 
 
-def _clamp(value: float, minimum: float, maximum: float) -> float:
-    return max(minimum, min(maximum, value))
-
-
-def _timing_tier(score: float) -> str:
-    if score >= 0.92:
-        return "Perfect"
-    if score >= 0.78:
-        return "Great"
-    if score >= 0.55:
-        return "Good"
-    if score >= 0.30:
-        return "Bad"
-    return "Miss"
-
-
-def _timing_phase(game: dict) -> str:
-    turn = max(1, int(game.get("turn", 1)))
-    max_turn = max(1, int(game.get("max_turn", 1)))
-    progress = turn / max_turn
-    path_label = str(PATH_TYPE_TEXT.get(get_current_path_type(game), "")).lower()
-    if progress <= 0.1:
-        return "Start"
-    if progress <= 0.4:
-        return "Early"
-    if progress <= 0.7:
-        return "Middle"
-    if "corner" in path_label:
-        return "Final Corner"
-    return "Final Straight"
-
-
-def _web_player_phase(player: dict, finish_distance: int) -> str:
-    progress = float(player.get("web_distance", 0)) / max(1, finish_distance)
-    if progress >= 1.0:
-        return "Finished"
-    if progress < 0.15:
-        return "Start"
-    if progress < 0.40:
-        return "Early"
-    if progress < 0.70:
-        return "Middle"
-    if progress < 0.90:
-        return "Final Corner"
-    return "Final Straight"
-
-
-def _increase_web_timing_speed(player: dict, finish_distance: int) -> None:
-    style = player.get("style") or "Pace"
-    style_rule = MAX_SPEED_PHASE.get(style, MAX_SPEED_PHASE["Pace"])
-    phase = _web_player_phase(player, finish_distance)
-    phase_cap_key = {
-        "Start": "start",
-        "Early": "mid",
-        "Middle": "mid",
-        "Final Corner": "late",
-        "Final Straight": "late",
-        "Finished": "late",
-    }.get(phase, "mid")
-    race_profile = player.get("race_profile") or {}
-    effective_stats = player.get("effective_race_stats") or {}
-    speed_cap = float(style_rule[phase_cap_key]) + float(
-        effective_stats.get("effective_speed", race_profile.get("speed", 0))
-    )
-    base_power = float(effective_stats.get("base_power", race_profile.get("power", 1)))
-    track_modifier = float(effective_stats.get("track_modifier", 1.0))
-    acceleration = (0.3 + (0.1 * base_power)) * track_modifier
-    player["current_max_speed"] = min(
-        speed_cap, float(player.get("current_max_speed", 0)) + acceleration
-    )
-
-
-def roll_bot_timing_result() -> tuple[str, float]:
-    tier = random.choices(
-        ["Good", "Great", "Perfect"],
-        weights=[10, 60, 30],
-        k=1,
-    )[0]
-    minimum, maximum = {
-        "Good": (0.55, 0.77),
-        "Great": (0.78, 0.91),
-        "Perfect": (0.92, 1.00),
-    }[tier]
-    return tier, round(random.uniform(minimum, maximum), 3)
-
-
 def _roll_summary_payload(payload: dict) -> dict:
     player = payload.get("game_player") or {}
     result = payload.get("result") or {}
@@ -1366,8 +1020,6 @@ def _roll_summary_payload(payload: dict) -> dict:
     return {
         "total": result.get("total", 0),
         "raw_total": result.get("raw_total"),
-        "timing_score": result.get("timing_score"),
-        "timing_tier": result.get("timing_tier"),
         "dice": result.get("display"),
         "selected": result.get("selected", []),
         "modified_selected": result.get("modified_selected", []),

@@ -8,6 +8,7 @@ from utils.race.runtime_stamina import format_runtime_stamina
 from utils.race.result_display import format_bonus_display, format_stamina_line
 import aiohttp
 import re
+from collections import OrderedDict
 from functools import lru_cache
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -27,7 +28,24 @@ ICON_MAP = {
 }
 
 DEFAULT_IMAGE = BASE_DIR / "assets" / "characters" / "mob_01.png"
-_REMOTE_IMAGE_CACHE: dict[str, Image.Image] = {}
+# Bounded LRU: keys include file mtimes, so an unbounded dict kept every old
+# avatar version (full RGBA bitmaps) alive for the life of the process.
+_REMOTE_IMAGE_CACHE: "OrderedDict[str, Image.Image]" = OrderedDict()
+_REMOTE_IMAGE_CACHE_MAX = 48
+
+
+def _cache_get(key: str) -> Image.Image | None:
+    image = _REMOTE_IMAGE_CACHE.get(key)
+    if image is not None:
+        _REMOTE_IMAGE_CACHE.move_to_end(key)
+    return image
+
+
+def _cache_put(key: str, image: Image.Image) -> None:
+    _REMOTE_IMAGE_CACHE[key] = image
+    _REMOTE_IMAGE_CACHE.move_to_end(key)
+    while len(_REMOTE_IMAGE_CACHE) > _REMOTE_IMAGE_CACHE_MAX:
+        _REMOTE_IMAGE_CACHE.popitem(last=False)
 
 
 @lru_cache(maxsize=64)
@@ -49,7 +67,7 @@ async def load_image_url(path_or_url):
             raise ValueError("empty image path")
 
         path_or_url = str(path_or_url)
-        cached = _REMOTE_IMAGE_CACHE.get(path_or_url)
+        cached = _cache_get(path_or_url)
         if cached is not None:
             return cached.copy()
 
@@ -60,12 +78,8 @@ async def load_image_url(path_or_url):
         if local_path.exists():
             stat = local_path.stat()
             cache_key = f"{local_path.resolve()}:{stat.st_mtime_ns}"
-            cached = _REMOTE_IMAGE_CACHE.get(cache_key)
-            if cached is not None:
-                return cached.copy()
-
+            # _load_local_rgba is already an LRU cache; no second copy needed.
             image = _load_local_rgba(str(local_path.resolve()), stat.st_mtime_ns)
-            _REMOTE_IMAGE_CACHE[cache_key] = image
             return image.copy()
 
         # URL
@@ -78,7 +92,7 @@ async def load_image_url(path_or_url):
 
                     data = await resp.read()
                     image = Image.open(BytesIO(data)).convert("RGBA")
-                    _REMOTE_IMAGE_CACHE[path_or_url] = image
+                    _cache_put(path_or_url, image)
                     return image.copy()
 
         raise ValueError(f"invalid image path: {path_or_url}")

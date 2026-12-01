@@ -1,6 +1,5 @@
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile, WebSocket, WebSocketDisconnect
-from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse, Response, StreamingResponse
+from fastapi.responses import Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 import json
 import hmac
@@ -215,14 +214,6 @@ app.add_middleware(
 ensure_upload_dirs()
 app.mount("/uploads", StaticFiles(directory=str(get_upload_root_dir())), name="uploads")
 app.mount("/app/assets", StaticFiles(directory=str(ASSETS_DIR)), name="app-assets")
-
-
-@app.exception_handler(RequestValidationError)
-async def log_timing_validation_error(request: Request, exc: RequestValidationError):
-    if request.url.path.endswith("/timing"):
-        body = (await request.body()).decode("utf-8", errors="replace")
-        print(f"[race-web] timing validation failed path={request.url.path} errors={exc.errors()} body={body}")
-    return JSONResponse(status_code=422, content={"detail": exc.errors()})
 
 
 async def flush_due_registration_reports():
@@ -1122,6 +1113,10 @@ async def _registration_report_worker():
         delete_expired_pending_race_registrations()
         await flush_pending_race_registration_forum_posts()
         await flush_due_registration_reports()
+        try:
+            race_web_manager.sweep_stale_rooms()
+        except Exception as exc:
+            print(f"[race-web] Stale room sweep failed: {exc}", flush=True)
         await asyncio.sleep(60)
 
 
@@ -2079,7 +2074,6 @@ class WebRacePlayerPayload(BaseModel):
     stage_key: str = "Debut"
     mob_preset: str | None = None
     level: int = 1
-    gameplay_mode: str = "timing"
     record_type: str = "practice"
 
 
@@ -2087,15 +2081,6 @@ class WebRaceSkillPayload(BaseModel):
     user_id: str
     skill_id: str | None = None
     slot: int | None = None
-
-
-class WebRaceTimingPayload(BaseModel):
-    user_id: str
-    cycle_id: int
-    timing_score: float
-    timing_offset: float = 0.0
-    phase: str | None = None
-    running_style: str | None = None
 
 
 class WebRaceLanePayload(BaseModel):
@@ -2235,8 +2220,8 @@ async def api_create_race_room(payload: CreateRaceRoomPayload):
     return {"success": False, "message": "ไม่มีห้องว่าง"}
 
 @app.get("/race/rooms")
-def api_web_race_rooms():
-    return {"rooms": race_web_manager.list_rooms()}
+def api_web_race_rooms(user_id: str | None = None):
+    return {"rooms": race_web_manager.list_rooms(user_id)}
 
 
 @app.post("/race/rooms/create")
@@ -2248,7 +2233,6 @@ async def api_web_race_create_room(payload: WebRacePlayerPayload):
             avatar_url=payload.avatar_url,
             stage_key=payload.stage_key,
             style=payload.style,
-            gameplay_mode=payload.gameplay_mode,
             record_type=payload.record_type,
         )
         await race_web_manager.broadcast(room["room_id"])
@@ -2359,23 +2343,6 @@ async def api_web_race_run(room_id: str, payload: WebRacePlayerPayload):
         raise HTTPException(status_code=400, detail=str(exc))
 
 
-@app.post("/race/rooms/{room_id}/timing")
-async def api_web_race_timing(room_id: str, payload: WebRaceTimingPayload):
-    try:
-        room = race_web_manager.timing(
-            room_id=room_id,
-            user_id=payload.user_id,
-            cycle_id=payload.cycle_id,
-            timing_score=payload.timing_score,
-            timing_offset=payload.timing_offset,
-            phase=payload.phase,
-        )
-        await race_web_manager.broadcast(room_id)
-        return room
-    except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
-
-
 @app.post("/race/rooms/{room_id}/confirm")
 async def api_web_race_confirm(room_id: str, payload: WebRacePlayerPayload):
     try:
@@ -2478,15 +2445,6 @@ async def websocket_race_room(websocket: WebSocket, room_id: str, user_id: str =
                 action_user_id = user_id or message.get("user_id")
                 if message_type == "RUN":
                     race_web_manager.run(room_id, action_user_id)
-                elif message_type == "TIMING":
-                    race_web_manager.timing(
-                        room_id,
-                        action_user_id,
-                        cycle_id=message.get("cycle_id"),
-                        timing_score=message.get("timing_score"),
-                        timing_offset=message.get("timing_offset", 0.0),
-                        phase=message.get("phase"),
-                    )
                 elif message_type == "CONFIRM":
                     race_web_manager.confirm(room_id, action_user_id)
                 elif message_type == "REROLL":

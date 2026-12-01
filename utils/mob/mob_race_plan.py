@@ -158,7 +158,7 @@ def _action_value(game, player, turn, rule, effects, zone, stamina_by_turn=None)
     projected_stamina = (stamina_by_turn or {}).get(turn, player.get("stamina_left", 0))
     missing = max(0, 1 - projected_stamina / max(1, float(player.get("max_stamina", 1) or 1)))
     roll_gain = adjusted - baseline + flat
-    if current_turn and game.get("race_mode", "discord_classic") != "web_timing":
+    if current_turn:
         user_id = next((pid for pid, candidate in game.get("players", {}).items() if candidate is player), None)
         if user_id is not None:
             scores = game.get("turn_snapshot_scores") or {}

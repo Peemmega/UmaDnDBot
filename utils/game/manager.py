@@ -106,7 +106,7 @@ games = {}
 def _supports_lane_system(game: dict | None) -> bool:
     if not game:
         return False
-    return game.get("race_mode", "discord_classic") != "web_timing"
+    return True
 
 
 def get_game_rules(game: dict) -> dict[str, bool | str]:
@@ -594,24 +594,6 @@ def apply_race_stat_changes(player: dict, game: dict, effect: dict) -> dict[str,
     set_runtime_stamina(player, new_stamina_stat, new_stamina_current)
     refresh_player_race_aptitudes(player, game)
     return changes
-
-
-def apply_web_timing_player_defaults(player: dict) -> dict:
-    defaults = {
-        "current_speed": 0,
-        "acceleration": 0,
-        "zone_active": False,
-        "zone_used": False,
-        "zone_started_at": None,
-        "zone_ends_at": None,
-        "tempo_level": "N",
-        "tempo_label": "Normal",
-        "gauge_speed_multiplier": 1.0,
-        "last_distance_gain": 0,
-    }
-    for field, default in defaults.items():
-        player.setdefault(field, default)
-    return player
 
 
 def get_last_corner_index(path: list[int]) -> int:
@@ -2028,7 +2010,6 @@ def add_player(channel_id, user_id, display_name: str, display_avatar: str, styl
         fallback_avatar=display_avatar,
     )
     set_runtime_stamina(game["players"][user_id], db_player.get("stamina", 1))
-    apply_web_timing_player_defaults(game["players"][user_id])
 
     if game.get("booking_id"):
         from utils.room_bookings import record_room_booking_signup
@@ -2123,7 +2104,6 @@ def add_player_as_mob_preset(
         "no_reroll_this_turn": False,
         "no_reroll_next_turn": False,
     }
-    apply_web_timing_player_defaults(game["players"][user_id])
 
     return True, "เข้าร่วมสำเร็จ"
 
@@ -2380,7 +2360,6 @@ def add_mob_from_preset(channel_id: int, preset_key: str, level: int = 1):
         "zone": zone,
     }
     set_runtime_stamina(game["players"][mob_id], race_profile.get("stamina", 1))
-    apply_web_timing_player_defaults(game["players"][mob_id])
 
     return True, f"เพิ่ม mob `{preset['name']}` Lv.{level} เรียบร้อย"
 

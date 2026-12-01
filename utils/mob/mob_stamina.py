@@ -19,7 +19,7 @@ def forecast_stamina(game, user_id, next_lane=None):
     rolled = player.get("last_roll_turn") == current_turn
     first_turn = current_turn + int(rolled)
     path = game.get("path") or []
-    uses_lane = game.get("race_mode", "discord_classic") != "web_timing"
+    uses_lane = True
     current_lane = int(player.get("current_lane", 1) or 1)
     if next_lane is None:
         next_lane = player.get("pending_lane") or 2

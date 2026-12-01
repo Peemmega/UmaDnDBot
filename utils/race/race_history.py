@@ -362,7 +362,7 @@ def save_completed_race(game: dict, ranked_players) -> str:
     }
     for player_id, player in game.get("players", {}).items():
         identity = _participant_identity(player_id, player)
-        final_score = int(player.get("web_distance", player.get("score", 0)) or 0)
+        final_score = int(player.get("score", 0) or 0)
         identity.update(
             {
                 "running_style": str(player.get("style") or ""),
