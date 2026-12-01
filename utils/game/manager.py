@@ -1,4 +1,5 @@
 import copy
+import re
 import uuid
 import math
 import discord
@@ -242,6 +243,7 @@ def apply_lane_tactics_to_result(
     blocking_penalty = 0.0
     gut_blocked_bonus = 0
     gut_extra_applied = 0
+    gut_dice_applied = 0
     drafting_active = False
     lane_cost = 0
     path_stamina_cost = 0
@@ -308,6 +310,7 @@ def apply_lane_tactics_to_result(
             effective_gut = max(gut_base + gut_blocked_bonus, gut_carried)
             gut_extra_applied = max(0, effective_gut - dice_gut)
             final_total += gut_extra_applied
+            gut_dice_applied = dice_gut
             result["gut_bonus"] = max(dice_gut, effective_gut)
         drafting_active = has_drafting_bonus(temp_player, working_players)
         temp_player["score"] = int(temp_player.get("score", 0)) + final_total
@@ -365,7 +368,21 @@ def apply_lane_tactics_to_result(
         block_bonus = f"-{int(blocking_penalty * 100)}%BLOCK"
         append_bonus(block_bonus)
     if gut_extra_applied > 0:
-        append_bonus(f"+{gut_extra_applied}{get_stat_icon('GUT')}")
+        # Merge the Blocked bonus into the single Gut label from the dice
+        # (e.g. "+5<GUT>" becomes "+20<GUT>"); append only if none exists.
+        gut_icon = get_stat_icon("GUT")
+        old_label = f"+{gut_dice_applied}{gut_icon}"
+        new_label = f"+{gut_dice_applied + gut_extra_applied}{gut_icon}"
+        old_pattern = re.compile(r"(?<!\S)" + re.escape(old_label) + r"(?!\d)")
+        merged = False
+        if gut_dice_applied > 0:
+            for key in ("bonus_display", "dice_preview_bonus_display"):
+                text = result.get(key, "-")
+                if old_pattern.search(text):
+                    result[key] = old_pattern.sub(new_label, text, count=1)
+                    merged = True
+        if not merged:
+            append_bonus(new_label)
     if drafting_active:
         append_bonus("DRAFT", include_in_preview=False)
     if weather_stamina_cost:

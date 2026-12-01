@@ -79,6 +79,8 @@ WEB_ROOM_PREFIX = "web_race_"
 DEFAULT_STAGE_KEY = "Debut"
 CLASSIC_BOT_START_DELAY_SECONDS = 1
 CLASSIC_BOT_RUN_INTERVAL_SECONDS = 1
+STALE_ENDED_ROOM_SECONDS = 15 * 60
+STALE_IDLE_ROOM_SECONDS = 3 * 60 * 60
 
 
 class RaceWebManager:
@@ -254,11 +256,56 @@ class RaceWebManager:
         )
         return card, str(room_id), str(user_id), preview_version
 
-    def list_rooms(self) -> list[dict]:
+    def _drop_preview_cache(self, room_id: str) -> None:
+        room_id = str(room_id)
+        for cache in (self.preview_png_cache, self.preview_webp_cache):
+            for key in [key for key in cache if key[0] == room_id]:
+                cache.pop(key, None)
+
+    def _close_room(self, room_id: str) -> None:
+        """Drop a web room and everything the manager keeps for it."""
+        games.pop(room_id, None)
+        for tasks in (self.web_timing_bot_tasks, self.classic_bot_tasks):
+            task = tasks.pop(room_id, None)
+            if task is not None and not task.done():
+                task.cancel()
+        self._drop_preview_cache(room_id)
+
+    def sweep_stale_rooms(self) -> list[str]:
+        """Close web rooms nobody is watching: bot-only rooms, rooms that
+        ended a while ago, and rooms left idle for a long time."""
+        now = self._now()
+        closed = []
+        for room_id, game in list(games.items()):
+            if not str(room_id).startswith(WEB_ROOM_PREFIX):
+                continue
+            if self.connections.get(room_id):
+                continue
+            players = game.get("players", {}).values()
+            idle = now - int(game.get("updated_at") or now)
+            bot_only = not any(not player.get("is_mob") for player in players)
+            if (
+                bot_only
+                or (game.get("ended") and idle >= STALE_ENDED_ROOM_SECONDS)
+                or idle >= STALE_IDLE_ROOM_SECONDS
+            ):
+                self._close_room(room_id)
+                closed.append(room_id)
+        return closed
+
+    def list_rooms(self, user_id: str | None = None) -> list[dict]:
         summaries = []
         for room_id, game in games.items():
-            if str(room_id).startswith(WEB_ROOM_PREFIX):
-                summaries.append(serialize_room_summary(game, str(room_id)))
+            if not str(room_id).startswith(WEB_ROOM_PREFIX):
+                continue
+            summary = serialize_room_summary(game, str(room_id))
+            if not summary.get("human_count"):
+                continue
+            if user_id is not None:
+                summary["is_joined"] = str(user_id) in {
+                    str(player_id) for player_id in game.get("players", {})
+                }
+            summaries.append(summary)
         return sorted(
             summaries,
             key=lambda item: (item["phase"] != "waiting", item["room_id"]),
@@ -358,8 +405,10 @@ class RaceWebManager:
             f"{player.get('display_name') or player.get('username') or user_id} left",
         )
 
-        if not game["players"]:
-            games.pop(room_id, None)
+        if not any(not other.get("is_mob") for other in game["players"].values()):
+            # Only bots (or nobody) left: close the room so it and its bot
+            # tasks do not linger in memory.
+            self._close_room(room_id)
             return {
                 "room_id": room_id,
                 "phase": "closed",
@@ -369,7 +418,13 @@ class RaceWebManager:
             }
 
         if str(game.get("owner_id")) == str(user_id):
-            game["owner_id"] = str(next(iter(game["players"].keys())))
+            game["owner_id"] = str(
+                next(
+                    player_id
+                    for player_id, other in game["players"].items()
+                    if not other.get("is_mob")
+                )
+            )
 
         return serialize_room(game, room_id, str(user_id))
 

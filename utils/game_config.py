@@ -14,11 +14,11 @@ ROOKIE_AI_LEVEL = 8
 AUTO_TURN_SKIP_COOLDOWN_SECONDS = 90
 
 # Stamina shortage reduces the run result by base percent minus Guts relief.
-# Each Guts point lowers the penalty by the configured percentage points.
+# Guts relief is disabled (reduction 0); raise it to let each Guts point lower the penalty.
 MAIN_STAMINA_PENALTY_BASE_PERCENT = 70
-MAIN_STAMINA_PENALTY_GUTS_REDUCTION = 2
+MAIN_STAMINA_PENALTY_GUTS_REDUCTION = 0
 TEST_STAMINA_PENALTY_BASE_PERCENT = 70
-TEST_STAMINA_PENALTY_GUTS_REDUCTION = 2
+TEST_STAMINA_PENALTY_GUTS_REDUCTION = 0
 
 MAX_CORE_STAT = MAIN_MAX_CORE_STAT if USING_MAIN_EMOJIS else TEST_MAX_CORE_STAT
 MAX_APTITUDE_LEVEL = (

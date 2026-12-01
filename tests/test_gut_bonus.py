@@ -132,6 +132,29 @@ class GutBonusTests(unittest.TestCase):
         self.assertEqual(self._blocked_bonus(1, 5, carried=40)[0], 40)
         self.assertEqual(self._blocked_bonus(2, 5, carried=10)[0], 35)
 
+    def test_blocked_bonus_merges_into_single_gut_label(self):
+        from utils.game import manager
+        from utils.race.race_dice import get_stat_icon
+
+        icon = get_stat_icon("GUT")
+        players = {"runner": {"score": 0, "current_lane": 2, "style": "Pace",
+                              "race_profile": {"gut": 5, "power": 0, "stamina": 1},
+                              "max_stamina": 900, "stamina_left": 900,
+                              "turn_stamina_before_roll": 900},
+                   "b0": {"score": 10, "current_lane": 2}}
+        game = {"turn": 5, "max_turn": 8, "path": [1] * 8, "players": players}
+        label = f"+5{icon}"
+        result = {"total": 105, "bonus_display": label, "dice_preview_bonus_display": label,
+                  "gut_base_bonus": 5, "gut_carried_bonus": 0, "gut_bonus": 5}
+        manager.apply_lane_tactics_to_result(
+            game=game, user_id="runner", game_player=players["runner"], result=result,
+            path_effect={}, score_map={k: v["score"] for k, v in players.items()},
+            consume_stamina=False,
+        )
+        self.assertEqual(result["bonus_display"].count(icon), 1)
+        self.assertIn(f"+20{icon}", result["bonus_display"])
+        self.assertIn(f"+20{icon}", result["dice_preview_bonus_display"])
+
     def test_blocked_bonus_carries_half_and_never_below_base(self):
         self.player["gut_bonus_current"] = 35
         self.advance()
