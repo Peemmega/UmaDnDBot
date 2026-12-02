@@ -127,6 +127,7 @@ from utils.race.race_web import race_web_manager
 from utils.race.race_history import (
     OFFICIAL,
     PRACTICE,
+    can_view_race,
     count_race_history,
     get_course_leaderboard,
     get_participant_history,
@@ -484,6 +485,21 @@ def _verify_room_booking_proxy(request: Request, body: bytes) -> None:
     expected = hmac.new(secret.encode(), message, hashlib.sha256).hexdigest()
     if not hmac.compare_digest(signature, expected):
         raise HTTPException(status_code=403, detail="Invalid room booking authorization")
+
+
+async def _race_history_viewer(request: Request, viewer_id: str = "") -> tuple[str | None, bool]:
+    """Resolve who is reading race history.
+
+    Only requests signed by the web app proxy (which injects the logged-in
+    Discord id) are trusted; anonymous/direct calls only see official races.
+    """
+    if not request.headers.get("X-Room-Booking-Signature"):
+        return None, False
+    _verify_room_booking_proxy(request, await request.body())
+    viewer = str(viewer_id or "")
+    if not viewer.isdigit():
+        return None, False
+    return viewer, await _is_admin(viewer)
 
 
 def _room_booking_options():
@@ -1280,29 +1296,37 @@ def api_save_character_basic_profile(user_id: str, payload: CharacterBasicProfil
 
 
 @app.get("/player/{user_id}/race-history")
-def api_get_player_race_history(
+async def api_get_player_race_history(
+    request: Request,
     user_id: str,
     record_type: str | None = None,
     limit: int = 50,
     offset: int = 0,
+    viewer_id: str = "",
 ):
+    viewer, is_admin = await _race_history_viewer(request, viewer_id)
     return {
         "races": get_participant_history(
             column="uma_id", value=user_id, record_type=record_type, limit=limit, offset=offset,
+            viewer_id=viewer, is_admin=is_admin,
         )
     }
 
 
 @app.get("/trainer/{user_id}/race-history")
-def api_get_trainer_race_history(
+async def api_get_trainer_race_history(
+    request: Request,
     user_id: str,
     record_type: str | None = None,
     limit: int = 50,
     offset: int = 0,
+    viewer_id: str = "",
 ):
+    viewer, is_admin = await _race_history_viewer(request, viewer_id)
     return {
         "races": get_participant_history(
             column="trainer_id", value=user_id, record_type=record_type, limit=limit, offset=offset,
+            viewer_id=viewer, is_admin=is_admin,
         )
     }
 
@@ -2021,31 +2045,39 @@ def api_get_all_races(distance: str = "all"):
 
 
 @app.get("/race-history")
-def api_list_race_history(
+async def api_list_race_history(
+    request: Request,
     stage_key: str | None = None,
     record_type: str | None = None,
     limit: int = 20,
     offset: int = 0,
+    viewer_id: str = "",
 ):
+    viewer, is_admin = await _race_history_viewer(request, viewer_id)
     return {
         "races": list_race_history(
-            stage_key=stage_key, record_type=record_type, limit=limit, offset=offset
+            stage_key=stage_key, record_type=record_type, limit=limit, offset=offset,
+            viewer_id=viewer, is_admin=is_admin,
         ),
-        "total": count_race_history(stage_key=stage_key, record_type=record_type),
+        "total": count_race_history(
+            stage_key=stage_key, record_type=record_type, viewer_id=viewer, is_admin=is_admin,
+        ),
+        "viewer": {"is_admin": is_admin},
     }
 
 
 @app.get("/race-events")
 def api_list_race_events(stage_key: str | None = None, limit: int = 20, offset: int = 0):
-    """Compatibility alias for the centralized completed Race History list."""
+    """Compatibility alias for the centralized completed Race History list (official only)."""
     return {"events": list_race_history(stage_key=stage_key, limit=limit, offset=offset)}
 
 
 @app.get("/race-history/{race_id}")
 @app.get("/race-events/{race_id}")
-def api_get_race_history_detail(race_id: str):
+async def api_get_race_history_detail(request: Request, race_id: str, viewer_id: str = ""):
+    viewer, is_admin = await _race_history_viewer(request, viewer_id)
     race = get_race_by_id(race_id)
-    if race is None:
+    if race is None or not can_view_race(race["race"], race["participants"], viewer, is_admin):
         raise HTTPException(status_code=404, detail="Race history not found")
     return race
 

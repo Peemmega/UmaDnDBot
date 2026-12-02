@@ -30,6 +30,37 @@ def classify_record_type(game: dict) -> str:
     return PRACTICE
 
 
+def _visibility_clause(
+    viewer_id: str | None, is_admin: bool, alias: str = "h"
+) -> tuple[str | None, list[Any]]:
+    """Official races are public; practice races are limited to their entrants
+    (and the trainers recorded for those entrants). Admins see everything."""
+    if is_admin:
+        return None, []
+    prefix = f"{alias}." if alias else ""
+    if not viewer_id:
+        return f"{prefix}record_type = '{OFFICIAL}'", []
+    return (
+        f"""({prefix}record_type = '{OFFICIAL}' OR EXISTS (
+                SELECT 1 FROM race_participants vp
+                WHERE vp.race_id = {prefix}race_id
+                  AND (vp.uma_id = ? OR vp.participant_id = ? OR vp.trainer_id = ?)))""",
+        [str(viewer_id)] * 3,
+    )
+
+
+def can_view_race(race: dict, participants: list[dict], viewer_id: str | None, is_admin: bool) -> bool:
+    if is_admin or str(race.get("record_type") or "") == OFFICIAL:
+        return True
+    if not viewer_id:
+        return False
+    viewer = str(viewer_id)
+    return any(
+        viewer in {str(p.get("uma_id") or ""), str(p.get("participant_id") or ""), str(p.get("trainer_id") or "")}
+        for p in participants
+    )
+
+
 def ensure_race_history_id(game: dict) -> str:
     race_id = game.get("race_history_id")
     if not race_id:
@@ -643,14 +674,20 @@ def list_race_history(
     record_type: str | None = None,
     limit: int = 20,
     offset: int = 0,
+    viewer_id: str | None = None,
+    is_admin: bool = False,
 ) -> list[dict]:
     clauses, params = ["h.source != 'legacy_race_rankings'"], []
     if stage_key:
-        clauses.append("stage_key = ?")
+        clauses.append("h.stage_key = ?")
         params.append(stage_key)
     if record_type in {OFFICIAL, PRACTICE}:
-        clauses.append("record_type = ?")
+        clauses.append("h.record_type = ?")
         params.append(record_type)
+    visibility, visibility_params = _visibility_clause(viewer_id, is_admin)
+    if visibility:
+        clauses.append(visibility)
+        params.extend(visibility_params)
     where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
     with database_connection() as conn:
         rows = conn.execute(
@@ -686,19 +723,27 @@ def list_race_history(
 
 
 def count_race_history(
-    *, stage_key: str | None = None, record_type: str | None = None
+    *,
+    stage_key: str | None = None,
+    record_type: str | None = None,
+    viewer_id: str | None = None,
+    is_admin: bool = False,
 ) -> int:
-    clauses, params = ["source != 'legacy_race_rankings'"], []
+    clauses, params = ["h.source != 'legacy_race_rankings'"], []
     if stage_key:
-        clauses.append("stage_key = ?")
+        clauses.append("h.stage_key = ?")
         params.append(stage_key)
     if record_type in {OFFICIAL, PRACTICE}:
-        clauses.append("record_type = ?")
+        clauses.append("h.record_type = ?")
         params.append(record_type)
+    visibility, visibility_params = _visibility_clause(viewer_id, is_admin)
+    if visibility:
+        clauses.append(visibility)
+        params.extend(visibility_params)
     where = " AND ".join(clauses)
     with database_connection() as conn:
         row = conn.execute(
-            f"SELECT COUNT(*) FROM race_history WHERE {where}", params
+            f"SELECT COUNT(*) FROM race_history h WHERE {where}", params
         ).fetchone()
     return int(row[0])
 
@@ -710,6 +755,8 @@ def get_participant_history(
     record_type: str | None = None,
     limit: int = 50,
     offset: int = 0,
+    viewer_id: str | None = None,
+    is_admin: bool = False,
 ) -> list[dict]:
     if column not in {"uma_id", "trainer_id"}:
         raise ValueError("Unsupported history identity")
@@ -718,6 +765,10 @@ def get_participant_history(
     if record_type in {OFFICIAL, PRACTICE}:
         clauses.append("h.record_type = ?")
         params.append(record_type)
+    visibility, visibility_params = _visibility_clause(viewer_id, is_admin)
+    if visibility:
+        clauses.append(visibility)
+        params.extend(visibility_params)
     with database_connection() as conn:
         rows = conn.execute(
             f"""SELECT h.*, p.participant_id, p.uma_id, p.uma_name, p.trainer_id,
