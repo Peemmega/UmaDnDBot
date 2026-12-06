@@ -210,7 +210,7 @@ ACCELERATION_SKILLS = {
         "target": {"scope": "self", "limit": 1},
         "effects": [
             {"type": "modify_current_speed", "value": 2},
-            {"type": "add_race_velocity_bonus", "value": 5},
+            {"type": "modify_speed_cap", "value": 2},
         ],
         "tags": ["front", "start", "acceleration", "rare"],
     },

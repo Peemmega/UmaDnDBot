@@ -348,14 +348,17 @@ VELOCITY_SKILLS = {
         "name": "Top Runner",
         "icon": "Velocity_rare",
         "cooldown": 8,
-        "cost": 60,
+        "cost": 80,
         "trigger": {
             "style": "Front",
             "phase_min": 1,
             "phase_max": 2,
         },
         "target": {"scope": "self", "limit": 1},
-        "effects": [{"type": "add_race_velocity_bonus", "value": 9}],
+        "effects": [
+            {"type": "modify_speed_cap", "value": 2},
+            {"type": "add_race_velocity_bonus", "value": 7},
+        ],
         "tags": ["front", "start", "velocity"],
     },
     "vel_021": {
