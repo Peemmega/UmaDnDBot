@@ -196,8 +196,7 @@ VELOCITY_SKILLS = {
         "trigger": {"style": "End", "lastspurt": True, "position_group": "back"},
         "target": {"scope": "self", "limit": 1},
         "effects": [
-            {"type": "modify_velocity", "value": 20, "duration": "this_roll"},
-            {"type": "cap_floor", "value": 6, "duration": "this_roll"},
+            {"type": "cap_floor", "value": 9, "duration": "this_roll"},
         ],
         "tags": ["late_race", "back", "velocity"],
     },
@@ -519,13 +518,7 @@ VELOCITY_SKILLS = {
         "trigger": {"style": "End", "lastspurt": True, "position_group": "back"},
         "target": {"scope": "self", "limit": 1},
         "effects": [
-            {"type": "cap_floor", "value": 4, "duration": "this_roll"},
-            {
-                "type": "modify_velocity",
-                "mode": "flat_total",
-                "value": 20,
-                "duration": "this_roll",
-            },
+            {"type": "cap_floor", "value": 7, "duration": "this_roll"},
         ],
         "tags": ["end", "back", "lastspurt", "velocity"],
     },
