@@ -9,8 +9,8 @@ ACCELERATION_SKILLS = {
         "trigger": {"style": "End", "lastspurt": True, "path_type": 1},
         "target": {"scope": "self", "limit": 1},
         "effects": [
-            {"type": "modify_current_speed", "value": 2},
-            {"type": "add_dkh", "value": 1, "duration": "this_roll"},
+            {"type": "modify_current_speed", "value": 1},
+            {"type": "add_dkh", "value": 2, "duration": "this_roll"},
         ],
         "tags": ["straight", "lastspurt", "end", "acceleration"],
     },
@@ -22,12 +22,22 @@ ACCELERATION_SKILLS = {
         "trigger": {"style": "Pace", "path_type": 4},
         "target": {"scope": "self", "limit": 1},
         "effects": [
-            {"type": "modify_current_speed", "value": 2},
             {
                 "type": "modify_velocity",
                 "mode": "flat_total",
                 "value": 30,
                 "duration": "this_roll",
+            },
+            {
+                "type": "modify_current_speed",
+                "value": 2,
+                "condition": {"phase_min": 1, "phase_max": 3},
+            },
+            {
+                "type": "cap_floor",
+                "value": 7,
+                "duration": "this_roll",
+                "condition": {"phase_min": 4, "phase_max": 4},
             },
         ],
         "tags": ["pace", "downhill", "acceleration"],
@@ -176,7 +186,8 @@ ACCELERATION_SKILLS = {
         "trigger": {"style": "End", "lastspurt": True, "path_type": 1},
         "target": {"scope": "self", "limit": 1},
         "effects": [
-            {"type": "modify_current_speed", "value": 2},
+            {"type": "modify_current_speed", "value": 1},
+            {"type": "add_dkh", "value": 1, "duration": "this_roll"},
         ],
         "tags": ["straight", "lastspurt", "end", "acceleration"],
     },
@@ -199,7 +210,7 @@ ACCELERATION_SKILLS = {
         "target": {"scope": "self", "limit": 1},
         "effects": [
             {"type": "modify_current_speed", "value": 2},
-            {"type": "flat_total", "value": 20},
+            {"type": "add_race_velocity_bonus", "value": 4},
         ],
         "tags": ["front", "start", "acceleration", "rare"],
     },
@@ -315,7 +326,7 @@ ACCELERATION_SKILLS = {
         "name": "Reignition",
         "icon": "Acceleration_rare",
         "cooldown": 8,
-        "cost": 80,
+        "cost": 60,
         "trigger": {"style": "Front", "phase_min": 3, "phase_max": 4},
         "target": {"scope": "self", "limit": 1},
         "effects": [
@@ -346,7 +357,15 @@ ACCELERATION_SKILLS = {
         "cost": 60,
         "trigger": {"style": "Pace", "path_type": 4},
         "target": {"scope": "self", "limit": 1},
-        "effects": [{"type": "modify_current_speed", "value": 2}],
+        "effects": [
+            {"type": "modify_current_speed", "value": 1},
+            {
+                "type": "modify_velocity",
+                "mode": "flat_total",
+                "value": 30,
+                "duration": "this_roll",
+            },
+        ],
         "tags": ["pace", "downhill", "acceleration"],
     },
 }
