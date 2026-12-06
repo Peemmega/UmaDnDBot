@@ -138,7 +138,7 @@ def _modify_speed_cap(context: SkillEffectContext, effect: dict) -> SkillEffectR
     context.player["skill_speed_cap_bonus"] = (
         int(context.player.get("skill_speed_cap_bonus", 0) or 0) + value
     )
-    return SkillEffectResult([f"ขีดจำกัดความเร็วสูงสุด +{value}"])
+    return SkillEffectResult([f"เพิ่มเพดานความเร็วสูงสุด +{value}"])
 
 
 @SKILL_EFFECTS.register("modify_current_speed_delta")

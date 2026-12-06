@@ -386,6 +386,8 @@ def describe_effect(effect: dict) -> str:
         return f"เปลี่ยนผลของเส้นทาง +{value}"
     if effect_type == "modify_start_loss":
         return f"ลดผลเสียช่วงออกตัว {value}"
+    if effect_type == "modify_speed_cap":
+        return f"เพิ่มเพดานความเร็วสูงสุด +{value} (ตลอดการแข่งขัน)" + condition_text
 
     return str(effect)
 
