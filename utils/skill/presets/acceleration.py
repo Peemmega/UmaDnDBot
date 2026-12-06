@@ -210,7 +210,7 @@ ACCELERATION_SKILLS = {
         "target": {"scope": "self", "limit": 1},
         "effects": [
             {"type": "modify_current_speed", "value": 2},
-            {"type": "add_race_velocity_bonus", "value": 4},
+            {"type": "add_race_velocity_bonus", "value": 5},
         ],
         "tags": ["front", "start", "acceleration", "rare"],
     },
@@ -318,7 +318,11 @@ ACCELERATION_SKILLS = {
         "target": {"scope": "self", "limit": 1},
         "effects": [
             {"type": "modify_current_speed", "value": 1},
-            {"type": "modify_speed_cap", "value": 5},
+            {
+                "type": "cap_floor",
+                "value": 5,
+                "duration": "this_roll",
+            },
             {
                 "type": "modify_current_speed",
                 "value": 1,

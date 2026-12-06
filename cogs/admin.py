@@ -288,6 +288,7 @@ class Admin(commands.Cog):
             name="เพิ่มหรือปรับค่าผู้เล่น",
             value=(
                 "`!add_att <aptitude> [@member]` — เพิ่ม aptitude 1 ระดับ\n"
+                "`!sub_att <aptitude> [@member]` — ลด aptitude 1 ระดับ (ต่ำสุด 1)\n"
                 f"`!set_all_att <1-{MAX_APTITUDE_LEVEL}> [@member]` — ตั้ง aptitude ทุกค่า\n"
                 "`!add_stats_pt <amount> [@member]` — เพิ่ม/ลด Stats Point\n"
                 "`!add_fan <amount> [@member]` — เพิ่ม/ลด Fans (ใส่จำนวนติดลบเพื่อลด)\n"
@@ -1339,6 +1340,83 @@ class Admin(commands.Cog):
             await self.send_log_embed(
                 ctx,
                 action_name="add_att",
+                result_text=msg,
+                target=target,
+                color=discord.Color.red(),
+            )
+
+    @commands.command(name="sub_att", aliases=["reduce_att", "dec_att"])
+    async def sub_att(
+        self,
+        ctx: commands.Context,
+        aptitude_name: str,
+        member: Optional[discord.Member] = None,
+    ):
+        if not self.is_admin_user(ctx.author.id):
+            await self.silent_delete(ctx.message)
+            await self.send_log_embed(
+                ctx,
+                action_name="sub_att",
+                result_text="ปฏิเสธการใช้งาน: ไม่มีสิทธิ์",
+                target=member,
+                color=discord.Color.red(),
+            )
+            return
+
+        await self.silent_delete(ctx.message)
+
+        target = self.resolve_target(ctx, member)
+        ensure_player(target.id, target.name)
+
+        aptitude_name = aptitude_name.lower().strip()
+        if aptitude_name not in VALID_APTITUDE_FIELDS:
+            error_text = (
+                f"ไม่พบ aptitude: `{aptitude_name}`\n"
+                f"ใช้ได้: {', '.join(sorted(VALID_APTITUDE_FIELDS))}"
+            )
+            await self.send_result_embed(
+                ctx,
+                title="ลด Aptitude ไม่สำเร็จ",
+                description=error_text,
+                color=discord.Color.red(),
+            )
+            await self.send_log_embed(
+                ctx,
+                action_name="sub_att",
+                result_text=error_text,
+                target=target,
+                color=discord.Color.red(),
+            )
+            return
+
+        # add_player_aptitude กันไม่ให้ค่าต่ำกว่า 1 (BETWEEN 1 AND MAX_APTITUDE_LEVEL)
+        success, msg = add_player_aptitude(target.id, aptitude_name, -1)
+
+        if success:
+            result_text = f"ลด `{aptitude_name}` -1 ให้ {target.display_name}"
+            await self.send_result_embed(
+                ctx,
+                title="ลด Aptitude สำเร็จ",
+                description=f"{target.mention}\nลด `{aptitude_name}` -1 แล้ว",
+                color=discord.Color.green(),
+            )
+            await self.send_log_embed(
+                ctx,
+                action_name="sub_att",
+                result_text=result_text,
+                target=target,
+                color=discord.Color.green(),
+            )
+        else:
+            await self.send_result_embed(
+                ctx,
+                title="ลด Aptitude ไม่สำเร็จ",
+                description=msg,
+                color=discord.Color.red(),
+            )
+            await self.send_log_embed(
+                ctx,
+                action_name="sub_att",
                 result_text=msg,
                 target=target,
                 color=discord.Color.red(),

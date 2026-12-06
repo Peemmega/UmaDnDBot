@@ -12,7 +12,7 @@ VELOCITY_SKILLS = {
             {
                 "type": "modify_velocity",
                 "mode": "flat_total",
-                "value": 20,
+                "value": 25,
                 "duration": "this_roll",
             },
             {
@@ -138,7 +138,7 @@ VELOCITY_SKILLS = {
             {
                 "type": "modify_velocity",
                 "mode": "flat_total",
-                "value": 20,
+                "value": 25,
                 "duration": "this_roll",
             },
         ],
@@ -661,7 +661,17 @@ VELOCITY_SKILLS = {
         "target": {"scope": "self", "limit": 1},
         "effects": [
             {"type": "cap_floor", "value": 7, "duration": "this_roll"},
-            {"type": "modify_current_speed", "value": 1},
+            {
+                "type": "modify_current_speed",
+                "value": 1,
+                "condition": {"phase_min": 3, "phase_max": 3},
+            },
+            {
+                "type": "add_dkh",
+                "value": 1,
+                "duration": "this_roll",
+                "condition": {"phase_min": 4, "phase_max": 4},
+            },
         ],
         "tags": ["late", "middle", "late_race", "acceleration", "stability", "rare"],
     },

@@ -2081,18 +2081,20 @@ def add_player_aptitude(user_id, aptitude_field, amount):
         conn.close()
         return False, f"ไม่พบผู้เล่นหรือค่า Aptitude อยู่นอกช่วง 1–{MAX_APTITUDE_LEVEL}"
 
-    add_mail(
-        conn,
-        user_id,
-        "เลื่อนความถนัด",
-        f"คุณได้รับการเลื่อนระดับ {aptitude_field}",
-        "aptitude",
-        1,
-    )
+    if amount > 0:
+        add_mail(
+            conn,
+            user_id,
+            "เลื่อนความถนัด",
+            f"คุณได้รับการเลื่อนระดับ {aptitude_field}",
+            "aptitude",
+            1,
+        )
 
     conn.commit()
     conn.close()
-    return True, f"เพิ่ม {aptitude_field} +{amount} สำเร็จ"
+    sign = "+" if amount >= 0 else ""
+    return True, f"ปรับ {aptitude_field} {sign}{amount} สำเร็จ"
 
 
 def add_player_stats_point(user_id: int, amount: int):
