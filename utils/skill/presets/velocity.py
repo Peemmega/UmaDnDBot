@@ -901,7 +901,7 @@ VELOCITY_SKILLS = {
         "trigger": {"phase_min": 3, "phase_max": 4},
         "target": {"scope": "self", "limit": 1},
         "effects": [
-            {"type": "recover_stamina", "value": 10},
+            {"type": "recover_stamina", "value": 1},
             {
                 "type": "add_race_velocity_bonus",
                 "value": 4,
