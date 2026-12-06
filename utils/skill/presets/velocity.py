@@ -311,7 +311,8 @@ VELOCITY_SKILLS = {
         },
         "target": {"scope": "self", "limit": 1},
         "effects": [
-            {"type": "add_race_velocity_bonus", "value": 9},
+            {"type": "add_race_velocity_bonus", "value": 6},
+            {"type": "modify_speed_cap", "value": 3},
         ],
         "tags": ["velocity", "mid_race", "back"],
     },
@@ -623,7 +624,8 @@ VELOCITY_SKILLS = {
         },
         "target": {"scope": "self", "limit": 1},
         "effects": [
-            {"type": "add_race_velocity_bonus", "value": 6},
+            {"type": "add_race_velocity_bonus", "value": 4},
+            {"type": "modify_speed_cap", "value": 2},
         ],
         "tags": ["velocity", "mid_race", "back"],
     },

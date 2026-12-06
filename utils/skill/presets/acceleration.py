@@ -317,8 +317,19 @@ ACCELERATION_SKILLS = {
         },
         "target": {"scope": "self", "limit": 1},
         "effects": [
-            {"type": "modify_current_speed", "value": 2},
-            {"type": "cap_floor", "value": 4, "duration": "this_roll"},
+            {"type": "modify_current_speed", "value": 1},
+            {"type": "modify_speed_cap", "value": 5},
+            {
+                "type": "modify_current_speed",
+                "value": 1,
+                "condition": {"phase_min": 3, "phase_max": 3},
+            },
+            {
+                "type": "cap_floor",
+                "value": 2,
+                "duration": "this_roll",
+                "condition": {"phase_min": 4, "phase_max": 4},
+            },
         ],
         "tags": ["end", "back", "late_race", "acceleration", "rare"],
     },

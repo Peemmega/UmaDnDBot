@@ -65,6 +65,7 @@ _EFFECT_TAGS = {
     "modify_velocity": {"velocity"},
     "modify_current_speed": {"acceleration"},
     "modify_current_speed_delta": {"velocity", "debuff"},
+    "modify_speed_cap": {"velocity"},
     "recover_stamina": {"recovery", "stamina"},
     "self_heal_stamina": {"recovery", "stamina"},
     "reduce_stamina": {"debuff", "stamina"},

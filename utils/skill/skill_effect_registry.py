@@ -132,6 +132,15 @@ def _modify_current_speed(context: SkillEffectContext, effect: dict) -> SkillEff
     return SkillEffectResult([f"เร่งความเร็วขึ้น {value} ระดับ"])
 
 
+@SKILL_EFFECTS.register("modify_speed_cap")
+def _modify_speed_cap(context: SkillEffectContext, effect: dict) -> SkillEffectResult:
+    value = effect.get("value", 0)
+    context.player["skill_speed_cap_bonus"] = (
+        int(context.player.get("skill_speed_cap_bonus", 0) or 0) + value
+    )
+    return SkillEffectResult([f"ขีดจำกัดความเร็วสูงสุด +{value}"])
+
+
 @SKILL_EFFECTS.register("modify_current_speed_delta")
 def _modify_current_speed_delta(
     context: SkillEffectContext, effect: dict

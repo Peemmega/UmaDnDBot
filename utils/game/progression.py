@@ -50,6 +50,7 @@ def incrase_speed_by_acceleration(game, player: dict, multiple):
         speed_cap_base
         + effective_stats.get("effective_speed", race_profile.get("speed", 0))
         + max(0, int(player.get("zone_speed_cap_bonus", 0) or 0))
+        + max(0, int(player.get("skill_speed_cap_bonus", 0) or 0))
     )
 
     increase_speed = (ACCELERATION_BASE + (scale_up * power_stat)) * multiple

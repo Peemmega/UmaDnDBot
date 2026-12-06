@@ -1146,6 +1146,7 @@ def start_game(channel_id: int):
         }
         player["skill_cooldowns"] = {}
         player["skill_use_count"] = 0
+        player["skill_speed_cap_bonus"] = 0
         player["activated_passive_skills"] = set()
         player["used_rush"] = False
         player["used_block"] = False
