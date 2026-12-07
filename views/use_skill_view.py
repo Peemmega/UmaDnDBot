@@ -4,7 +4,7 @@ from utils.game_manager import (
     has_player_rolled_this_turn,ROLLED_ACTION_LOCK_MESSAGE,
 )
 from utils.turn_result_image import create_turn_result_card
-from utils.image_encoding import encode_png
+from utils.image_encoding import encode_webp
 
 from utils.zone.zone_manager import apply_zone_in_game
 from utils.zone.zone_embed import build_zone_used_preview_embed
@@ -81,9 +81,9 @@ class UseSkillView(discord.ui.View):
         if payload.get("show_lane_preview"):
             ranked_players = get_ranked_players(self.channel_id)
             result_card = await create_turn_result_card(game, ranked_players)
-            buffer = await encode_png(result_card)
-            file = discord.File(buffer, filename="lane_preview.png")
-            embed.set_image(url="attachment://lane_preview.png")
+            buffer = await encode_webp(result_card)
+            file = discord.File(buffer, filename="lane_preview.webp")
+            embed.set_image(url="attachment://lane_preview.webp")
 
         response_kwargs = {
             "embed": embed,

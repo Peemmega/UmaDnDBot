@@ -1,6 +1,10 @@
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile, WebSocket, WebSocketDisconnect
 from fastapi.responses import Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.middleware.gzip import GZipMiddleware
+from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.responses import FileResponse
+import anyio.to_thread
 import json
 import hmac
 import hashlib
@@ -212,9 +216,115 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+_ALREADY_COMPRESSED_SUFFIXES = (".png", ".webp", ".jpg", ".jpeg", ".gif", ".mp3", ".ogg", ".woff2")
+
+
+class SelectiveGZipMiddleware:
+    """Gzip JSON/text responses but skip image payloads that are already compressed."""
+
+    def __init__(self, app, minimum_size: int = 1024):
+        self.app = app
+        self.gzip_app = GZipMiddleware(app, minimum_size=minimum_size)
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] == "http":
+            path = scope.get("path", "").lower()
+            if path.endswith(_ALREADY_COMPRESSED_SUFFIXES):
+                await self.app(scope, receive, send)
+                return
+        await self.gzip_app(scope, receive, send)
+
+
+class CachedStaticFiles(StaticFiles):
+    """StaticFiles that adds Cache-Control so browsers/CDNs stop re-fetching unchanged files.
+
+    StaticFiles already sends ETag/Last-Modified, so revalidation is cheap (304),
+    but without max-age browsers still make a request for every use.  Files that
+    are addressed with a ?v= cache-buster can be cached for a day; others get a
+    short max-age so an overwritten upload shows up quickly.
+    """
+
+    def __init__(
+        self, *args, versioned_max_age: int = 86400, default_max_age: int = 300,
+        webp_fallback: bool = False, **kwargs,
+    ):
+        super().__init__(*args, **kwargs)
+        self.webp_fallback = webp_fallback
+        self.versioned_max_age = versioned_max_age
+        self.default_max_age = default_max_age
+
+    async def get_response(self, path, scope):
+        try:
+            response = await super().get_response(path, scope)
+        except StarletteHTTPException as exc:
+            # Stored race history still links to the old .png/.jpg names.  When
+            # only the smaller .webp sibling exists, serve that instead of 404.
+            if exc.status_code != 404 or not self.webp_fallback:
+                raise
+            stem, dot, suffix = path.rpartition(".")
+            if not dot or suffix.lower() not in ("png", "jpg", "jpeg"):
+                raise
+            full_path, stat_result = await anyio.to_thread.run_sync(self.lookup_path, f"{stem}.webp")
+            if stat_result is None:
+                raise
+            response = FileResponse(full_path, stat_result=stat_result, media_type="image/webp")
+        if response.status_code in (200, 304):
+            has_version = b"v=" in scope.get("query_string", b"")
+            max_age = self.versioned_max_age if has_version else self.default_max_age
+            response.headers["Cache-Control"] = f"public, max-age={max_age}"
+        return response
+
+
+class PublicCacheHeadersMiddleware:
+    """Add short Cache-Control to read-only preset endpoints that are identical for everyone.
+
+    /skills, /races and friends are built from static presets, yet browsers
+    re-downloaded them (tens to hundreds of KB) on every page view.  A short
+    max-age lets the browser reuse the response without any frontend change.
+    """
+
+    MAX_AGE_BY_PATH = {
+        "/skills": 300,
+        "/skills/tags": 300,
+        "/skills/categories": 300,
+        "/races": 300,
+        "/news": 60,
+    }
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        max_age = None
+        if scope["type"] == "http" and scope.get("method") == "GET":
+            max_age = self.MAX_AGE_BY_PATH.get(scope.get("path", ""))
+        if max_age is None:
+            await self.app(scope, receive, send)
+            return
+
+        async def send_with_cache(message):
+            if message["type"] == "http.response.start" and message.get("status") == 200:
+                headers = list(message.get("headers", []))
+                if not any(name.lower() == b"cache-control" for name, _ in headers):
+                    headers.append((b"cache-control", f"public, max-age={max_age}".encode()))
+                message = {**message, "headers": headers}
+            await send(message)
+
+        await self.app(scope, receive, send_with_cache)
+
+
+app.add_middleware(PublicCacheHeadersMiddleware)
+app.add_middleware(SelectiveGZipMiddleware, minimum_size=1024)
 ensure_upload_dirs()
-app.mount("/uploads", StaticFiles(directory=str(get_upload_root_dir())), name="uploads")
-app.mount("/app/assets", StaticFiles(directory=str(ASSETS_DIR)), name="app-assets")
+app.mount("/uploads", CachedStaticFiles(directory=str(get_upload_root_dir())), name="uploads")
+# Bundled assets only change on deploy, so cache them for a day regardless of query string.
+app.mount(
+    "/app/assets",
+    CachedStaticFiles(directory=str(ASSETS_DIR), default_max_age=86400, webp_fallback=True),
+    name="app-assets",
+)
 
 
 async def flush_due_registration_reports():
@@ -2464,7 +2574,9 @@ async def api_web_race_change_lane(room_id: str, payload: WebRaceLanePayload):
 async def websocket_race_room(websocket: WebSocket, room_id: str, user_id: str = ""):
     try:
         await race_web_manager.connect(room_id, websocket)
-        await race_web_manager.broadcast(room_id)
+        # Only the socket that just connected needs the initial state; the
+        # others already have it, so don't re-send it to the whole room.
+        await race_web_manager.send_state(room_id, websocket)
     except ValueError:
         await websocket.close(code=1008)
         return

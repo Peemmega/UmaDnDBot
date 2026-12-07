@@ -7,6 +7,7 @@ from utils.race.race_presets import (
     get_race_turns,
     render_path,
 )
+from utils.image_encoding import _encode_webp
 from utils.race_room_preview import create_racing_room_image
 from utils.database import get_race_rankings
 from views.join_view import LobbyView
@@ -47,11 +48,9 @@ def build_lobby_preview_file(stage_key: str, stage_data: dict) -> discord.File:
     }
 
     image = create_racing_room_image(preview_stage)
-    buffer = BytesIO()
-    image.save(buffer, format="PNG")
-    buffer.seek(0)
+    buffer = _encode_webp(image)
 
-    return discord.File(buffer, filename="race_room_preview.png")
+    return discord.File(buffer, filename="race_room_preview.webp")
 
 
 def build_lobby_message_payload(channel_id: int):

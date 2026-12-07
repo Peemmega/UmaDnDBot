@@ -3,7 +3,7 @@ from __future__ import annotations
 import os
 import re
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -139,7 +139,57 @@ def resolve_player_avatar_url(player: dict | None, fallback: str = "") -> str:
     return resolve_public_url(fallback)
 
 
+_SELF_HOSTED_MOUNTS = (
+    ("/app/assets/", lambda: BASE_DIR / "assets"),
+    ("/uploads/", get_upload_root_dir),
+)
+
+
+def localize_self_hosted_url(value: str | None) -> str:
+    """Map a URL served by this app's own StaticFiles mounts to its disk path.
+
+    Fetching our own public URL during image rendering sends every byte out
+    through the Railway edge and is billed as egress.  When the file exists on
+    local disk, return that path instead; otherwise return the value unchanged.
+    """
+    text = str(value or "").strip()
+    if not text:
+        return text
+
+    parsed = urlparse(text)
+    if parsed.scheme in ("http", "https"):
+        own_host = urlparse(get_public_base_url()).netloc.lower()
+        if parsed.netloc.lower() != own_host:
+            return text
+        url_path = parsed.path
+    elif text.startswith("/"):
+        url_path = parsed.path
+    else:
+        return text
+
+    url_path = unquote(url_path)
+    for prefix, root_factory in _SELF_HOSTED_MOUNTS:
+        if not url_path.startswith(prefix):
+            continue
+        root = Path(root_factory()).resolve()
+        candidate = (root / url_path[len(prefix):].lstrip("/")).resolve()
+        if root not in candidate.parents:
+            continue
+        if candidate.is_file():
+            return str(candidate)
+        # Old PNG/JPG names stored in race history still resolve once the
+        # original was replaced by its WebP sibling.
+        webp = candidate.with_suffix(".webp")
+        if candidate.suffix.lower() in (".png", ".jpg", ".jpeg") and webp.is_file():
+            return str(webp)
+    return text
+
+
 def resolve_player_render_image(player: dict | None, fallback: str = "") -> str:
+    return localize_self_hosted_url(_resolve_player_render_image(player, fallback))
+
+
+def _resolve_player_render_image(player: dict | None, fallback: str = "") -> str:
     player = player or {}
     is_mob_player = str(player.get("user_id") or "").startswith("mob_") or bool(player.get("is_mob"))
 

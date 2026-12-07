@@ -191,30 +191,46 @@ class RaceWebManager:
         return buffer.getvalue()
 
     async def build_player_preview_png(self, room_id: str, user_id: str) -> bytes:
-        card, room_id, user_id, preview_version = await self._build_player_preview_card(
-            room_id, user_id
-        )
-        cache_key = (str(room_id), str(user_id), preview_version)
+        cache_key = self._preview_cache_key(room_id, user_id)
         cached = self.preview_png_cache.get(cache_key)
         if cached is not None:
             return cached
+        card, room_id, user_id, preview_version = await self._build_player_preview_card(
+            room_id, user_id
+        )
+        cache_key = (room_id, user_id, preview_version)
         png_bytes = self._encode_preview_png(card)
         self.preview_png_cache[cache_key] = png_bytes
         self._prune_preview_cache(room_id, user_id, preview_version)
         return png_bytes
 
     async def build_player_preview_webp(self, room_id: str, user_id: str) -> bytes:
-        card, room_id, user_id, preview_version = await self._build_player_preview_card(
-            room_id, user_id
-        )
-        cache_key = (str(room_id), str(user_id), preview_version)
+        cache_key = self._preview_cache_key(room_id, user_id)
         cached = self.preview_webp_cache.get(cache_key)
         if cached is not None:
             return cached
+        card, room_id, user_id, preview_version = await self._build_player_preview_card(
+            room_id, user_id
+        )
+        cache_key = (room_id, user_id, preview_version)
         webp_bytes = self._encode_preview_webp(card)
         self.preview_webp_cache[cache_key] = webp_bytes
         self._prune_preview_cache(room_id, user_id, preview_version)
         return webp_bytes
+
+    def _preview_cache_key(self, room_id: str, user_id: str) -> tuple[str, str, int]:
+        """Cache key for a player's preview, computed without rendering the card."""
+        game = self._get_room(room_id)
+        player_id, player = self._find_player_entry(game, str(user_id))
+        if player is None:
+            raise ValueError("Player is not in this race room")
+        if not (player.get("web_last_roll_result") or {}):
+            raise ValueError("No race roll preview available for this player")
+        return (
+            str(room_id),
+            str(user_id),
+            int(game.get("updated_at") or self._now()),
+        )
 
     async def _build_player_preview_card(self, room_id: str, user_id: str):
         game = self._get_room(room_id)
@@ -973,18 +989,25 @@ class RaceWebManager:
         if not sockets:
             self.connections.pop(room_id, None)
 
+    def _build_state_payload(self, room_id: str) -> dict[str, Any]:
+        try:
+            return {"type": "RACE_STATE", "room": self.get_room(room_id)}
+        except ValueError:
+            return {"type": "RACE_CLOSED", "room_id": room_id}
+
+    async def send_state(self, room_id: str, websocket: WebSocket) -> None:
+        """Send the current room state to a single socket (e.g. on connect)."""
+        try:
+            await websocket.send_json(self._build_state_payload(room_id))
+        except Exception:
+            self.disconnect(room_id, websocket)
+
     async def broadcast(self, room_id: str) -> None:
         sockets = list(self.connections.get(room_id, set()))
         if not sockets:
             return
 
-        try:
-            payload: dict[str, Any] = {
-                "type": "RACE_STATE",
-                "room": self.get_room(room_id),
-            }
-        except ValueError:
-            payload = {"type": "RACE_CLOSED", "room_id": room_id}
+        payload = self._build_state_payload(room_id)
 
         stale = []
         for websocket in sockets:

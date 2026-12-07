@@ -2,6 +2,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 from io import BytesIO
 import aiohttp
+import asyncio
+from utils.profile_images import localize_self_hosted_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 ASSETS_DIR = BASE_DIR / "assets"
@@ -100,9 +102,14 @@ def draw_debug_grid(draw):
         draw.text((2, y + 2), str(y), fill=(0, 0, 255))
 
 async def get_circle_avatar(url: str, size=(250, 250)) -> Image.Image:
-    async with aiohttp.ClientSession() as session:
-        async with session.get(url) as resp:
-            data = await resp.read()
+    local_source = localize_self_hosted_url(url)
+    if local_source != url and Path(local_source).is_file():
+        # Our own uploads/assets: read from disk instead of looping through the public URL.
+        data = await asyncio.to_thread(Path(local_source).read_bytes)
+    else:
+        async with aiohttp.ClientSession() as session:
+            async with session.get(url) as resp:
+                data = await resp.read()
 
     avatar = Image.open(BytesIO(data)).convert("RGBA")
     avatar = avatar.resize(size)

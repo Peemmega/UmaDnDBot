@@ -4,7 +4,7 @@ from discord.ext import commands
 from utils.database import ensure_player, update_player_username,set_player_zone_name,set_player_zone_image_url,set_all_aptitude
 from views.profile_stat_view import ProfileStatView, build_stat_embed
 from utils.player_card import create_stats_card
-from utils.image_encoding import encode_png
+from utils.image_encoding import encode_webp
 from utils.icon_presets import GRADE_TEXT
 from utils.profile_images import resolve_player_avatar_url
 from utils.profile_identity import get_profile_identity
@@ -73,9 +73,9 @@ class ProfileCog(commands.Cog):
 
         image = await create_stats_card(player, avatar_url)
 
-        buffer = await encode_png(image)
+        buffer = await encode_webp(image)
 
-        file = discord.File(fp=buffer, filename="profile_card.png")
+        file = discord.File(fp=buffer, filename="profile_card.webp")
         await interaction.followup.send(
             file=file,
             view=OpenStatMenuView(interaction.user.id),

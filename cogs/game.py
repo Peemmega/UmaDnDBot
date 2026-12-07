@@ -6,7 +6,7 @@ import random
 from types import SimpleNamespace
 
 from utils.race_dice_preview import create_race_dice_preview
-from utils.image_encoding import encode_png
+from utils.image_encoding import encode_webp
 from utils.mob.mob_fast_output import build_mob_fast_roll_text
 
 from views.confirmDeleteGameView import ConfirmDeleteView
@@ -55,8 +55,8 @@ def should_render_mob_preview(game: dict | None = None) -> bool:
 
 async def build_turn_result_discord_file(game: dict, ranked_players):
     result_card = await create_turn_result_card(game, ranked_players)
-    buffer = await encode_png(result_card)
-    return discord.File(buffer, filename="turn_result.png")
+    buffer = await encode_webp(result_card)
+    return discord.File(buffer, filename="turn_result.webp")
 
 
 from utils.database import ensure_player
@@ -470,10 +470,10 @@ class GameCog(commands.GroupCog, name="game"):
                     path_label=payload["path_effect"]["label"],
                     character_image_url=resolve_player_render_image(player),
                 )
-                buffer = await encode_png(card)
+                buffer = await encode_webp(card)
                 await interaction.followup.send(
                     content=f"{player.get('username')}",
-                    file=discord.File(buffer, filename="race_dice_preview.png"),
+                    file=discord.File(buffer, filename="race_dice_preview.webp"),
                 )
             else:
                 await interaction.followup.send(
@@ -508,7 +508,7 @@ class GameCog(commands.GroupCog, name="game"):
             )
             await interaction.followup.send(
                 content=f"Admin ทอยแทน <@{user_id}>",
-                file=discord.File(await encode_png(card), filename="race_dice_preview.png"),
+                file=discord.File(await encode_webp(card), filename="race_dice_preview.webp"),
             )
         else:
             await interaction.followup.send(
@@ -577,7 +577,7 @@ class GameCog(commands.GroupCog, name="game"):
 
                 try:
                     result_file = await build_turn_result_discord_file(game, ranked_players)
-                    confirm_embed.set_image(url="attachment://turn_result.png")
+                    confirm_embed.set_image(url="attachment://turn_result.webp")
                     send_kwargs["file"] = result_file
                 except Exception as exc:
                     print("Turn result image error:", exc)
@@ -1064,7 +1064,7 @@ class GameCog(commands.GroupCog, name="game"):
         send_kwargs = {"embed": embed}
         try:
             result_file = await build_turn_result_discord_file(game, ranked_players)
-            embed.set_image(url="attachment://turn_result.png")
+            embed.set_image(url="attachment://turn_result.webp")
             send_kwargs["file"] = result_file
         except Exception as exc:
             print("Next turn result image error:", exc)
@@ -1096,8 +1096,8 @@ class GameCog(commands.GroupCog, name="game"):
                         path_label=payload["path_effect"]["label"],
                         character_image_url=resolve_player_render_image(player),
                     )
-                    buffer = await encode_png(card)
-                    file = discord.File(buffer, filename="race_dice_preview.png")
+                    buffer = await encode_webp(card)
+                    file = discord.File(buffer, filename="race_dice_preview.webp")
                     await send_func(content=f"{player.get('username') }", file=file)
                 else:
                     await send_func(
@@ -1313,9 +1313,9 @@ class GameCog(commands.GroupCog, name="game"):
             character_image_url=resolve_player_render_image(game_player, avatar_url),
         )
 
-        buffer = await encode_png(card)
+        buffer = await encode_webp(card)
 
-        file = discord.File(buffer, filename="race_dice_preview.png")
+        file = discord.File(buffer, filename="race_dice_preview.webp")
 
         send_kwargs = {
             "content": f"<@{interaction.user.id}>",

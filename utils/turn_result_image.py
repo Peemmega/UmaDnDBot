@@ -9,7 +9,11 @@ from typing import Any
 import aiohttp
 from PIL import Image, ImageDraw, ImageFont, ImageOps, UnidentifiedImageError
 
-from utils.profile_images import is_local_filesystem_path, resolve_player_render_image
+from utils.profile_images import (
+    is_local_filesystem_path,
+    localize_self_hosted_url,
+    resolve_player_render_image,
+)
 from utils.race.race_presets import (
     PATH_TYPE_TEXT,
     build_path_effect_text,
@@ -58,7 +62,7 @@ BLACK = (28, 28, 28, 255)
 GREEN = (91, 183, 0, 255)
 CUSTOM_EMOJI_RE = re.compile(r"<a?:([A-Za-z0-9_]+):\d+>")
 EFFECT_TOKEN_RE = re.compile(r"(STA|SPD|POW|GUT|WIT)")
-DEFAULT_AVATAR = ASSETS_DIR / "characters" / "mob_01.png"
+DEFAULT_AVATAR = ASSETS_DIR / "characters" / "mob_01.webp"
 
 
 def _font(
@@ -75,7 +79,7 @@ async def _load_avatar_image(source: str, size: tuple[int, int]) -> Image.Image:
     image = None
 
     try:
-        source_text = str(source or "").strip()
+        source_text = localize_self_hosted_url(str(source or "").strip())
         local_path = Path(source_text.replace("file://", "")) if source_text else None
 
         if local_path and local_path.exists():

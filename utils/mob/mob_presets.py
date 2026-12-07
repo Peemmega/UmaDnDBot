@@ -26,14 +26,14 @@ thumnails = {
     "AdmireVega": "https://media.discordapp.net/attachments/697810514448744448/1522305957722325244/admire_vega.png?ex=6a47fd67&is=6a46abe7&hm=d4e64cde381980479b1391603f6dc1f9cdf5b3c93da1c68e7121d23278e0d813&=&format=webp&quality=lossless&width=690&height=707",
     "JunglePocket": "https://media.discordapp.net/attachments/697810514448744448/1522305958297075852/jungle_pocket.png?ex=6a47fd67&is=6a46abe7&hm=e41dcb29a8cf4cabdf9f3cdcb399a251958d699d0e61731de29319efdbf8c3ec&=&format=webp&quality=lossless&width=837&height=870",
     "TamamoCross": "/app/assets/characters/tamamo_cross.webp",
-    "TokaiTeio": "/app/assets/characters/tokai_teio.png",
-    "SakuraBakushinO": "/app/assets/characters/sakura_bakushin_o.png",
-    "SymboliRudolf": "/app/assets/characters/symboli_rudolf.png",
-    "NaritaBrian": "/app/assets/characters/narita_brain.png",
-    "KitasanBlack": "/app/assets/characters/kitasan_black.png",
-    "Duramente": "/app/assets/characters/duramente.png",
-    "ChevalGrand": "/app/assets/characters/cheval_grand.png",
-    "CalstoneLightO": "/app/assets/characters/calstone_light_o.png",
+    "TokaiTeio": "/app/assets/characters/tokai_teio.webp",
+    "SakuraBakushinO": "/app/assets/characters/sakura_bakushin_o.webp",
+    "SymboliRudolf": "/app/assets/characters/symboli_rudolf.webp",
+    "NaritaBrian": "/app/assets/characters/narita_brain.webp",
+    "KitasanBlack": "/app/assets/characters/kitasan_black.webp",
+    "Duramente": "/app/assets/characters/duramente.webp",
+    "ChevalGrand": "/app/assets/characters/cheval_grand.webp",
+    "CalstoneLightO": "/app/assets/characters/calstone_light_o.webp",
     "aaa": "",
 }
 
@@ -61,7 +61,7 @@ MOB_PRESETS = {
     # Rookie
     "rookie_front": {
         "name": 'Faster than Ray',
-        "avatar": CHARACTER_DIR / "mob_01.png",
+        "avatar": CHARACTER_DIR / "mob_01.webp",
         "thumnail": thumnails["Rookie1"],
         "style": 'Front',
         "race_profile": {
@@ -94,7 +94,7 @@ MOB_PRESETS = {
     },
     "rookie_pace": {
         "name": 'Sarasate Opera',
-        "avatar": CHARACTER_DIR / "mob_02.png",
+        "avatar": CHARACTER_DIR / "mob_02.webp",
         "thumnail": thumnails["Rookie2"],
         "style": 'Pace',
         "race_profile": {
@@ -127,7 +127,7 @@ MOB_PRESETS = {
     },
     "rookie_late": {
         "name": 'Hexa Canyon',
-        "avatar": CHARACTER_DIR / "mob_03.png",
+        "avatar": CHARACTER_DIR / "mob_03.webp",
         "thumnail": thumnails["Rookie3"],
         "style": 'Late',
         "race_profile": {
@@ -160,7 +160,7 @@ MOB_PRESETS = {
     },
     "rookie_end": {
         "name": 'Sunfish Ray',
-        "avatar": CHARACTER_DIR / "mob_04.png",
+        "avatar": CHARACTER_DIR / "mob_04.webp",
         "thumnail": thumnails["Rookie4"],
         "style": 'End',
         "race_profile": {
@@ -193,7 +193,7 @@ MOB_PRESETS = {
     },
     "rookie_alt_front": {
         "name": 'Apple Cider',
-        "avatar": CHARACTER_DIR / "mob_01.png",
+        "avatar": CHARACTER_DIR / "mob_01.webp",
         "thumnail": thumnails["Rookie1"],
         "style": 'Front',
         "race_profile": {
@@ -226,7 +226,7 @@ MOB_PRESETS = {
     },
     "rookie_alt_pace": {
         "name": 'Shindo Runrun',
-        "avatar": CHARACTER_DIR / "mob_02.png",
+        "avatar": CHARACTER_DIR / "mob_02.webp",
         "thumnail": thumnails["Rookie2"],
         "style": 'Pace',
         "race_profile": {
@@ -259,7 +259,7 @@ MOB_PRESETS = {
     },
     "rookie_alt_late": {
         "name": "Dominant Power",
-        "avatar": CHARACTER_DIR / "mob_03.png",
+        "avatar": CHARACTER_DIR / "mob_03.webp",
         "thumnail": thumnails["Rookie3"],
         "style": "Late",
         "race_profile": {
@@ -292,7 +292,7 @@ MOB_PRESETS = {
     },
     "rookie_alt_end": {
         "name": "Waltz of Shadow",
-        "avatar": CHARACTER_DIR / "mob_04.png",
+        "avatar": CHARACTER_DIR / "mob_04.webp",
         "thumnail": thumnails["Rookie4"],
         "style": "End",
         "race_profile": {
@@ -444,7 +444,7 @@ MOB_PRESETS = {
     },
     "tokai_teio": {
         "name": "Tokai Teio",
-        "avatar": CHARACTER_DIR / "tokai_teio.png",
+        "avatar": CHARACTER_DIR / "tokai_teio.webp",
         "thumnail": thumnails["TokaiTeio"],
         "style": "Pace",
         "race_profile": {
@@ -485,7 +485,7 @@ MOB_PRESETS = {
     # LEVEL 2
     "fujimasa_march": {
         "name": "Fujimasa March",
-        "avatar": CHARACTER_DIR / "fujimasa_march.png",
+        "avatar": CHARACTER_DIR / "fujimasa_march.webp",
         "thumnail": thumnails["FujimasaMarch"],
         "style": "Pace",
         "race_profile": {
@@ -519,7 +519,7 @@ MOB_PRESETS = {
     # LEVEL 3
     "beyond_the_light": {
         "name": "Beyond The Light",
-        "avatar": CHARACTER_DIR / "beyond_the_light.jpg",
+        "avatar": CHARACTER_DIR / "beyond_the_light.webp",
         "thumnail": thumnails["BeyondTheLight"],
         "style": "Pace",
         "race_profile": {
@@ -547,7 +547,7 @@ MOB_PRESETS = {
     # LEVEL 4
     "oguri_cap": {
         "name": "Oguri Cap",
-        "avatar": CHARACTER_DIR / "oguri_cap.png",
+        "avatar": CHARACTER_DIR / "oguri_cap.webp",
         "thumnail": thumnails["OguriCap"],
         "style": "Late",
         "race_profile": {
@@ -574,7 +574,7 @@ MOB_PRESETS = {
     },
     "narita_top_road": {
         "name": "Narita Top Road",
-        "avatar": CHARACTER_DIR / "narita_top_road.png",
+        "avatar": CHARACTER_DIR / "narita_top_road.webp",
         "thumnail": thumnails["NaritaTopRoad"],
         "style": "Pace",
         "race_profile": {
@@ -602,7 +602,7 @@ MOB_PRESETS = {
     },
     "admire_vega": {
         "name": "Admire Vega",
-        "avatar": CHARACTER_DIR / "admire_vega.png",
+        "avatar": CHARACTER_DIR / "admire_vega.webp",
         "thumnail": thumnails["AdmireVega"],
         "style": "End",
         "race_profile": {
@@ -629,7 +629,7 @@ MOB_PRESETS = {
     },
     "tm_opera_o": {
         "name": "TM Opera O",
-        "avatar": CHARACTER_DIR / "tm_opera_o.png",
+        "avatar": CHARACTER_DIR / "tm_opera_o.webp",
         "thumnail": thumnails["TMOperaO"],
         "style": "Pace",
         "race_profile": {
@@ -655,7 +655,7 @@ MOB_PRESETS = {
     },
     "jungle_pocket": {
         "name": "Jungle Pocket",
-        "avatar": CHARACTER_DIR / "jungle_pocket.png",
+        "avatar": CHARACTER_DIR / "jungle_pocket.webp",
         "thumnail": thumnails["JunglePocket"],
         "style": "Late",
         "race_profile": {
@@ -684,7 +684,7 @@ MOB_PRESETS = {
     # LEVEL 5
     "obey_your_master": {
         "name": "Obey Your Master",
-        "avatar": CHARACTER_DIR / "obey_your_master.jpg",
+        "avatar": CHARACTER_DIR / "obey_your_master.webp",
         "thumnail": thumnails["ObeyYourMaster"],
         "style": "End",
         "race_profile": {
@@ -712,7 +712,7 @@ MOB_PRESETS = {
     # LEVEL 6
     "sakura_bakushin_o": {
         "name": "Sakura Bakushin O",
-        "avatar": CHARACTER_DIR / "sakura_bakushin_o.png",
+        "avatar": CHARACTER_DIR / "sakura_bakushin_o.webp",
         "thumnail": thumnails["SakuraBakushinO"],
         "style": "Front",
         "race_profile": {
@@ -739,7 +739,7 @@ MOB_PRESETS = {
     },
     "cheval_grand": {
         "name": "Cheval Grand",
-        "avatar": CHARACTER_DIR / "cheval_grand.png",
+        "avatar": CHARACTER_DIR / "cheval_grand.webp",
         "thumnail": thumnails["ChevalGrand"],
         "style": "Pace",
         "race_profile": {
@@ -766,7 +766,7 @@ MOB_PRESETS = {
     },
     "calstone_light_o": {
         "name": "Calstone Light O",
-        "avatar": CHARACTER_DIR / "calstone_light_o.png",
+        "avatar": CHARACTER_DIR / "calstone_light_o.webp",
         "thumnail": thumnails["CalstoneLightO"],
         "style": "Front",
         "race_profile": {
@@ -794,7 +794,7 @@ MOB_PRESETS = {
     # LEVEL 7 21
     "verxina": {
         "name": "Verxina",
-        "avatar": CHARACTER_DIR / "verxina.png",
+        "avatar": CHARACTER_DIR / "verxina.webp",
         "thumnail": thumnails["Verxina"],
         "style": "Front",
         "race_profile": {
@@ -822,7 +822,7 @@ MOB_PRESETS = {
     },
     "special_week": {
         "name": "Special Week",
-        "avatar": CHARACTER_DIR / "special_week.png",
+        "avatar": CHARACTER_DIR / "special_week.webp",
         "thumnail": thumnails["SpecialWeek"],
         "style": "Pace",
         "race_profile": {
@@ -849,7 +849,7 @@ MOB_PRESETS = {
     },
     "silent_suzuka": {
         "name": "Silent Suzuka",
-        "avatar": CHARACTER_DIR / "silent_suzuka.png",
+        "avatar": CHARACTER_DIR / "silent_suzuka.webp",
         "thumnail": thumnails["SilentSuzuka"],
         "style": "Front",
         "race_profile": {
@@ -876,7 +876,7 @@ MOB_PRESETS = {
     },
     "duramente": {
         "name": "Duramente",
-        "avatar": CHARACTER_DIR / "duramente.png",
+        "avatar": CHARACTER_DIR / "duramente.webp",
         "thumnail": thumnails["Duramente"],
         "style": "End",
         "race_profile": {
@@ -905,7 +905,7 @@ MOB_PRESETS = {
     # LEVEL 7.5 22
     "kitasan_black": {
         "name": "Kitasan Black",
-        "avatar": CHARACTER_DIR / "kitasan_black.png",
+        "avatar": CHARACTER_DIR / "kitasan_black.webp",
         "thumnail": thumnails["KitasanBlack"],
         "style": "Front",
         "race_profile": {
@@ -933,7 +933,7 @@ MOB_PRESETS = {
     },
     "still_in_love": {
         "name": "Still In Love",
-        "avatar": CHARACTER_DIR / "still_in_love.png",
+        "avatar": CHARACTER_DIR / "still_in_love.webp",
         "thumnail": thumnails["StillInLove"],
         "style": "Late",
         "race_profile": {
@@ -960,7 +960,7 @@ MOB_PRESETS = {
     },
     "almond_eye": {
         "name": "Almond Eye",
-        "avatar": CHARACTER_DIR / "almond_eye.png",
+        "avatar": CHARACTER_DIR / "almond_eye.webp",
         "thumnail": thumnails["AlmondEye"],
         "style": "Pace",
         "race_profile": {
@@ -987,7 +987,7 @@ MOB_PRESETS = {
     },
     "orfevre": {
         "name": "Orfevre",
-        "avatar": CHARACTER_DIR / "orfevre.png",
+        "avatar": CHARACTER_DIR / "orfevre.webp",
         "thumnail": thumnails["Orfevre"],
         "style": "End",
         "race_profile": {
@@ -1014,7 +1014,7 @@ MOB_PRESETS = {
     },
     "gentildonna": {
         "name": "Gentildonna",
-        "avatar": CHARACTER_DIR / "gentildonna.png",
+        "avatar": CHARACTER_DIR / "gentildonna.webp",
         "thumnail": thumnails["Gentildonna"],
         "style": "Pace",
         "race_profile": {
@@ -1040,7 +1040,7 @@ MOB_PRESETS = {
     },
     "narita_brain": {
         "name": "Narita Brian",
-        "avatar": CHARACTER_DIR / "narita_brain.png",
+        "avatar": CHARACTER_DIR / "narita_brain.webp",
         "thumnail": thumnails["NaritaBrian"],
         "style": "Pace",
         "race_profile": {
@@ -1068,7 +1068,7 @@ MOB_PRESETS = {
     # LEVEL 8 23
     "symboli_rudolf": {
         "name": "Symboli Rudolf",
-        "avatar": CHARACTER_DIR / "symboli_rudolf.png",
+        "avatar": CHARACTER_DIR / "symboli_rudolf.webp",
         "thumnail": thumnails["SymboliRudolf"],
         "style": "Late",
         "race_profile": {
@@ -1096,7 +1096,7 @@ MOB_PRESETS = {
     # LEVEL 99
     "equinox": {
         "name": "Equinox",
-        "avatar": CHARACTER_DIR / "equinox.png",
+        "avatar": CHARACTER_DIR / "equinox.webp",
         "thumnail": thumnails["Equinox"],
         "style": "Pace",
         "race_profile": {

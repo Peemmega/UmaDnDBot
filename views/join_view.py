@@ -24,7 +24,7 @@ from utils.race.race_weather import weather_label
 
 import math
 from utils.profile_images import resolve_player_avatar_url, resolve_player_render_image
-from utils.image_encoding import encode_png
+from utils.image_encoding import encode_webp
 from views.lobby_management_views import (
     AddBotView,
     SettingsView,
@@ -299,8 +299,8 @@ class LobbyView(discord.ui.View):
                         path_label=payload["path_effect"]["label"],
                         character_image_url=resolve_player_render_image(player),
                     )
-                    buffer = await encode_png(card)
-                    file = discord.File(buffer, filename="race_dice_preview.png")
+                    buffer = await encode_webp(card)
+                    file = discord.File(buffer, filename="race_dice_preview.webp")
                     await interaction.followup.send(
                         content=f"{player.get('username')}",
                         file=file,

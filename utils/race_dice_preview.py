@@ -7,6 +7,7 @@ from utils.race.wit import build_single_wit_regen_text
 from utils.race.runtime_stamina import format_runtime_stamina
 from utils.race.result_display import format_bonus_display, format_stamina_line
 import aiohttp
+from utils.profile_images import localize_self_hosted_url
 import re
 from collections import OrderedDict
 from functools import lru_cache
@@ -27,7 +28,7 @@ ICON_MAP = {
     "Block": ASSETS_DIR / "icons" / "block_icon.png",
 }
 
-DEFAULT_IMAGE = BASE_DIR / "assets" / "characters" / "mob_01.png"
+DEFAULT_IMAGE = BASE_DIR / "assets" / "characters" / "mob_01.webp"
 # Bounded LRU: keys include file mtimes, so an unbounded dict kept every old
 # avatar version (full RGBA bitmaps) alive for the life of the process.
 _REMOTE_IMAGE_CACHE: "OrderedDict[str, Image.Image]" = OrderedDict()
@@ -66,7 +67,7 @@ async def load_image_url(path_or_url):
         if not path_or_url:
             raise ValueError("empty image path")
 
-        path_or_url = str(path_or_url)
+        path_or_url = localize_self_hosted_url(str(path_or_url))
         cached = _cache_get(path_or_url)
         if cached is not None:
             return cached.copy()
