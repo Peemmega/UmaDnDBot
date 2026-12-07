@@ -2452,6 +2452,11 @@ def save_player_skill_loadout_preset(
     )
     conn.commit()
     conn.close()
+    return {
+        "slot": preset_slot,
+        "name": preset_name,
+        "skill_ids": safe_skill_ids,
+    }
 
 
 APTITUDE_FIELDS = (
