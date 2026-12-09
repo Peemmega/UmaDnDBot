@@ -192,7 +192,7 @@ class TurnConfirmView(discord.ui.View):
             ephemeral=True
         )
 
-    @discord.ui.button(label="Block", style=discord.ButtonStyle.danger, emoji="🛡️")
+    @discord.ui.button(label="Delay", style=discord.ButtonStyle.danger, emoji="🛡️")
     async def block_button(self, interaction: discord.Interaction, button: discord.ui.Button):
         success, result = use_block(self.channel_id, interaction.user.id)
         if not success:
@@ -200,7 +200,7 @@ class TurnConfirmView(discord.ui.View):
             return
 
         await interaction.response.send_message(
-            f"ใช้ Block ใส่ {format_player_reference(result['target_id'], result.get('target'))} สำเร็จ\n"
+            f"ใช้ Delay ใส่ {format_player_reference(result['target_id'], result.get('target'))} สำเร็จ\n"
             f"ถอยหลัง {result['move_back']} แต้ม",
         )
     @discord.ui.button(label="Rush", style=discord.ButtonStyle.primary, emoji="⚡")

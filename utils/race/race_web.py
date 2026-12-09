@@ -639,7 +639,7 @@ class RaceWebManager:
         target_name = self._player_label(result.get("target_id"), target)
         self._log(
             game,
-            f"{player_name} used Block on {target_name}",
+            f"{player_name} used Delay on {target_name}",
             {
                 **result,
                 "action_type": "block",

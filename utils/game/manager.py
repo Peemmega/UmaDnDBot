@@ -1534,7 +1534,7 @@ def use_block(channel_id: int, user_id: int):
         return False, "ไม่พบผู้เล่น"
 
     if player["used_block"]:
-        return False, "คุณใช้ Block ไปแล้วในเทิร์นนี้"
+        return False, "คุณใช้ Delay ไปแล้วในเทิร์นนี้"
 
     behind_players = _get_block_candidates(channel_id, user_id)
     if any(is_in_gold_range_against(player, info) for _, _, info in behind_players):
@@ -1565,7 +1565,7 @@ def use_block(channel_id: int, user_id: int):
         {
             "move_back": move_back,
             "new_score": player["score"],
-            "summary": f"Block moved back {move_back} point(s)",
+            "summary": f"Delay moved back {move_back} point(s)",
         },
         target_id=target_id,
     )
