@@ -1200,12 +1200,6 @@ def mark_registration_reported(race_id: str) -> None:
         )
 
 
-def list_registration_report_ids() -> set[str]:
-    with database_connection() as conn:
-        rows = conn.execute("SELECT race_id FROM race_registration_reports").fetchall()
-    return {str(row["race_id"]) for row in rows}
-
-
 def list_community_events() -> list[dict]:
     with database_connection() as conn:
         rows = conn.execute(
@@ -1234,141 +1228,6 @@ def create_community_event(event: dict) -> dict:
             ),
         )
     return event
-
-
-def upsert_race_ranking(stage_key: str, user_id, score: int, style: str) -> bool:
-    conn = get_connection()
-    cursor = conn.cursor()
-
-    cursor.execute(
-        """
-    SELECT best_score
-    FROM race_rankings
-    WHERE stage_key = ? AND user_id = ?
-    """,
-        (stage_key, str(user_id)),
-    )
-    row = cursor.fetchone()
-
-    if row is not None and int(row["best_score"]) >= int(score):
-        conn.close()
-        return False
-
-    cursor.execute(
-        """
-    INSERT INTO race_rankings (stage_key, user_id, best_score, style, updated_at)
-    VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP)
-    ON CONFLICT(stage_key, user_id) DO UPDATE SET
-        best_score = excluded.best_score,
-        style = excluded.style,
-        updated_at = CURRENT_TIMESTAMP
-    """,
-        (stage_key, str(user_id), int(score), str(style)),
-    )
-
-    conn.commit()
-    conn.close()
-    return True
-
-
-def record_race_rankings(stage_key: str, ranked_players) -> int:
-    updated_count = 0
-
-    for user_id, info in ranked_players:
-        if str(user_id).startswith("mob_") or info.get("is_mob"):
-            continue
-
-        updated = upsert_race_ranking(
-            stage_key=stage_key,
-            user_id=user_id,
-            score=info.get("score", 0),
-            style=info.get("style", "-"),
-        )
-        if updated:
-            updated_count += 1
-
-    return updated_count
-
-
-def record_race_turn_positions(game: dict, turn_number: int) -> str | None:
-    """Store one end-of-turn leaderboard for a race that otherwise lives in memory."""
-    players = game.get("players") or {}
-    stage_key = str(game.get("stage_key") or "unknown")
-    if not players or turn_number < 1:
-        return None
-
-    event_id = game.get("race_event_id")
-    if not event_id:
-        import uuid
-
-        event_id = uuid.uuid4().hex
-        game["race_event_id"] = event_id
-
-    ranked_players = sorted(
-        players.items(),
-        key=lambda item: int(item[1].get("score", 0) or 0),
-        reverse=True,
-    )
-    previous_scores = game.get("turn_snapshot_scores") or {}
-    room_id = game.get("room_id") or game.get("channel_id")
-
-    with database_connection() as conn:
-        cursor = conn.cursor()
-        cursor.execute(
-            """
-            INSERT INTO race_events (event_id, stage_key, stage_name, race_mode, room_id)
-            VALUES (?, ?, ?, ?, ?)
-            ON CONFLICT(event_id) DO UPDATE SET
-                last_logged_at = CURRENT_TIMESTAMP,
-                race_mode = excluded.race_mode
-            """,
-            (
-                event_id,
-                stage_key,
-                str(game.get("stage_name") or stage_key),
-                str(game.get("race_mode") or "discord_classic"),
-                str(room_id) if room_id is not None else None,
-            ),
-        )
-
-        for position, (player_id, player) in enumerate(ranked_players, start=1):
-            player_key = str(player_id)
-            score = int(player.get("score", 0) or 0)
-            cursor.execute(
-                """
-                INSERT INTO race_turn_positions (
-                    event_id, turn_number, player_id, player_name, is_mob,
-                    position, score, score_gain, style, lane
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                ON CONFLICT(event_id, turn_number, player_id) DO UPDATE SET
-                    player_name = excluded.player_name,
-                    is_mob = excluded.is_mob,
-                    position = excluded.position,
-                    score = excluded.score,
-                    score_gain = excluded.score_gain,
-                    style = excluded.style,
-                    lane = excluded.lane,
-                    recorded_at = CURRENT_TIMESTAMP
-                """,
-                (
-                    event_id,
-                    int(turn_number),
-                    player_key,
-                    str(
-                        player.get("display_name")
-                        or player.get("username")
-                        or player_key
-                    ),
-                    int(bool(player.get("is_mob"))),
-                    position,
-                    score,
-                    score - int(previous_scores.get(player_id, 0) or 0),
-                    str(player.get("style") or ""),
-                    int(player.get("current_lane", 0) or 0) or None,
-                ),
-            )
-
-    return event_id
 
 
 def record_race_action(
@@ -1448,66 +1307,6 @@ def record_race_action(
 
     game.setdefault("race_action_logs", []).append(action_log)
     return event_id
-
-
-def get_race_event(event_id: str) -> dict | None:
-    with database_connection() as conn:
-        cursor = conn.cursor()
-        event = cursor.execute(
-            """SELECT event_id, stage_key, stage_name, race_mode, room_id,
-                      started_at, last_logged_at
-               FROM race_events WHERE event_id = ?""",
-            (event_id,),
-        ).fetchone()
-        if event is None:
-            return None
-        rows = cursor.execute(
-            """SELECT turn_number, player_id, player_name, is_mob, position,
-                      score, score_gain, style, lane, recorded_at
-               FROM race_turn_positions
-               WHERE event_id = ?
-               ORDER BY turn_number ASC, position ASC""",
-            (event_id,),
-        ).fetchall()
-
-        actions = cursor.execute(
-            """SELECT action_id, turn_number, player_id, player_name, action_type,
-                      target_id, target_name, details_json, recorded_at
-               FROM race_actions WHERE event_id = ?
-               ORDER BY turn_number ASC, action_id ASC""",
-            (event_id,),
-        ).fetchall()
-
-    return {
-        "event": dict(event),
-        "turns": [dict(row) for row in rows],
-        "actions": [
-            {**dict(row), "details": json.loads(row["details_json"] or "{}")}
-            for row in actions
-        ],
-    }
-
-
-def list_race_events(stage_key: str | None = None, limit: int = 20) -> list[dict]:
-    limit = max(1, min(int(limit), 100))
-    with database_connection() as conn:
-        cursor = conn.cursor()
-        if stage_key:
-            rows = cursor.execute(
-                """SELECT event_id, stage_key, stage_name, race_mode, room_id,
-                          started_at, last_logged_at
-                   FROM race_events WHERE stage_key = ?
-                   ORDER BY last_logged_at DESC LIMIT ?""",
-                (stage_key, limit),
-            ).fetchall()
-        else:
-            rows = cursor.execute(
-                """SELECT event_id, stage_key, stage_name, race_mode, room_id,
-                          started_at, last_logged_at
-                   FROM race_events ORDER BY last_logged_at DESC LIMIT ?""",
-                (limit,),
-            ).fetchall()
-    return [dict(row) for row in rows]
 
 
 def clear_race_rankings(stage_key: str | None = None) -> int:
@@ -2289,21 +2088,6 @@ def set_player_skill_slot(user_id: int, slot: int, skill_id: str):
     return True, f"ติดตั้งสกิล {skill_id} ลงช่อง {slot} เรียบร้อย"
 
 
-def clear_player_skill_slot(user_id: int, slot: int):
-    if slot not in (1, 2, 3, 4):
-        return False, "slot ต้องเป็น 1-4"
-
-    conn = get_connection()
-    cursor = conn.cursor()
-
-    column = f"skill_slot_{slot}"
-    cursor.execute(f"UPDATE player_skill_zone SET {column} = NULL WHERE user_id = ?", (user_id,))
-
-    conn.commit()
-    conn.close()
-    return True, f"ลบสกิลในช่อง {slot} เรียบร้อย"
-
-
 def get_player_skill_slots(user_id: int):
     conn = get_connection()
     cursor = conn.cursor()
@@ -2788,95 +2572,6 @@ def create_player(user_id: int, username: str):
             """,
             (user_id, *DEFAULT_PLAYER_SKILL_SLOTS),
         )
-
-
-def remove_player_stat(user_id: int, stat_name: str, amount: int = 1) -> dict:
-    valid_stats = {"speed", "stamina", "power", "gut", "wit"}
-
-    if stat_name not in valid_stats:
-        raise ValueError("Invalid stat name")
-
-    player = get_player(user_id)
-    if player is None:
-        raise ValueError("Player not found")
-
-    if player[stat_name] - amount < 1:
-        raise ValueError("Stat cannot go below 1")
-
-    conn = get_connection()
-    cursor = conn.cursor()
-
-    new_stat_value = player[stat_name] - amount
-    new_stats_point = player["stats_point"] + amount
-
-    cursor.execute(
-        f"""
-        UPDATE player_stats_aptitude
-        SET {stat_name} = ?, stats_point = ?
-        WHERE user_id = ?
-        """,
-        (new_stat_value, new_stats_point, user_id),
-    )
-
-    conn.commit()
-    conn.close()
-
-    return get_player(user_id)
-
-
-def add_player_stat(user_id: int, stat_name: str, amount: int = 1) -> dict:
-    valid_stats = {"speed", "stamina", "power", "gut", "wit"}
-
-    if stat_name not in valid_stats:
-        raise ValueError("Invalid stat name")
-
-    player = get_player(user_id)
-    if player is None:
-        raise ValueError("Player not found")
-
-    if player["stats_point"] < amount:
-        raise ValueError("Not enough stats points")
-
-    if player[stat_name] + amount > MAX_CORE_STAT:
-        raise ValueError(f"{stat_name} cannot exceed {MAX_CORE_STAT}")
-
-    conn = get_connection()
-    cursor = conn.cursor()
-
-    new_stat_value = player[stat_name] + amount
-    new_stats_point = player["stats_point"] - amount
-
-    cursor.execute(
-        f"""
-        UPDATE player_stats_aptitude
-        SET {stat_name} = ?, stats_point = ?
-        WHERE user_id = ?
-        """,
-        (new_stat_value, new_stats_point, user_id),
-    )
-
-    conn.commit()
-    conn.close()
-
-    return get_player(user_id)
-
-
-def get_player_skill_in_slot(user_id: int, slot: int):
-    if slot not in (1, 2, 3, 4):
-        return None
-
-    conn = get_connection()
-    cursor = conn.cursor()
-
-    column = f"skill_slot_{slot}"
-    cursor.execute(f"SELECT {column} FROM player_skill_zone WHERE user_id = ?", (user_id,))
-    row = cursor.fetchone()
-    conn.close()
-
-    if row is None:
-        return None
-
-    return row[0]
 
 
 def get_player(user_id: int) -> Optional[dict]:
