@@ -1693,7 +1693,16 @@ def select_account_role(user_id: str, username: str, role: str) -> str:
     if normalized_role == "trainee":
         ensure_player(user_id, display_name)
     else:
-        save_profile_preset(user_id, normalized_role, display_name, "")
+        # Create the preset only if missing; never overwrite an existing name/avatar.
+        with database_connection() as conn:
+            conn.execute(
+                """
+                INSERT INTO profile_presets (user_id, profile_type, name, image_url, updated_at)
+                VALUES (?, ?, ?, '', CURRENT_TIMESTAMP)
+                ON CONFLICT(user_id, profile_type) DO NOTHING
+                """,
+                (str(user_id), normalized_role, display_name),
+            )
 
     with database_connection() as conn:
         conn.execute(
