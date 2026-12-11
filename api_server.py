@@ -2694,8 +2694,10 @@ def get_news():
     return sorted(entries, key=lambda item: (item.get("date", ""), item.get("time", ""), item.get("name", "")))
 
 
-@app.get("/skills")
-def api_get_skills(tag: str = "all"):
+_SKILLS_JSON_CACHE: dict[str, bytes] = {}
+
+
+def _build_skills_list(tag: str) -> list[dict]:
     result = []
 
     for skill_id, skill in SKILLS.items():
@@ -2723,6 +2725,21 @@ def api_get_skills(tag: str = "all"):
         })
 
     return result
+
+
+@app.get("/skills")
+def api_get_skills(tag: str = "all"):
+    # SKILLS is static after import, so the serialized body is built once per
+    # known tag. Unknown tags are not cached so client input cannot grow memory.
+    cached = _SKILLS_JSON_CACHE.get(tag)
+    if cached is not None:
+        return Response(content=cached, media_type="application/json")
+
+    body = json.dumps(_build_skills_list(tag), ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    known_tags = {"all"} | {value for value, _ in SKILL_TAG_OPTIONS}
+    if tag in known_tags:
+        _SKILLS_JSON_CACHE[tag] = body
+    return Response(content=body, media_type="application/json")
 
 
 @app.get("/skills/tags")

@@ -22,6 +22,19 @@ from utils.skill.skill_presets import SKILLS
 from utils.race.race_weather import WEATHER_RULE, weather_label
 
 
+# Per-player fields that the scoreboard never reads; they are big (roll logs,
+# skill slots, stat breakdowns) and would otherwise be sent twice per broadcast.
+SCOREBOARD_HEAVY_KEYS = frozenset({
+    "last_roll",
+    "skills",
+    "effective_race_stats",
+    "aptitude_bonus",
+    "buffs",
+    "race_stats",
+    "zone",
+})
+
+
 def _player_name(user_id, player: dict) -> str:
     return (
         player.get("display_name")
@@ -265,12 +278,17 @@ def serialize_room(
         },
         "dice_presets": DICE_PRESET,
         "players": players,
-        "scoreboard": sorted(
-            players,
-            key=lambda item: item["score"],
-            reverse=True,
-        ),
-        "logs": game.get("web_action_logs", [])[-80:],
+        # Slim copies: the full player dicts are already in "players", so only
+        # the fields the scoreboard UI reads are repeated here.
+        "scoreboard": [
+            {key: value for key, value in player.items() if key not in SCOREBOARD_HEAVY_KEYS}
+            for player in sorted(
+                players,
+                key=lambda item: item["score"],
+                reverse=True,
+            )
+        ],
+        # "logs" was an exact duplicate of "action_logs"; the UI reads action_logs only.
         "action_logs": game.get("web_action_logs", [])[-80:],
         "turn_score_logs": game.get("turn_score_logs", [])[-80:],
         "result": game.get("result"),
