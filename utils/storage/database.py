@@ -335,6 +335,24 @@ def init_db():
     )
     """)
 
+    for statement in (
+        """CREATE TABLE IF NOT EXISTS player_titles (
+            user_id TEXT NOT NULL,
+            title_id TEXT NOT NULL,
+            granted_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (user_id, title_id)
+        )""",
+        "CREATE TABLE IF NOT EXISTS player_active_title (user_id TEXT PRIMARY KEY, title_id TEXT NOT NULL)",
+        "CREATE TABLE IF NOT EXISTS player_title_imports (user_id TEXT PRIMARY KEY)",
+        """CREATE TABLE IF NOT EXISTS title_guild_roles (
+            title_id TEXT NOT NULL,
+            guild_id TEXT NOT NULL,
+            role_id TEXT NOT NULL,
+            PRIMARY KEY (title_id, guild_id)
+        )""",
+    ):
+        cursor.execute(statement)
+
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS team_invitations (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -1430,6 +1448,9 @@ def reset_all_data() -> dict[str, int]:
         "race_events",
         "race_rankings",
         "account_roles",
+        "player_titles",
+        "player_active_title",
+        "player_title_imports",
         "players",
     )
     deleted_counts: dict[str, int] = {}

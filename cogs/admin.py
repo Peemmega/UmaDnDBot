@@ -33,6 +33,14 @@ from utils.channel_config import COMMAND_LOG_CHANNEL_ID, RACE_REGISTRATION_FORUM
 from utils.icon_presets import USING_MAIN_EMOJIS
 from utils.game_config import MAX_APTITUDE_LEVEL, MAX_CORE_STAT
 from utils.admin_config import ADMIN_IDS
+from utils.storage.titles import get_active_title_id, grant_title, owned_title_ids, revoke_title
+from utils.title_presets import TITLES
+from utils.title_sync import (
+    PERMISSION_HINT,
+    ensure_title_roles,
+    import_member_titles,
+    sync_member_title_role,
+)
 
 # Beta testers may use the aptitude shortcut only on the test deployment.
 BETA_TESTER_ROLE_ID = 1561300248461181040
@@ -293,6 +301,15 @@ class Admin(commands.Cog):
                 "`!add_stats_pt <amount> [@member]` — เพิ่ม/ลด Stats Point\n"
                 "`!add_fan <amount> [@member]` — เพิ่ม/ลด Fans (ใส่จำนวนติดลบเพื่อลด)\n"
                 "`!add_skill_pt <amount> [@member]` — เพิ่ม/ลด Event Point"
+            ),
+            inline=False,
+        )
+        embed.add_field(
+            name="Title (เชื่อมกับยศ Discord)",
+            value=(
+                "`!add_title <title_id> [@member]` — ให้ title แก่ผู้เล่น\n"
+                "`!remove_title <title_id> [@member]` — ลบ title ของผู้เล่น\n"
+                "`!titles [@member]` — ดู title ID และ title ที่ผู้เล่นมี"
             ),
             inline=False,
         )
@@ -1478,6 +1495,97 @@ class Admin(commands.Cog):
             target=target,
             color=discord.Color.green(),
         )
+
+    @commands.Cog.listener()
+    async def on_ready(self):
+        for guild in self.bot.guilds:
+            try:
+                await ensure_title_roles(guild)
+            except discord.HTTPException as error:
+                print(f"Title roles not ready in {guild.name}: {error}")
+
+    async def change_title(
+        self,
+        ctx: commands.Context,
+        action_name: str,
+        title_id: str,
+        member: Optional[discord.Member],
+        change,
+    ):
+        if not await self.require_admin(ctx, action_name, member):
+            return
+        await self.silent_delete(ctx.message)
+
+        target = self.resolve_target(ctx, member)
+        title_id = title_id.lower()
+        if ctx.guild is None or title_id not in TITLES:
+            choices = "\n".join(f"`{tid}` {title['name']}" for tid, title in TITLES.items())
+            await self.send_result_embed(
+                ctx,
+                title="ใช้คำสั่งในเซิร์ฟเวอร์ และเลือก title ID",
+                description=choices,
+                color=discord.Color.red(),
+            )
+            return
+
+        ensure_player(target.id, target.name)
+        warning = ""
+        changed = False
+        try:
+            await import_member_titles(ctx.guild, target.id)
+        except discord.HTTPException:
+            pass  # the sync below reports Discord problems
+        changed = change(target.id, title_id)
+        try:
+            await sync_member_title_role(ctx.guild, target.id)
+        except discord.Forbidden:
+            warning = f"\n⚠️ ยศไม่เปลี่ยน: {PERMISSION_HINT}"
+        except discord.HTTPException as error:
+            warning = f"\n⚠️ ยศไม่เปลี่ยน: {error}"
+
+        name = TITLES[title_id]["name"]
+        result_text = f"{action_name} {title_id} {name}" if changed else f"{title_id} {name}: ไม่มีการเปลี่ยนแปลง"
+        color = discord.Color.green() if changed and not warning else discord.Color.orange()
+        await self.send_result_embed(
+            ctx,
+            title="Title",
+            description=f"{target.mention}\n{result_text}{warning}",
+            color=color,
+        )
+        await self.send_log_embed(
+            ctx,
+            action_name=action_name,
+            result_text=result_text + warning,
+            target=target,
+            color=color,
+        )
+
+    @commands.command(name="add_title")
+    async def add_title(self, ctx: commands.Context, title_id: str = "", member: Optional[discord.Member] = None):
+        await self.change_title(ctx, "add_title", title_id, member, grant_title)
+
+    @commands.command(name="remove_title")
+    async def remove_title(self, ctx: commands.Context, title_id: str = "", member: Optional[discord.Member] = None):
+        await self.change_title(ctx, "remove_title", title_id, member, revoke_title)
+
+    @commands.command(name="titles")
+    async def list_titles(self, ctx: commands.Context, member: Optional[discord.Member] = None):
+        if not await self.require_admin(ctx, "titles", member):
+            return
+        await self.silent_delete(ctx.message)
+        target = self.resolve_target(ctx, member)
+        if ctx.guild is not None:
+            try:
+                await import_member_titles(ctx.guild, target.id)
+            except discord.HTTPException:
+                pass
+        owned = owned_title_ids(target.id)
+        active_id = get_active_title_id(target.id)
+        lines = [
+            f"{'✅' if tid in owned else '▫️'} `{tid}` {title['name']}{' (ใส่อยู่)' if tid == active_id else ''}"
+            for tid, title in TITLES.items()
+        ]
+        await self.send_result_embed(ctx, title="Title", description=f"{target.mention}\n" + "\n".join(lines))
 
     @commands.command(name="add_stats_pt")
     async def add_stats_pt(

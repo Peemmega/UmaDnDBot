@@ -128,6 +128,9 @@ from utils.channel_config import (
     ROOM_BOOKING_ANNOUNCE_CHANNEL_ID,
 )
 from utils.race.race_web import race_web_manager
+from utils.storage.titles import get_active_title_id, owned_title_ids, set_active_title
+from utils.title_presets import TITLES
+from utils.title_sync import PERMISSION_HINT, import_member_titles, sync_member_title_role
 from utils.race.race_history import (
     OFFICIAL,
     PRACTICE,
@@ -1331,6 +1334,73 @@ def api_get_player(user_id: str, username: str = "Unknown"):
         player = get_player(user_id)
 
     return player
+
+
+async def _run_title_task(user_id: str, task) -> tuple[bool, str]:
+    """Run a title role coroutine on the bot loop. Returns (done, warning)."""
+    bot = bot_instance.bot
+    if bot is None or not bot.is_ready() or not user_id.isdigit():
+        return False, "บอต Discord ยังไม่พร้อม"
+    guild_env = os.getenv("DISCORD_GUILD_ID", "")
+
+    async def run_in_guilds() -> bool:
+        guilds = [bot.get_guild(int(guild_env))] if guild_env.isdigit() else list(bot.guilds)
+        done = False
+        for guild in guilds:
+            if guild is not None:
+                done = await task(guild, user_id) or done
+        return done
+
+    try:
+        done = await asyncio.wait_for(
+            asyncio.wrap_future(asyncio.run_coroutine_threadsafe(run_in_guilds(), bot.loop)),
+            timeout=15,
+        )
+    except discord.Forbidden:
+        return False, PERMISSION_HINT
+    except (asyncio.TimeoutError, discord.HTTPException):
+        return False, "ติดต่อ Discord ไม่สำเร็จ"
+    return done, "" if done else "ไม่พบผู้เล่นใน Discord server"
+
+
+def _title_state(user_id: str) -> dict:
+    active_id = get_active_title_id(user_id)
+    return {
+        "active_title_id": active_id,
+        "titles": [
+            {"id": title_id, "name": TITLES[title_id]["name"], "color": f"#{TITLES[title_id]['color']:06x}"}
+            for title_id in owned_title_ids(user_id)
+        ],
+    }
+
+
+@app.get("/player/{user_id}/titles")
+async def api_get_player_titles(user_id: str):
+    await _run_title_task(user_id, import_member_titles)
+    return _title_state(user_id)
+
+
+@app.post("/titles/active")
+async def api_set_active_title(request: Request):
+    """Signed by the web app proxy, which takes user_id from the login session."""
+    body = await request.body()
+    _verify_room_booking_proxy(request, body)
+    try:
+        payload = json.loads(body)
+        user_id = str(payload["user_id"])
+        title_id = payload["title_id"]
+        if not user_id.isdigit() or not (title_id is None or isinstance(title_id, str)):
+            raise ValueError
+    except (ValueError, TypeError, KeyError) as exc:
+        raise HTTPException(status_code=400, detail="Invalid request") from exc
+
+    await _run_title_task(user_id, import_member_titles)
+    try:
+        set_active_title(user_id, title_id)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    synced, warning = await _run_title_task(user_id, sync_member_title_role)
+    return {**_title_state(user_id), "discord_synced": synced, "warning": warning}
 
 
 @app.get("/player/{user_id}/basic-profile")
