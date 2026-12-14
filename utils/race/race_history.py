@@ -417,14 +417,14 @@ def save_completed_race(game: dict, ranked_players) -> str:
             """
             INSERT INTO race_history (
                 race_id, stage_key, stage_name, track, distance, total_turns,
-                race_mode, record_type, is_legend, room_id, started_at, finished_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                race_mode, record_type, is_legend, room_id, started_at, finished_at, weather
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(race_id) DO UPDATE SET
                 stage_key=excluded.stage_key, stage_name=excluded.stage_name,
                 track=excluded.track, distance=excluded.distance,
                 total_turns=excluded.total_turns, race_mode=excluded.race_mode,
                 record_type=excluded.record_type, is_legend=excluded.is_legend, room_id=excluded.room_id,
-                finished_at=excluded.finished_at
+                finished_at=excluded.finished_at, weather=excluded.weather
             """,
             (
                 race_id,
@@ -439,6 +439,7 @@ def save_completed_race(game: dict, ranked_players) -> str:
                 str(game.get("room_id") or game.get("channel_id") or "") or None,
                 game.get("race_started_at"),
                 now,
+                str(game.get("weather") or "none"),
             ),
         )
         cursor.execute(

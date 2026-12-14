@@ -3,6 +3,7 @@ import io
 import discord
 
 from utils.race.rank_display import gold_range_marker
+from utils.race.race_weather import weather_label
 from utils.race.result_display import format_pack_status
 
 
@@ -79,7 +80,8 @@ def build_race_log_text(game: dict, ranked_players, markdown: bool = True) -> st
 
     if markdown:
         description = (
-            f"สนาม: **{game.get('stage_name', 'Unknown')}**\n\n"
+            f"สนาม: **{game.get('stage_name', 'Unknown')}**\n"
+            f"สภาพอากาศ: **{weather_label(game)}**\n\n"
             f"🏆 **อันดับสุดท้าย**\n"
             + "\n".join(rank_lines)
             + "\n\n📜 **Turn Score Log**\n"
@@ -87,7 +89,8 @@ def build_race_log_text(game: dict, ranked_players, markdown: bool = True) -> st
         )
     else:
         description = (
-            f"สนาม: {game.get('stage_name', 'Unknown')}\n\n"
+            f"สนาม: {game.get('stage_name', 'Unknown')}\n"
+            f"สภาพอากาศ: {weather_label(game)}\n\n"
             f"อันดับสุดท้าย\n"
             + "\n".join(rank_lines)
             + "\n\nTurn Score Log\n"

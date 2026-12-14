@@ -527,6 +527,7 @@ def init_db():
         stage_name TEXT NOT NULL,
         track TEXT,
         distance TEXT,
+        weather TEXT,
         total_turns INTEGER NOT NULL DEFAULT 0,
         race_mode TEXT NOT NULL DEFAULT 'discord_classic',
         record_type TEXT NOT NULL CHECK(record_type IN ('official', 'practice')),
@@ -547,6 +548,9 @@ def init_db():
         cursor.execute(
             "ALTER TABLE race_history ADD COLUMN is_legend INTEGER NOT NULL DEFAULT 0"
         )
+    # NULL means the race predates weather tracking; "none" means no weather.
+    if "weather" not in race_history_columns:
+        cursor.execute("ALTER TABLE race_history ADD COLUMN weather TEXT")
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS race_participants (
         race_id TEXT NOT NULL,
