@@ -1861,6 +1861,41 @@ def create_team_invitation(trainer_user_id: str, trainee_user_id: str) -> int:
         return invitation_id
 
 
+def get_team_invitation(invitation_id: int, trainee_user_id: str) -> Optional[dict]:
+    """Invitation details for the invited trainee, or None if it is not theirs."""
+    with database_connection() as conn:
+        invite = conn.execute(
+            "SELECT trainer_user_id, status FROM team_invitations WHERE id = ? AND trainee_user_id = ?",
+            (invitation_id, str(trainee_user_id)),
+        ).fetchone()
+        if not invite:
+            return None
+        trainer_id = invite["trainer_user_id"]
+        trainer = conn.execute(
+            """
+            SELECT COALESCE(
+                (SELECT NULLIF(name, '') FROM profile_presets WHERE user_id = ? AND profile_type = 'trainer'),
+                (SELECT username FROM players WHERE CAST(user_id AS TEXT) = ?),
+                'Trainer'
+            ) AS name,
+            (SELECT image_url FROM profile_presets WHERE user_id = ? AND profile_type = 'trainer') AS image_url
+            """,
+            (trainer_id, trainer_id, trainer_id),
+        ).fetchone()
+    members = get_trainer_team(trainer_id)
+    return {
+        "status": invite["status"],
+        "trainer": {
+            "user_id": trainer_id,
+            "name": trainer["name"],
+            "image_url": resolve_public_url(trainer["image_url"]) if trainer["image_url"] else "",
+        },
+        "team_name": get_team_name(trainer_id),
+        "member_count": len(members),
+        "fans": sum(int(member["fans"] or 0) for member in members),
+    }
+
+
 def respond_to_team_invitation(
     invitation_id: int, trainee_user_id: str, accepted: bool
 ) -> None:

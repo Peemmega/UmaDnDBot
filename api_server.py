@@ -45,6 +45,7 @@ from utils.database import (
     get_trainee_trainer,
     get_team_name,
     set_team_name,
+    get_team_invitation,
     create_team_invitation,
     respond_to_team_invitation,
     save_profile_preset,
@@ -2073,6 +2074,14 @@ def api_create_team_invitation(payload: TeamInvitePayload):
         return {"invitation_id": create_team_invitation(payload.trainer_user_id, payload.trainee_user_id)}
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.get("/trainer/invitations/{invitation_id}")
+def api_get_team_invitation(invitation_id: int, trainee_user_id: str):
+    invitation = get_team_invitation(invitation_id, trainee_user_id)
+    if not invitation:
+        raise HTTPException(status_code=404, detail="Invitation not found")
+    return invitation
 
 
 @app.post("/trainer/invitations/{invitation_id}/respond")

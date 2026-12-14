@@ -41,6 +41,17 @@ class TeamNameTests(unittest.TestCase):
         trainer = api_server.api_get_trainee_trainer("102")["trainer"]
         self.assertEqual((trainer["user_id"], trainer["username"], trainer["image_url"]), ("101", "Trainer", ""))
 
+    def test_invitation_details_are_only_given_to_the_invited_trainee(self):
+        database.create_player(103, "Free")
+        with database.database_connection() as conn:
+            conn.execute("INSERT INTO account_roles (user_id, role) VALUES ('103', 'trainee')")
+        self.rename("101", "Clan")
+        invitation_id = database.create_team_invitation("101", "103")
+        data = api_server.api_get_team_invitation(invitation_id, "103")
+        self.assertEqual((data["status"], data["team_name"], data["member_count"], data["trainer"]["name"]), ("pending", "Clan", 1, "Trainer"))
+        with self.assertRaises(HTTPException):
+            api_server.api_get_team_invitation(invitation_id, "102")
+
 
 if __name__ == "__main__":
     unittest.main()
