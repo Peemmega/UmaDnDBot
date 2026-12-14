@@ -305,6 +305,14 @@ def init_db():
     """)
 
     cursor.execute("""
+    CREATE TABLE IF NOT EXISTS trainer_team_names (
+        trainer_user_id TEXT PRIMARY KEY,
+        team_name TEXT NOT NULL,
+        updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+    )
+    """)
+
+    cursor.execute("""
     CREATE TABLE IF NOT EXISTS profile_presets (
         user_id TEXT NOT NULL,
         profile_type TEXT NOT NULL,
@@ -1441,6 +1449,7 @@ def reset_all_data() -> dict[str, int]:
     tables = (
         "mailbox",
         "trainer_teams",
+        "trainer_team_names",
         "profile_presets",
         "team_invitations",
         "race_participant_actions",
@@ -1548,10 +1557,14 @@ def get_trainee_trainer(trainee_user_id: str) -> Optional[dict]:
     conn = get_connection()
     row = conn.execute(
         """
-        SELECT t.trainer_user_id AS user_id, preset.name, preset.image_url
+        SELECT t.trainer_user_id AS user_id,
+               COALESCE(NULLIF(preset.name, ''), trainer.username, 'Trainer') AS name,
+               COALESCE(preset.image_url, '') AS image_url
         FROM trainer_teams t
-        JOIN profile_presets preset
+        LEFT JOIN profile_presets preset
           ON preset.user_id = t.trainer_user_id AND preset.profile_type = 'trainer'
+        LEFT JOIN players trainer
+          ON CAST(trainer.user_id AS TEXT) = t.trainer_user_id
         JOIN account_roles ar
           ON CAST(ar.user_id AS TEXT) = t.trainee_user_id AND ar.role = 'trainee'
         WHERE t.trainee_user_id = ?
@@ -1564,8 +1577,38 @@ def get_trainee_trainer(trainee_user_id: str) -> Optional[dict]:
     return {
         "user_id": row["user_id"],
         "username": row["name"],
-        "image_url": resolve_public_url(row["image_url"]),
+        "image_url": resolve_public_url(row["image_url"]) if row["image_url"] else "",
     }
+
+
+def get_team_name(trainer_user_id: str) -> str:
+    with database_connection() as conn:
+        row = conn.execute(
+            "SELECT team_name FROM trainer_team_names WHERE trainer_user_id = ?",
+            (str(trainer_user_id),),
+        ).fetchone()
+    return row["team_name"] if row else ""
+
+
+def set_team_name(trainer_user_id: str, team_name: str) -> str:
+    """Store a trainer's team name. An empty name restores the default."""
+    with database_connection() as conn:
+        if team_name:
+            conn.execute(
+                """
+                INSERT INTO trainer_team_names (trainer_user_id, team_name, updated_at)
+                VALUES (?, ?, CURRENT_TIMESTAMP)
+                ON CONFLICT(trainer_user_id) DO UPDATE SET
+                    team_name = excluded.team_name, updated_at = CURRENT_TIMESTAMP
+                """,
+                (str(trainer_user_id), team_name),
+            )
+        else:
+            conn.execute(
+                "DELETE FROM trainer_team_names WHERE trainer_user_id = ?",
+                (str(trainer_user_id),),
+            )
+    return team_name
 
 
 def save_profile_preset(

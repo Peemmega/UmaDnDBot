@@ -43,6 +43,8 @@ from utils.database import (
     get_available_trainees,
     get_trainer_team,
     get_trainee_trainer,
+    get_team_name,
+    set_team_name,
     create_team_invitation,
     respond_to_team_invitation,
     save_profile_preset,
@@ -1935,6 +1937,10 @@ class TeamInvitePayload(BaseModel):
     trainee_user_id: str
 
 
+class TeamNamePayload(BaseModel):
+    name: str = ""
+
+
 class TeamInviteResponsePayload(BaseModel):
     trainee_user_id: str
     accepted: bool
@@ -2034,7 +2040,21 @@ async def api_respond_race_registration(registration_id: int, payload: RaceRegis
 @app.get("/trainer/{trainer_user_id}/team")
 def api_get_trainer_team(trainer_user_id: str):
     members = get_trainer_team(trainer_user_id)
-    return {"members": members, "fans": sum(int(member["fans"] or 0) for member in members)}
+    return {
+        "members": members,
+        "fans": sum(int(member["fans"] or 0) for member in members),
+        "team_name": get_team_name(trainer_user_id),
+    }
+
+
+@app.put("/trainer/{trainer_user_id}/team/name")
+def api_set_team_name(trainer_user_id: str, payload: TeamNamePayload):
+    if get_account_role(trainer_user_id) != "trainer":
+        raise HTTPException(status_code=403, detail="Only trainers can name a team")
+    name = " ".join(payload.name.split())
+    if len(name) > 40:
+        raise HTTPException(status_code=400, detail="Team name must be 40 characters or fewer")
+    return {"team_name": set_team_name(trainer_user_id, name)}
 
 
 @app.get("/trainee/{trainee_user_id}/trainer")
