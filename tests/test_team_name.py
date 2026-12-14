@@ -52,6 +52,15 @@ class TeamNameTests(unittest.TestCase):
         with self.assertRaises(HTTPException):
             api_server.api_get_team_invitation(invitation_id, "102")
 
+    def test_team_list_has_teams_with_members_or_a_name(self):
+        database.create_player(104, "Idle Trainer")
+        with database.database_connection() as conn:
+            conn.execute("INSERT INTO account_roles (user_id, role) VALUES ('104', 'trainer')")
+        teams = api_server.api_list_teams()["teams"]
+        self.assertEqual([(t["trainer_user_id"], len(t["members"])) for t in teams], [("101", 1)])
+        self.rename("104", "Empty Stable")
+        self.assertEqual({t["trainer_user_id"] for t in api_server.api_list_teams()["teams"]}, {"101", "104"})
+
 
 if __name__ == "__main__":
     unittest.main()

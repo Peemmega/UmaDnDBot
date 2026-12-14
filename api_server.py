@@ -46,6 +46,7 @@ from utils.database import (
     get_team_name,
     set_team_name,
     get_team_invitation,
+    list_teams,
     create_team_invitation,
     respond_to_team_invitation,
     save_profile_preset,
@@ -2036,6 +2037,11 @@ async def api_respond_race_registration(registration_id: int, payload: RaceRegis
             registration["forum_post_synced"] = False
             print(f"[registration] Forum sync failed for registration {registration_id}: {exc}")
     return registration
+
+
+@app.get("/teams")
+def api_list_teams():
+    return {"teams": list_teams()}
 
 
 @app.get("/trainer/{trainer_user_id}/team")

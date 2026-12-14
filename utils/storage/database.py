@@ -1553,6 +1553,39 @@ def get_trainer_team(trainer_user_id: str) -> list[dict]:
     ]
 
 
+def list_teams() -> list[dict]:
+    """Every trainer team that has a member or a chosen name, biggest fan base first."""
+    with database_connection() as conn:
+        trainers = conn.execute(
+            """
+            SELECT ar.user_id,
+                   COALESCE(NULLIF(preset.name, ''), player.username, 'Trainer') AS name,
+                   COALESCE(preset.image_url, '') AS image_url,
+                   COALESCE(team.team_name, '') AS team_name
+            FROM account_roles ar
+            LEFT JOIN profile_presets preset
+              ON preset.user_id = ar.user_id AND preset.profile_type = 'trainer'
+            LEFT JOIN players player ON CAST(player.user_id AS TEXT) = ar.user_id
+            LEFT JOIN trainer_team_names team ON team.trainer_user_id = ar.user_id
+            WHERE ar.role = 'trainer'
+            """
+        ).fetchall()
+    teams = []
+    for trainer in trainers:
+        members = get_trainer_team(trainer["user_id"])
+        if not members and not trainer["team_name"]:
+            continue
+        teams.append({
+            "trainer_user_id": str(trainer["user_id"]),
+            "trainer_name": trainer["name"],
+            "trainer_image_url": resolve_public_url(trainer["image_url"]) if trainer["image_url"] else "",
+            "team_name": trainer["team_name"],
+            "members": members,
+            "fans": sum(int(member["fans"] or 0) for member in members),
+        })
+    return sorted(teams, key=lambda team: (-team["fans"], -len(team["members"]), team["trainer_name"].lower()))
+
+
 def get_trainee_trainer(trainee_user_id: str) -> Optional[dict]:
     conn = get_connection()
     row = conn.execute(
