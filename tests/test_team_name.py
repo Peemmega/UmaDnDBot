@@ -61,6 +61,12 @@ class TeamNameTests(unittest.TestCase):
         self.rename("104", "Empty Stable")
         self.assertEqual({t["trainer_user_id"] for t in api_server.api_list_teams()["teams"]}, {"101", "104"})
 
+    def test_player_summaries_include_fans(self):
+        with database.database_connection() as conn:
+            conn.execute("UPDATE player_skill_zone SET fans = 4200 WHERE user_id = 102")
+        players = {p["id"]: p for p in database.list_player_summaries()}
+        self.assertEqual(players["102"]["fans"], 4200)
+
 
 if __name__ == "__main__":
     unittest.main()

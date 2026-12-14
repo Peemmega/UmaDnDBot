@@ -2873,8 +2873,9 @@ def list_player_summaries() -> list[dict]:
 
     if has_profile_image:
         cursor.execute("""
-            SELECT player.user_id, player.username, player.profile_image_url
+            SELECT player.user_id, player.username, player.profile_image_url, COALESCE(progress.fans, 0) AS fans
             FROM players AS player
+            LEFT JOIN player_skill_zone AS progress ON progress.user_id = player.user_id
             LEFT JOIN account_roles AS account_role
               ON CAST(account_role.user_id AS TEXT) = CAST(player.user_id AS TEXT)
             WHERE player.username IS NOT NULL AND TRIM(player.username) <> ''
@@ -2883,8 +2884,9 @@ def list_player_summaries() -> list[dict]:
             """)
     else:
         cursor.execute("""
-            SELECT player.user_id, player.username
+            SELECT player.user_id, player.username, COALESCE(progress.fans, 0) AS fans
             FROM players AS player
+            LEFT JOIN player_skill_zone AS progress ON progress.user_id = player.user_id
             LEFT JOIN account_roles AS account_role
               ON CAST(account_role.user_id AS TEXT) = CAST(player.user_id AS TEXT)
             WHERE player.username IS NOT NULL AND TRIM(player.username) <> ''
@@ -2904,6 +2906,7 @@ def list_player_summaries() -> list[dict]:
                 else ""
             ),
             "type": "Player",
+            "fans": row["fans"],
         }
         for row in rows
     ]
