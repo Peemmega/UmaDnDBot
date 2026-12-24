@@ -61,6 +61,29 @@ class TrainerStatsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             database.update_trainer_stats("101", {**self.stats, "speed": 11})
 
+    def test_adding_stat_points_respects_cap(self):
+        def balance():
+            return database.get_player(101)["stats_point"]
+
+        with patch.object(database, "MAX_STAT", 16):
+            self.assertTrue(database.add_player_stats_point(101, 14)[0])
+            self.assertEqual(balance(), 16)
+            self.assertFalse(database.add_player_stats_point(101, 1)[0])
+            self.assertEqual(balance(), 16)
+        with patch.object(database, "MAX_STAT", 8):
+            self.assertTrue(database.add_player_stats_point(101, -1)[0])
+            self.assertEqual(balance(), 15)
+
+    def test_spent_stat_points_count_toward_cap(self):
+        with database.database_connection() as conn:
+            conn.execute(
+                "UPDATE player_stats_aptitude SET speed = 8, power = 6, stats_point = 0 WHERE user_id = 101"
+            )
+        with patch.object(database, "MAX_STAT", 16):
+            self.assertFalse(database.add_player_stats_point(101, 5)[0])
+            self.assertTrue(database.add_player_stats_point(101, 4)[0])
+            self.assertEqual(database.get_player(101)["stats_point"], 4)
+
     def test_signed_bot_endpoint_checks_signature_and_role(self):
         secret = "test-secret"
         with patch.dict(os.environ, {"APTITUDE_SYNC_SECRET": secret}):

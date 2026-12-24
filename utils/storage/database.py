@@ -11,7 +11,7 @@ from utils.zone.zone_preset import (
 import json
 from utils.profile_images import resolve_public_url
 from utils.icon_presets import USING_MAIN_EMOJIS
-from utils.game_config import MAX_CORE_STAT, MAX_APTITUDE_LEVEL
+from utils.game_config import MAX_CORE_STAT, MAX_APTITUDE_LEVEL, MAX_STAT
 from utils.skill.skill_ids import LEGACY_SKILL_ID_MAP
 from utils.skill.skill_evolution import (
     find_incompatible_skill_pair,
@@ -2044,6 +2044,22 @@ def add_player_aptitude(user_id, aptitude_field, amount):
 def add_player_stats_point(user_id: int, amount: int):
     conn = get_connection()
     cursor = conn.cursor()
+
+    # Only increases are capped, so admins can still reduce an over-cap balance.
+    if amount > 0:
+        row = cursor.execute(
+            """
+            SELECT speed + stamina + power + gut + wit + COALESCE(stats_point, 0)
+            FROM player_stats_aptitude
+            WHERE user_id = ?
+            """,
+            (user_id,),
+        ).fetchone()
+        # Spent and unspent points both count; each core stat's base value of 1 does not.
+        current = row[0] - len(CORE_STAT_FIELDS) if row else 0
+        if current + amount > MAX_STAT:
+            conn.close()
+            return False, f"Stats Point เกินขีดจำกัด: ปัจจุบัน {current}, สูงสุด {MAX_STAT}"
 
     cursor.execute(
         """

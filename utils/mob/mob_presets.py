@@ -1051,10 +1051,10 @@ MOB_PRESETS = {
             "wit": 2,
         },
         "skills": {
-            1: "acc_007",  # Neck and Neck
-            2: "acc_010",  # Nimble Navigator
+            1: 'utl_001',  # Neck and Neck
+            2: 'rec_005',  # Nimble Navigator
             3: "vel_007",  # Beeline Burst
-            4: "unique_006",  # Cacao Operation Cacao
+            4: 'vel_013',  # Cacao Operation Cacao
         },
         "zone": {
             "name": "Shadow Break",
@@ -1082,7 +1082,7 @@ MOB_PRESETS = {
             1: "unique_010",  # 564 Escapades
             2: "vel_011",  # In Body and Mind
             3: "acc_003",  # On Your Left!
-            4: "vel_007",  # Beeline Burst
+            4: 'rec_005',  # Beeline Burst
         },
         "zone": {
             "name": "Thou, Witness the Heavenly Might of the Emperor",
