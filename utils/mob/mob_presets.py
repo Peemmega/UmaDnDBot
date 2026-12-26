@@ -60,10 +60,10 @@ def named_low_level_zone(name: str) -> dict:
 MOB_PRESETS = {
     # Rookie
     "rookie_front": {
-        "name": 'Faster than Ray',
+        "name": "Faster than Ray",
         "avatar": CHARACTER_DIR / "mob_01.webp",
         "thumnail": thumnails["Rookie1"],
-        "style": 'Front',
+        "style": "Front",
         "race_profile": {
             "speed": 6,
             "stamina": 3,
@@ -72,10 +72,10 @@ MOB_PRESETS = {
             "wit": 2,
         },
         "skills": {
-            1: 'vel_048',  # Early Lead
-            2: 'vel_023',  # Corner Adept
-            3: 'vel_032',  # Fast Paced
-            4: 'rec_011',  # Straightaway Recovery
+            1: "vel_048",  # Early Lead
+            2: "vel_023",  # Corner Adept
+            3: "vel_032",  # Fast Paced
+            4: "rec_011",  # Straightaway Recovery
         },
         "zone": {
             "name": "Default Zone",
@@ -93,10 +93,10 @@ MOB_PRESETS = {
         },
     },
     "rookie_pace": {
-        "name": 'Sarasate Opera',
+        "name": "Sarasate Opera",
         "avatar": CHARACTER_DIR / "mob_02.webp",
         "thumnail": thumnails["Rookie2"],
-        "style": 'Pace',
+        "style": "Pace",
         "race_profile": {
             "speed": 4,
             "stamina": 3,
@@ -105,10 +105,10 @@ MOB_PRESETS = {
             "wit": 3,
         },
         "skills": {
-            1: 'vel_016',
-            2: 'vel_023',
-            3: 'acc_017',
-            4: 'rec_011',
+            1: "vel_016",
+            2: "vel_023",
+            3: "acc_017",
+            4: "rec_011",
         },
         "zone": {
             "name": "Default Zone",
@@ -126,10 +126,10 @@ MOB_PRESETS = {
         },
     },
     "rookie_late": {
-        "name": 'Hexa Canyon',
+        "name": "Hexa Canyon",
         "avatar": CHARACTER_DIR / "mob_03.webp",
         "thumnail": thumnails["Rookie3"],
-        "style": 'Late',
+        "style": "Late",
         "race_profile": {
             "speed": 4,
             "stamina": 4,
@@ -138,10 +138,10 @@ MOB_PRESETS = {
             "wit": 3,
         },
         "skills": {
-            1: 'acc_018',  # Slick Surge
-            2: 'vel_024',  # Straightaway Adept
-            3: 'vel_016',  # Homestretch Haste
-            4: 'vel_031',  # Outer Swell
+            1: "acc_018",  # Slick Surge
+            2: "vel_024",  # Straightaway Adept
+            3: "vel_016",  # Homestretch Haste
+            4: "vel_031",  # Outer Swell
         },
         "zone": {
             "name": "Default Zone",
@@ -159,10 +159,10 @@ MOB_PRESETS = {
         },
     },
     "rookie_end": {
-        "name": 'Sunfish Ray',
+        "name": "Sunfish Ray",
         "avatar": CHARACTER_DIR / "mob_04.webp",
         "thumnail": thumnails["Rookie4"],
-        "style": 'End',
+        "style": "End",
         "race_profile": {
             "speed": 5,
             "stamina": 3,
@@ -171,10 +171,10 @@ MOB_PRESETS = {
             "wit": 3,
         },
         "skills": {
-            1: 'rec_014',  # After-School Stroll
-            2: 'vel_016',  # Nimble Navigator
-            3: 'vel_029',  # Masterful Gambit
-            4: 'acc_012',  # Straightaway Spurt
+            1: "rec_014",  # After-School Stroll
+            2: "vel_016",  # Nimble Navigator
+            3: "vel_029",  # Masterful Gambit
+            4: "acc_012",  # Straightaway Spurt
         },
         "zone": {
             "name": "Default Zone",
@@ -192,10 +192,10 @@ MOB_PRESETS = {
         },
     },
     "rookie_alt_front": {
-        "name": 'Apple Cider',
+        "name": "Apple Cider",
         "avatar": CHARACTER_DIR / "mob_01.webp",
         "thumnail": thumnails["Rookie1"],
-        "style": 'Front',
+        "style": "Front",
         "race_profile": {
             "speed": 5,
             "stamina": 4,
@@ -204,10 +204,10 @@ MOB_PRESETS = {
             "wit": 2,
         },
         "skills": {
-            1: 'acc_013',  # Early Lead
-            2: 'vel_032',  # Fast-Paced
-            3: 'vel_048',  # Homestretch Haste
-            4: 'vel_023',  # corner Adept
+            1: "acc_013",  # Early Lead
+            2: "vel_032",  # Fast-Paced
+            3: "vel_048",  # Homestretch Haste
+            4: "vel_023",  # corner Adept
         },
         "zone": {
             "name": "Default Zone",
@@ -225,10 +225,10 @@ MOB_PRESETS = {
         },
     },
     "rookie_alt_pace": {
-        "name": 'Shindo Runrun',
+        "name": "Shindo Runrun",
         "avatar": CHARACTER_DIR / "mob_02.webp",
         "thumnail": thumnails["Rookie2"],
-        "style": 'Pace',
+        "style": "Pace",
         "race_profile": {
             "speed": 5,
             "stamina": 4,
@@ -237,10 +237,10 @@ MOB_PRESETS = {
             "wit": 1,
         },
         "skills": {
-            1: 'vel_024',  # Straightaway Adept
-            2: 'vel_047',  # Head-On
-            3: 'vel_014',  # Ramp Up
-            4: 'vel_016',  # Nimble Navigator
+            1: "vel_024",  # Straightaway Adept
+            2: "vel_047",  # Head-On
+            3: "vel_014",  # Ramp Up
+            4: "vel_016",  # Nimble Navigator
         },
         "zone": {
             "name": "Default Zone",
@@ -448,13 +448,13 @@ MOB_PRESETS = {
         "thumnail": thumnails["TokaiTeio"],
         "style": "Pace",
         "race_profile": {
-            "speed": 3,
-            "stamina": 4,
-            "power": 6,
-            "gut": 3,
-            "wit": 4,
+            "speed": 7,
+            "stamina": 5,
+            "power": 5,
+            "gut": 1,
+            "wit": 3,
         },
-        "skills": {1: "unique_013", 2: "vel_021", 3: "vel_016", 4: "rec_001"},
+        "skills": {1: "unique_013", 2: "vel_021", 3: "vel_002", 4: "rec_001"},
         "zone": {
             "name": "Certain Victory",
             "image_url": "https://cdn.discordapp.com/attachments/1496027229308583986/1567435426212610178/red-teio-uma-musume_1.gif?ex=6aec2b7f&is=6aead9ff&hm=b54e329128df7cead294fe7edc164518a55f8ab36623822b0d19a1877450429c",
@@ -909,8 +909,8 @@ MOB_PRESETS = {
         "thumnail": thumnails["KitasanBlack"],
         "style": "Front",
         "race_profile": {
-            "speed": 7,
-            "stamina": 6,
+            "speed": 5,
+            "stamina": 7,
             "power": 5,
             "gut": 1,
             "wit": 3,
@@ -918,16 +918,15 @@ MOB_PRESETS = {
         "skills": {
             1: "acc_008",  # Runaway
             2: "acc_009",  # Unrestrained
-            3: "unique_005",  # Angling and Scheming
-            4: "acc_010",  # Nimble Navigator
+            3: "rec_008",  # Restless
+            4: "acc_014",  # Taking the Lead
         },
         "zone": {
             "name": "Shout of Victory",
             "image_url": "https://cdn.discordapp.com/attachments/697810514448744448/1543153378656387072/-dia-chan.gif?ex=6a93d513&is=6a928393&hm=0a37aba196469c656bee6196becec84749c779051135cf905ac69125ea10a76b&",
             "build": {
-                "flat": 2,
-                "self_heal_stamina": 1,
-                "modify_current_speed": 2,
+                "add_dkh": 3,
+                "race_speed": 2,
             },
         },
     },
@@ -991,24 +990,24 @@ MOB_PRESETS = {
         "thumnail": thumnails["Orfevre"],
         "style": "End",
         "race_profile": {
-            "speed": 7,
-            "stamina": 4,
-            "power": 8,
+            "speed": 6,
+            "stamina": 5,
+            "power": 6,
             "gut": 1,
-            "wit": 2,
+            "wit": 3,
         },
         "skills": {
-            1: "vel_010",  # Sturm und Drang
-            2: "vel_007",  # Beeline Burst
-            3: "vel_011",  # In Body and Mind
+            1: "rec_001",  # Swinging Maestro
+            2: "utl_002",  # Crusader
+            3: "unique_013",  # Radiant Star
             4: "acc_001",  # Encroaching Shadow
         },
         "zone": {
             "name": "None Shall Object My Rule",
             "image_url": "https://cdn.discordapp.com/attachments/697810514448744448/1501860045405818880/orfevre-umamusume.gif",
             "build": {
-                "add_dkh": 4,
-                "modify_current_speed": 1,
+                "add_dkh": 3,
+                "cap_floor": 2,
             },
         },
     },
@@ -1018,23 +1017,24 @@ MOB_PRESETS = {
         "thumnail": thumnails["Gentildonna"],
         "style": "Pace",
         "race_profile": {
-            "speed": 7,
-            "stamina": 5,
-            "power": 6,
-            "gut": 2,
-            "wit": 2,
+            "speed": 6,
+            "stamina": 6,
+            "power": 5,
+            "gut": 1,
+            "wit": 3,
         },
         "skills": {
-            1: "acc_007",  # Neck and Neck
-            2: "vel_014",  # Ramp Up
-            3: "unique_002",  # Red Shift/LP1211-M
-            4: "vel_007",  # Beeline Burst
+            1: "utl_001",  # Concentration
+            2: "vel_007",  # Beeline Burst
+            3: "rec_005",  # Breath of Fresh Air
+            4: "vel_013",  # Tail Nine
         },
         "zone": {
             "name": "Rose Conquest",
             "image_url": "https://cdn.discordapp.com/attachments/697810514448744448/1501860043153215488/gentildonna-uma.gif",
             "build": {
-                "add_dkh": 5,
+                "add_dkh": 3,
+                "cap_floor": 2,
             },
         },
     },
@@ -1044,17 +1044,17 @@ MOB_PRESETS = {
         "thumnail": thumnails["NaritaBrian"],
         "style": "Pace",
         "race_profile": {
-            "speed": 6,
-            "stamina": 6,
-            "power": 6,
-            "gut": 2,
-            "wit": 2,
+            "speed": 7,
+            "stamina": 5,
+            "power": 5,
+            "gut": 1,
+            "wit": 3,
         },
         "skills": {
-            1: 'utl_001',  # Neck and Neck
-            2: 'rec_005',  # Nimble Navigator
-            3: "vel_007",  # Beeline Burst
-            4: 'vel_013',  # Cacao Operation Cacao
+            1: "rec_001",  # Swinging Maestro
+            2: "vel_002",  # Technician
+            3: "unique_013",  # Radiant Star
+            4: "vel_021",  # Unstoppable
         },
         "zone": {
             "name": "Shadow Break",
@@ -1074,22 +1074,22 @@ MOB_PRESETS = {
         "race_profile": {
             "speed": 7,
             "stamina": 5,
-            "power": 6,
+            "power": 4,
             "gut": 1,
             "wit": 4,
         },
         "skills": {
-            1: "unique_010",  # 564 Escapades
-            2: "vel_011",  # In Body and Mind
-            3: "acc_003",  # On Your Left!
-            4: 'rec_005',  # Beeline Burst
+            1: "pas_002",  # Track Demon
+            2: "rec_001",  # Swinging Maestro
+            3: "vel_007",  # Beeline Burst
+            4: "vel_037",  # Dauntless
         },
         "zone": {
             "name": "Thou, Witness the Heavenly Might of the Emperor",
             "image_url": "https://cdn.discordapp.com/attachments/697810514448744448/1543153381181362278/symboli-rudolf-uma-musume.gif?ex=6a93d514&is=6a928394&hm=19964a3db3e6bb0c84d31f6562efe2ccd9dd1f06df414db94d651deb7e4ed86f&",
             "build": {
                 "add_dkh": 3,
-                "modify_current_speed": 2,
+                "cap_floor": 2,
             },
         },
     },
