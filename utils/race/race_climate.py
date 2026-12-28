@@ -1,33 +1,17 @@
-"""Likely race weather in Japan by month, time of day and region.
+"""Random race weather by season and time of day.
 
-This is the bot's own approximation of the climate, not GameTora data. Each value is
-a relative weight used by the random weather roll. Sunny is the hot, stamina-draining
-sun, so it only appears on daytime races from June to September.
+The bot's own rule, not GameTora data. Each value is a percentage used by the random
+weather roll. Spring (including cherry blossom season), summer and autumn roll warm,
+rainy or sunny; winter rolls warm, rainy or snowy. Sunny is the hot, stamina-draining
+sun, so evening and night races outside winter roll only warm or rainy.
 """
 
 from __future__ import annotations
 
-HOKKAIDO_VENUES = {"Sapporo", "Hakodate"}
 
-
-def weather_weights(month: int, time_of_day: str, venue: str) -> dict[str, int]:
-    hokkaido = venue in HOKKAIDO_VENUES
-    daytime = time_of_day == "day"
-
-    if month == 6 and not hokkaido:  # Japan's rainy season; Hokkaido has none.
-        weights = {"rainy": 6, "warm": 4}
-        if daytime:
-            weights["sunny"] = 1
-        return weights
-    if month in (7, 8) and daytime:
-        if hokkaido:
-            return {"warm": 6, "sunny": 2, "rainy": 2}
-        return {"sunny": 6, "warm": 2, "rainy": 2}
-    if month == 9:
-        weights = {"warm": 5, "rainy": 3}
-        if daytime:
-            weights["sunny"] = 2
-        return weights
-    if month in (12, 1, 2):
-        return {"warm": 6, "rainy": 2, "snowy": 2}
-    return {"warm": 7, "rainy": 3}
+def weather_weights(season: str, time_of_day: str) -> dict[str, int]:
+    if season == "winter":
+        return {"warm": 60, "rainy": 30, "snowy": 10}
+    if time_of_day != "day":
+        return {"warm": 70, "rainy": 30}
+    return {"warm": 60, "rainy": 30, "sunny": 10}

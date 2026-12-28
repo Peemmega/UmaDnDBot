@@ -146,7 +146,7 @@ for _race in RACE_PRESET.values():
         _race["thumnail"] = G3_RACE_THUMBNAIL
 
 
-# Race month and time of day decide which weather a course can roll. Races GameTora
+# Race season and time of day decide which weather a course can roll. Races GameTora
 # does not have take their month from the calendar (Kokura: the real January meeting)
 # and are assumed to run in daytime. Debut and practice stages have no season.
 _OTHER_RACE_MONTHS = {
@@ -162,11 +162,10 @@ for _race_id, _race in RACE_PRESET.items():
         (_month, _season), _time = _OTHER_RACE_MONTHS[_race_id], "day"
     else:
         continue
-    _venue = next(name for name, ids in RACE_VENUE_BY_ID.items() if _race_id in ids)
     _race["month"] = _month
     _race["season"] = _season
     _race["time_of_day"] = _time
-    _race["weather_weights"] = weather_weights(_month, _time, _venue)
+    _race["weather_weights"] = weather_weights(_season, _time)
     _race["possible_weather"] = list(_race["weather_weights"])
 
 
