@@ -34,6 +34,7 @@ from utils.zone.zone_embed import build_zone_used_preview_embed
 
 from utils.race.race_dice import roll_race_dice, get_distance_color, get_phase_from_turn
 from utils.race.race_aptitude import (
+    APTITUDE_ORDER,
     build_aptitude_debug_lines,
     calculate_effective_race_stats,
     get_roll_race_stats,
@@ -93,6 +94,11 @@ from utils.icon_presets import Status_Icon_Type, ICONS
 
 VALID_STYLES = {"Front", "Pace", "Late", "End"}
 RACE_STAT_FIELDS = ("speed", "stamina", "power", "gut", "wit")
+RACE_APTITUDE_FIELDS = (
+    "turf", "dirt",
+    "sprint", "mile", "medium", "long",
+    "front", "pace", "late", "end_style",
+)
 GAME_RULE_DEFAULTS = {
     "AllowSkill": True,
     "DreamMode": False,
@@ -1131,13 +1137,12 @@ def start_game(channel_id: int):
                     "build": db_player["zone"]["build"],
                 }
 
-        # DreamMode standardizes the five core race stats for this race only.
-        # Aptitudes remain unchanged, so track/distance/style still matter.
+        # DreamMode raises every aptitude to S for this race only.
+        # Core stats remain unchanged.
         if get_game_rule(game, "DreamMode"):
             race_profile = player.setdefault("race_profile", {})
-            for stat in RACE_STAT_FIELDS:
-                race_profile[stat] = 8
-            set_runtime_stamina(player, race_profile["stamina"])
+            for field in RACE_APTITUDE_FIELDS:
+                race_profile[field] = len(APTITUDE_ORDER)
 
         # reset กลางเกม ใช้ร่วมกันทั้ง player จริงและ mob
         player["base_race_stats"] = {

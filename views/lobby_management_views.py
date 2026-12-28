@@ -32,7 +32,7 @@ def uma_page_count():
 
 RULE_LABELS = {
     "AllowSkill": "AllowSkill · Skill / Zone",
-    "DreamMode": "DreamMode · ค่าสเตตัสเริ่มต้น 8",
+    "DreamMode": "DreamMode · Aptitude ทุกด้านเป็น S",
     "NoDebuff": "NoDebuff · ปิด Debuff",
     "testNewBalance": "testNewBalance · ความเร่ง Power x3",
     "Weather": "Weather · สภาพอากาศ",
