@@ -32,7 +32,9 @@ DEFAULT_IMAGE = BASE_DIR / "assets" / "characters" / "mob_01.webp"
 # Bounded LRU: keys include file mtimes, so an unbounded dict kept every old
 # avatar version (full RGBA bitmaps) alive for the life of the process.
 _REMOTE_IMAGE_CACHE: "OrderedDict[str, Image.Image]" = OrderedDict()
-_REMOTE_IMAGE_CACHE_MAX = 48
+_REMOTE_IMAGE_CACHE_MAX = 12
+# The largest area a character image is drawn into.
+_CHARACTER_SIZE = (480, 500)
 
 
 def _cache_get(key: str) -> Image.Image | None:
@@ -49,6 +51,20 @@ def _cache_put(key: str, image: Image.Image) -> None:
         _REMOTE_IMAGE_CACHE.popitem(last=False)
 
 
+def _open_rgba(path: Path) -> Image.Image:
+    with Image.open(path) as image:
+        return image.convert("RGBA")
+
+
+def _shrink_to_cover(image: Image.Image, size: tuple[int, int]) -> Image.Image:
+    scale = max(size[0] / image.width, size[1] / image.height)
+    if scale >= 1:
+        return image
+    target = (round(image.width * scale), round(image.height * scale))
+    return image.resize(target, Image.LANCZOS)
+
+
+# Only for the background and icons: character images are too big to keep.
 @lru_cache(maxsize=64)
 def _load_local_rgba(path: str, modified_at_ns: int = 0) -> Image.Image:
     return Image.open(path).convert("RGBA")
@@ -72,16 +88,10 @@ async def load_image_url(path_or_url):
         if cached is not None:
             return cached.copy()
 
-        # Local profile uploads keep a stable filename and are overwritten on
-        # update.  Include the file modification time in the cache key so a
-        # newly uploaded profile is rendered immediately without restarting.
+        # Decoded on every render: a few ms each, instead of ~1 MB kept per image.
         local_path = Path(path_or_url)
         if local_path.exists():
-            stat = local_path.stat()
-            cache_key = f"{local_path.resolve()}:{stat.st_mtime_ns}"
-            # _load_local_rgba is already an LRU cache; no second copy needed.
-            image = _load_local_rgba(str(local_path.resolve()), stat.st_mtime_ns)
-            return image.copy()
+            return _open_rgba(local_path)
 
         # URL
         if path_or_url.startswith(("http://", "https://")):
@@ -93,6 +103,7 @@ async def load_image_url(path_or_url):
 
                     data = await resp.read()
                     image = Image.open(BytesIO(data)).convert("RGBA")
+                    image = _shrink_to_cover(image, _CHARACTER_SIZE)
                     _cache_put(path_or_url, image)
                     return image.copy()
 
@@ -100,7 +111,7 @@ async def load_image_url(path_or_url):
 
     except Exception as e:
         if DEFAULT_IMAGE.exists():
-            return _load_local_rgba(str(DEFAULT_IMAGE.resolve())).copy()
+            return _open_rgba(DEFAULT_IMAGE)
 
         # fallback สุดท้าย: สร้างรูปโปร่งใส กัน crash
         return Image.new("RGBA", (512, 512), (0, 0, 0, 0))

@@ -147,6 +147,8 @@ from utils.race.race_history import (
     save_completed_race,
 )
 from utils.race.race_completion import finalize_race
+from utils.memory import trim_memory
+from utils.upload_images import open_upload_image
 from utils.profile_images import (
     ALLOWED_IMAGE_CONTENT_TYPES,
     MAX_PROFILE_IMAGE_BYTES,
@@ -1250,6 +1252,10 @@ async def _registration_report_worker():
             race_web_manager.sweep_stale_rooms()
         except Exception as exc:
             print(f"[race-web] Stale room sweep failed: {exc}", flush=True)
+        try:
+            await asyncio.to_thread(trim_memory)
+        except Exception as exc:
+            print(f"[memory] Trim failed: {exc}", flush=True)
         await asyncio.sleep(60)
 
 
@@ -1266,8 +1272,7 @@ async def api_startup():
 def _save_profile_image(file_bytes: bytes, output_path: Path) -> None:
     """Validate, resize, and persist one avatar as a compact WebP image."""
     try:
-        source_image = Image.open(io.BytesIO(file_bytes))
-        source_image.load()
+        source_image = open_upload_image(file_bytes, PROFILE_IMAGE_SIZE)
     except (UnidentifiedImageError, OSError) as exc:
         raise ValueError("Invalid image file") from exc
 
@@ -1662,8 +1667,7 @@ async def api_upload_profile_image(user_id: str, file: UploadFile = File(...)):
         raise HTTPException(status_code=400, detail="File too large")
 
     try:
-        source_image = Image.open(io.BytesIO(raw_bytes))
-        source_image.load()
+        source_image = open_upload_image(raw_bytes, PROFILE_IMAGE_SIZE)
     except (UnidentifiedImageError, OSError) as exc:
         raise HTTPException(status_code=400, detail="Invalid image file") from exc
 

@@ -4,7 +4,9 @@ Pillow
 PyNaCl
 discord.py[voice]
 psycopg[binary]
-uvicorn[standard]
+uvicorn
+httptools
+uvloop; sys_platform != "win32"
 fastapi
 websockets
 python-multipart

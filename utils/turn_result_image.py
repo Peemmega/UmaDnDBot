@@ -448,6 +448,13 @@ def _apply_lane_offsets(rows: list[dict[str, Any]]) -> None:
             flush_cluster()
 
 
+def _flatten(card: Image.Image) -> Image.Image:
+    """Drop the near-empty alpha channel: RGB costs far less memory to encode."""
+    flat = Image.new("RGB", card.size, (49, 51, 56))
+    flat.paste(card, mask=card.getchannel("A"))
+    return flat
+
+
 async def create_turn_result_card(
     game: dict, ranked_players: list[tuple[Any, dict]]
 ) -> Image.Image:
@@ -456,7 +463,7 @@ async def create_turn_result_card(
 
     rows = _build_scoreboard_rows(ranked_players)
     if not rows:
-        return canvas
+        return _flatten(canvas)
 
     _draw_weather_lanes(canvas, game)
     _draw_position_groups(draw, len(rows))
@@ -609,4 +616,4 @@ async def create_turn_result_card(
             )
             text_y += 27
 
-    return canvas
+    return _flatten(canvas)
