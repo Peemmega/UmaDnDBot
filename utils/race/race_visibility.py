@@ -161,6 +161,7 @@ def serialize_player(
         "enemy_gold_range_penalty_next_turn": player.get(
             "enemy_gold_range_penalty_next_turn", 0
         ),
+        "weather_gold_range_penalty": player.get("weather_gold_range_penalty", 0),
         "gold_lane_bonus_this_turn": player.get("gold_lane_bonus_this_turn", 0),
         "enemy_gold_lane_penalty_next_turn": player.get(
             "enemy_gold_lane_penalty_next_turn", 0

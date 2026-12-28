@@ -28,3 +28,9 @@ G1, OP, Pre-OP ใช้ icon เกรดจาก GameTora เป็นรู�
 ลบ 7 รายการที่ไม่มีสนามออกแล้ว: Bluebird Cup, Kumotori Sho, Keihin Hai, Haneda Hai, Tokyo Derby, Furaikata Sho, Japan Dirt Classic
 
 `Sazanka TV Hai` ใช้ id `NipponTVHai` ของปฏิทิน
+
+## เวลาแข่งและสภาพอากาศ
+- `month`, `season`, `time_of_day` มาจาก GameTora (ไม่มีช่วงเช้า)
+- `possible_weather` เป็นค่าประมาณภูมิอากาศญี่ปุ่นของระบบเอง มี อบอุ่น / แดดจัด / ฝนตก / หิมะตก (หิมะเฉพาะ ธ.ค.–ก.พ.) ดู `utils/race/race_climate.py`
+- Shirasagi, Fuchu ใช้เดือนจากปฏิทิน, Kokura Umamusume ใช้ ม.ค. ตามการแข่งจริง
+- Debut, Pre-Race, Training Track ไม่มีฤดู สุ่มแบบเดิม

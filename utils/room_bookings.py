@@ -190,7 +190,7 @@ def _parse_start(date_text: str, time_text: str, *, is_admin: bool = False) -> t
     return local_start, local_start.astimezone(timezone.utc)
 
 
-PRACTICE_WEATHERS = {"none", "random", "sunny", "rainy"}
+PRACTICE_WEATHERS = {"none", "random", "sunny", "rainy", "snowy"}
 ADMIN_WEATHERS = PRACTICE_WEATHERS | {"warm"}
 
 
@@ -288,7 +288,7 @@ def _normalize_booking(
             raise ValueError("Debut preset ต้องมี Mob ที่ถูกต้องครบ 8 ตัว")
         if not 1 <= mob_level <= 8:
             raise ValueError("ระดับ Mob ใน Legend preset ต้องอยู่ระหว่าง 1–8")
-        if preset.get("weather", "none") not in {"none", "random", "warm", "sunny", "rainy"}:
+        if preset.get("weather", "none") not in ADMIN_WEATHERS:
             raise ValueError("สภาพอากาศใน Legend preset ไม่ถูกต้อง")
         if preset.get("record_type", "official") not in {"official", "practice"}:
             raise ValueError("record_type ใน Legend preset ต้องเป็น official หรือ practice")

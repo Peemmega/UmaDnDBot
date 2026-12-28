@@ -140,7 +140,7 @@ def set_game_rule(channel_id: int, rule_name: str, value: bool | str):
     if rule_name == WEATHER_RULE:
         weather = str(value or "none").strip().lower()
         if weather not in WEATHER_RULE_OPTIONS:
-            return False, "Weather ต้องเป็น none, random, warm, rainy หรือ sunny"
+            return False, "Weather ต้องเป็น none, random, warm, rainy, sunny หรือ snowy"
         get_game_rules(game)[rule_name] = weather
         return True, weather
 

@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import Path
 
+from utils.race.race_climate import weather_weights
 from utils.race.race_preset_constants import G2_RACE_THUMBNAIL, G3_RACE_THUMBNAIL
 from utils.race.presets.chukyo import RACES as CHUKYO_RACES, TRACK_PATHS as CHUKYO_PATHS
 from utils.race.presets.fukushima import RACES as FUKUSHIMA_RACES, TRACK_PATHS as FUKUSHIMA_PATHS
@@ -142,6 +143,30 @@ for _race in RACE_PRESET.values():
         _race["thumnail"] = G2_RACE_THUMBNAIL
     elif "(GIII)" in _name:
         _race["thumnail"] = G3_RACE_THUMBNAIL
+
+
+# Race month and time of day decide which weather a course can roll. Races GameTora
+# does not have take their month from the calendar (Kokura: the real January meeting)
+# and are assumed to run in daytime. Debut and practice stages have no season.
+_OTHER_RACE_MONTHS = {
+    "FuchuHimbaStakes": (6, "summer"),
+    "ShirasagiStakes": (6, "summer"),
+    "KokuraHimbaStakes": (1, "winter"),
+}
+for _race_id, _race in RACE_PRESET.items():
+    _data = _GAMETORA["races"].get(_race_id)
+    if _data and "month" in _data:
+        _month, _season, _time = _data["month"], _data["season"], _data["time_of_day"]
+    elif _race_id in _OTHER_RACE_MONTHS:
+        (_month, _season), _time = _OTHER_RACE_MONTHS[_race_id], "day"
+    else:
+        continue
+    _venue = next(name for name, ids in RACE_VENUE_BY_ID.items() if _race_id in ids)
+    _race["month"] = _month
+    _race["season"] = _season
+    _race["time_of_day"] = _time
+    _race["weather_weights"] = weather_weights(_month, _time, _venue)
+    _race["possible_weather"] = list(_race["weather_weights"])
 
 
 def get_race_venue(race_id: str) -> str:

@@ -37,7 +37,8 @@ def get_player_lane(info: dict) -> int:
 def get_gold_range_value(info: dict, base_range: int = BASE_GOLD_RANGE) -> int:
     bonus = int(info.get("gold_range_bonus_this_turn", 0) or 0)
     penalty = abs(int(info.get("enemy_gold_range_penalty_next_turn", 0) or 0))
-    return max(1, base_range + bonus - penalty)
+    weather_penalty = int(info.get("weather_gold_range_penalty", 0) or 0)
+    return max(1, base_range + bonus - penalty - weather_penalty)
 
 
 def get_gold_lane_tolerance(

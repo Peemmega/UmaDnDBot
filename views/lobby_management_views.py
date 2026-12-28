@@ -45,6 +45,7 @@ WEATHER_LABELS = {
     "warm": "อบอุ่น",
     "rainy": "ฝนตก",
     "sunny": "แดดจัด",
+    "snowy": "หิมะตก",
 }
 
 

@@ -246,9 +246,12 @@
    },
    "gametora_name": "Aichi Hai",
    "grade": "GIII",
+   "month": 1,
    "name": "Aichi Hai (GIII)",
    "new": false,
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Chukyo"
   },
   "AkamatsuSho": {
@@ -277,10 +280,13 @@
    },
    "gametora_name": "Akamatsu Sho",
    "grade": "Pre-OP",
+   "month": 11,
    "name": "Akamatsu Sho (Pre-OP)",
    "new": true,
    "path_key": "TOKYO_1600",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "AkhaltekeStakes": {
@@ -309,10 +315,13 @@
    },
    "gametora_name": "Akhalteke Stakes",
    "grade": "OP",
+   "month": 6,
    "name": "Akhalteke Stakes (OP)",
    "new": true,
    "path_key": "TOKYO_1600",
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "AldebaranStakes": {
@@ -341,10 +350,13 @@
    },
    "gametora_name": "Aldebaran Stakes",
    "grade": "OP",
+   "month": 2,
    "name": "Aldebaran Stakes (OP)",
    "new": true,
    "path_key": "GT_KYOTO_DIRT_1900",
+   "season": "winter",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "AllComers": {
@@ -373,10 +385,13 @@
    },
    "gametora_name": "All Comers",
    "grade": "GII",
+   "month": 9,
    "name": "All Comers (GII)",
    "new": true,
    "path_key": "NAKAYAMA_2200",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "AmericanJockeyClubCup": {
@@ -405,9 +420,12 @@
    },
    "gametora_name": "American JCC",
    "grade": "GII",
+   "month": 1,
    "name": "American Jockey Club Cup (GII)",
    "new": false,
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "AndromedaStakes": {
@@ -436,10 +454,13 @@
    },
    "gametora_name": "Andromeda Stakes",
    "grade": "OP",
+   "month": 11,
    "name": "Andromeda Stakes (OP)",
    "new": true,
    "path_key": "KYOTO_2000",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "AnemoneStakes": {
@@ -468,10 +489,13 @@
    },
    "gametora_name": "Anemone Stakes",
    "grade": "OP",
+   "month": 3,
    "name": "Anemone Stakes (OP)",
    "new": true,
    "path_key": "NAKAYAMA_1600",
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "AntaresStakes": {
@@ -500,9 +524,12 @@
    },
    "gametora_name": "Antares Stakes",
    "grade": "GIII",
+   "month": 4,
    "name": "Antares Stakes (GIII)",
    "new": false,
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "AobaSho": {
@@ -531,9 +558,12 @@
    },
    "gametora_name": "Aoba Sho",
    "grade": "GII",
+   "month": 4,
    "name": "Aoba Sho (GII)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "Aoi Stakes": {
@@ -562,9 +592,12 @@
    },
    "gametora_name": "Aoi Stakes",
    "grade": "GIII",
+   "month": 5,
    "name": "Aoi Stakes (GIII)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "ArimaKinen": {
@@ -593,9 +626,12 @@
    },
    "gametora_name": "Arima Kinen",
    "grade": "GI",
+   "month": 12,
    "name": "Arima Kinen (GI)",
    "new": false,
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "ArtemisStakes": {
@@ -624,9 +660,12 @@
    },
    "gametora_name": "Artemis Stakes",
    "grade": "GIII",
+   "month": 10,
    "name": "Artemis Stakes (GIII)",
    "new": false,
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "AsahiHaiFuturityStakes": {
@@ -655,9 +694,12 @@
    },
    "gametora_name": "Asahi Hai Futurity Stakes",
    "grade": "GI",
+   "month": 12,
    "name": "Asahi Hai Futurity Stakes (GI)",
    "new": false,
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "AsoStakes": {
@@ -686,10 +728,13 @@
    },
    "gametora_name": "Aso Stakes",
    "grade": "OP",
+   "month": 8,
    "name": "Aso Stakes (OP)",
    "new": true,
    "path_key": "GT_KOKURA_DIRT_1700",
+   "season": "summer",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Kokura"
   },
   "AsterSho": {
@@ -718,10 +763,13 @@
    },
    "gametora_name": "Aster Sho",
    "grade": "Pre-OP",
+   "month": 9,
    "name": "Aster Sho (Pre-OP)",
    "new": true,
    "path_key": "NAKAYAMA_1600",
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "AutumnLeafStakes": {
@@ -750,10 +798,13 @@
    },
    "gametora_name": "Autumn Leaf Stakes",
    "grade": "OP",
+   "month": 11,
    "name": "Autumn Leaf Stakes (OP)",
    "new": true,
    "path_key": "KYOTO_1200",
+   "season": "autumn",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "AzuchijoStakes": {
@@ -782,10 +833,13 @@
    },
    "gametora_name": "Azuchijo Stakes",
    "grade": "OP",
+   "month": 5,
    "name": "Azuchijo Stakes (OP)",
    "new": true,
    "path_key": "KYOTO_1400",
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "AzumakofujiStakes": {
@@ -814,10 +868,13 @@
    },
    "gametora_name": "Azumakofuji Stakes",
    "grade": "OP",
+   "month": 4,
    "name": "Azumakofuji Stakes (OP)",
    "new": true,
    "path_key": "GT_FUKUSHIMA_DIRT_1700",
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Fukushima"
   },
   "BSNSho": {
@@ -846,10 +903,13 @@
    },
    "gametora_name": "BSN Sho",
    "grade": "OP",
+   "month": 8,
    "name": "BSN Sho (OP)",
    "new": true,
    "path_key": "NIIGATA_1800",
+   "season": "summer",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Niigata"
   },
   "BegoniaSho": {
@@ -878,10 +938,13 @@
    },
    "gametora_name": "Begonia Sho",
    "grade": "Pre-OP",
+   "month": 11,
    "name": "Begonia Sho (Pre-OP)",
    "new": true,
    "path_key": "TOKYO_1600",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "BetelgeuseStakes": {
@@ -910,10 +973,13 @@
    },
    "gametora_name": "Betelgeuse Stakes",
    "grade": "OP",
+   "month": 12,
    "name": "Betelgeuse Stakes (OP)",
    "new": true,
    "path_key": "HANSHIN_1800",
+   "season": "winter",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "BrazilCup": {
@@ -942,10 +1008,13 @@
    },
    "gametora_name": "Brazil Cup",
    "grade": "OP",
+   "month": 10,
    "name": "Brazil Cup (OP)",
    "new": true,
    "path_key": "GT_TOKYO_DIRT_2100",
+   "season": "autumn",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "BrilliantStakes": {
@@ -974,10 +1043,13 @@
    },
    "gametora_name": "Brilliant Stakes",
    "grade": "OP",
+   "month": 5,
    "name": "Brilliant Stakes (OP)",
    "new": true,
    "path_key": "GT_TOKYO_DIRT_2100",
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "CBCSho": {
@@ -1006,9 +1078,12 @@
    },
    "gametora_name": "CBC Sho",
    "grade": "GIII",
+   "month": 7,
    "name": "CBC Sho (GIII)",
    "new": false,
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Chukyo"
   },
   "CannaStakes": {
@@ -1037,10 +1112,13 @@
    },
    "gametora_name": "Canna Stakes",
    "grade": "OP",
+   "month": 9,
    "name": "Canna Stakes (OP)",
    "new": true,
    "path_key": "NAKAYAMA_1200",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "CapellaStakes": {
@@ -1069,9 +1147,12 @@
    },
    "gametora_name": "Capella Stakes",
    "grade": "GIII",
+   "month": 12,
    "name": "Capella Stakes (GIII)",
    "new": false,
+   "season": "winter",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "CapitalStakes": {
@@ -1100,10 +1181,13 @@
    },
    "gametora_name": "Capital Stakes",
    "grade": "OP",
+   "month": 11,
    "name": "Capital Stakes (OP)",
    "new": true,
    "path_key": "TOKYO_1600",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "CarbuncleStakes": {
@@ -1132,10 +1216,13 @@
    },
    "gametora_name": "Carbuncle Stakes",
    "grade": "OP",
+   "month": 1,
    "name": "Carbuncle Stakes (OP)",
    "new": true,
    "path_key": "NAKAYAMA_1200",
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "CassiopeiaStakes": {
@@ -1164,10 +1251,13 @@
    },
    "gametora_name": "Cassiopeia Stakes",
    "grade": "OP",
+   "month": 10,
    "name": "Cassiopeia Stakes (OP)",
    "new": true,
    "path_key": "KYOTO_1800",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "CattleyaSho": {
@@ -1196,10 +1286,13 @@
    },
    "gametora_name": "Cattleya Sho",
    "grade": "Pre-OP",
+   "month": 11,
    "name": "Cattleya Sho (Pre-OP)",
    "new": true,
    "path_key": "TOKYO_1600",
+   "season": "autumn",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "CentaurStakes": {
@@ -1228,9 +1321,12 @@
    },
    "gametora_name": "Centaur Stakes",
    "grade": "GII",
+   "month": 9,
    "name": "Sankei Sho Centaur Stakes (GII)",
    "new": false,
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "ChallengeCup": {
@@ -1259,9 +1355,12 @@
    },
    "gametora_name": "Challenge Cup",
    "grade": "GIII",
+   "month": 12,
    "name": "Challenge Cup (GIII)",
    "new": false,
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "ChampionsCup": {
@@ -1290,9 +1389,12 @@
    },
    "gametora_name": "Champions Cup",
    "grade": "GI",
+   "month": 12,
    "name": "Champions Cup (GI)",
    "new": false,
+   "season": "winter",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Chukyo"
   },
   "ChibaStakes": {
@@ -1321,10 +1423,13 @@
    },
    "gametora_name": "Chiba Stakes",
    "grade": "OP",
+   "month": 3,
    "name": "Chiba Stakes (OP)",
    "new": true,
    "path_key": "NAKAYAMA_1200",
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "ChristmasRoseStakes": {
@@ -1353,10 +1458,13 @@
    },
    "gametora_name": "Christmas Rose Stakes",
    "grade": "OP",
+   "month": 12,
    "name": "Christmas Rose Stakes (OP)",
    "new": true,
    "path_key": "NAKAYAMA_1200",
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "ChukyoJuniorStakes": {
@@ -1385,9 +1493,12 @@
    },
    "gametora_name": "Chukyo Junior Stakes",
    "grade": "OP",
+   "month": 7,
    "name": "Chukyo Junior Stakes (OP)",
    "new": false,
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Chukyo"
   },
   "ChukyoKinen": {
@@ -1416,9 +1527,12 @@
    },
    "gametora_name": "Chukyo Kinen",
    "grade": "GIII",
+   "month": 7,
    "name": "Chukyo Kinen (GIII)",
    "new": false,
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Chukyo"
   },
   "ChunichiShimbunHai": {
@@ -1447,9 +1561,12 @@
    },
    "gametora_name": "Chunichi Shimbun Hai",
    "grade": "GIII",
+   "month": 12,
    "name": "Chunichi Shimbun Hai (GIII)",
    "new": false,
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Chukyo"
   },
   "ChurchillDownsCup": {
@@ -1478,9 +1595,12 @@
    },
    "gametora_name": "Arlington Cup",
    "grade": "GIII",
+   "month": 4,
    "name": "Churchill Downs Cup (GIII)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "CloverSho": {
@@ -1509,10 +1629,13 @@
    },
    "gametora_name": "Clover Sho",
    "grade": "OP",
+   "month": 8,
    "name": "Clover Sho (OP)",
    "new": true,
    "path_key": "GT_SAPPORO_TURF_1500",
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Sapporo"
   },
   "ClusterCup": {
@@ -1541,10 +1664,13 @@
    },
    "gametora_name": "Cluster Cup",
    "grade": "GIII",
+   "month": 8,
    "name": "Cluster Cup (GIII)",
    "new": true,
    "path_key": "GT_MORIOKA_DIRT_1200",
+   "season": "summer",
    "surface": "dirt",
+   "time_of_day": "evening",
    "venue": "Morioka"
   },
   "CopaRepublicaArgentina": {
@@ -1573,9 +1699,12 @@
    },
    "gametora_name": "Copa Republica Argentina",
    "grade": "GII",
+   "month": 11,
    "name": "Copa Republica Argentina (GII)",
    "new": false,
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "CoralStakes": {
@@ -1604,10 +1733,13 @@
    },
    "gametora_name": "Coral Stakes",
    "grade": "OP",
+   "month": 4,
    "name": "Coral Stakes (OP)",
    "new": true,
    "path_key": "HANSHIN_1400",
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "CosmosSho": {
@@ -1636,10 +1768,13 @@
    },
    "gametora_name": "Cosmos Sho",
    "grade": "OP",
+   "month": 8,
    "name": "Cosmos Sho (OP)",
    "new": true,
    "path_key": "SAPPORO_1800",
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Sapporo"
   },
   "CrocusStakes": {
@@ -1668,10 +1803,13 @@
    },
    "gametora_name": "Crocus Stakes",
    "grade": "OP",
+   "month": 1,
    "name": "Crocus Stakes (OP)",
    "new": true,
    "path_key": "TOKYO_1400",
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "DahliaSho": {
@@ -1700,10 +1838,13 @@
    },
    "gametora_name": "Dahlia Sho",
    "grade": "OP",
+   "month": 8,
    "name": "Dahlia Sho (OP)",
    "new": true,
    "path_key": "GT_NIIGATA_TURF_1400",
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Niigata"
   },
   "DailyHaiJuniorStakes": {
@@ -1732,9 +1873,12 @@
    },
    "gametora_name": "Daily Hai Junior Stakes",
    "grade": "GII",
+   "month": 11,
    "name": "Daily Hai Junior Stakes (GII)",
    "new": false,
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "DailyHaiQueenCup": {
@@ -1763,9 +1907,12 @@
    },
    "gametora_name": "Queen Cup",
    "grade": "GIII",
+   "month": 2,
    "name": "Daily Hai Queen Cup (GIII)",
    "new": false,
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "DecemberStakes": {
@@ -1794,10 +1941,13 @@
    },
    "gametora_name": "December Stakes",
    "grade": "OP",
+   "month": 12,
    "name": "December Stakes (OP)",
    "new": true,
    "path_key": "NAKAYAMA_1800",
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "DiamondStakes": {
@@ -1826,9 +1976,12 @@
    },
    "gametora_name": "Diamond Stakes",
    "grade": "GIII",
+   "month": 2,
    "name": "Diamond Stakes (GIII)",
    "new": false,
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "DioliteKinen": {
@@ -1857,10 +2010,13 @@
    },
    "gametora_name": "Diolite Kinen",
    "grade": "GII",
+   "month": 3,
    "name": "Diolite Kinen (GII)",
    "new": true,
    "path_key": "GT_FUNABASHI_DIRT_2400",
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "night",
    "venue": "Funabashi"
   },
   "ElfinStakes": {
@@ -1889,10 +2045,13 @@
    },
    "gametora_name": "Elfin Stakes",
    "grade": "OP",
+   "month": 2,
    "name": "Elfin Stakes (OP)",
    "new": true,
    "path_key": "KYOTO_1600",
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "ElmStakes": {
@@ -1921,9 +2080,12 @@
    },
    "gametora_name": "Elm Stakes",
    "grade": "GIII",
+   "month": 8,
    "name": "Elm Stakes (GIII)",
    "new": false,
+   "season": "summer",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Sapporo"
   },
   "EmpressHai": {
@@ -1952,10 +2114,13 @@
    },
    "gametora_name": "Empress Hai",
    "grade": "GII",
+   "month": 3,
    "name": "Empress Hai (GII)",
    "new": true,
    "path_key": "KAWASAKI_2100",
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "evening",
    "venue": "Kawasaki"
   },
   "EnifStakes": {
@@ -1984,10 +2149,13 @@
    },
    "gametora_name": "Enif Stakes",
    "grade": "OP",
+   "month": 9,
    "name": "Enif Stakes (OP)",
    "new": true,
    "path_key": "HANSHIN_1400",
+   "season": "summer",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "EpsomCup": {
@@ -2016,9 +2184,12 @@
    },
    "gametora_name": "Epsom Cup",
    "grade": "GIII",
+   "month": 6,
    "name": "Epsom Cup (GIII)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "EricaSho": {
@@ -2047,10 +2218,13 @@
    },
    "gametora_name": "Erica Sho",
    "grade": "Pre-OP",
+   "month": 12,
    "name": "Erica Sho (Pre-OP)",
    "new": true,
    "path_key": "HANSHIN_2000",
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "FairyStakes": {
@@ -2079,9 +2253,12 @@
    },
    "gametora_name": "Fairy Stakes",
    "grade": "GIII",
+   "month": 1,
    "name": "Fairy Stakes (GIII)",
    "new": false,
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "FalconStakes": {
@@ -2110,9 +2287,12 @@
    },
    "gametora_name": "Falcon Stakes",
    "grade": "GIII",
+   "month": 3,
    "name": "Chunichi Sports Sho Falcon Stakes (GIII)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Chukyo"
   },
   "FantasyStakes": {
@@ -2141,9 +2321,12 @@
    },
    "gametora_name": "Fantasy Stakes",
    "grade": "GIII",
+   "month": 11,
    "name": "KBS Kyoto Sho Fantasy Stakes (GIII)",
    "new": false,
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "FebruaryStakes": {
@@ -2172,9 +2355,12 @@
    },
    "gametora_name": "February Stakes",
    "grade": "GI",
+   "month": 2,
    "name": "February Stakes (GI)",
    "new": false,
+   "season": "winter",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "FilliesRevue": {
@@ -2203,9 +2389,12 @@
    },
    "gametora_name": "Fillies' Revue",
    "grade": "GII",
+   "month": 3,
    "name": "Fillies' Revue (GII)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "FloraStakes": {
@@ -2234,9 +2423,12 @@
    },
    "gametora_name": "Flora Stakes",
    "grade": "GII",
+   "month": 4,
    "name": "Flora Stakes (GII)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "FlowerCup": {
@@ -2265,9 +2457,12 @@
    },
    "gametora_name": "Flower Cup",
    "grade": "GIII",
+   "month": 3,
    "name": "Flower Cup (GIII)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "FujiStakes": {
@@ -2296,9 +2491,12 @@
    },
    "gametora_name": "Fuji Stakes",
    "grade": "GII",
+   "month": 10,
    "name": "Fuji Stakes (GII)",
    "new": false,
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "FukuryuStakes": {
@@ -2327,10 +2525,13 @@
    },
    "gametora_name": "Fukuryu Stakes",
    "grade": "OP",
+   "month": 4,
    "name": "Fukuryu Stakes (OP)",
    "new": true,
    "path_key": "NAKAYAMA_1800",
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "FukushimaJuniorStakes": {
@@ -2359,10 +2560,13 @@
    },
    "gametora_name": "Fukushima Junior Stakes",
    "grade": "OP",
+   "month": 11,
    "name": "Fukushima Junior Stakes (OP)",
    "new": true,
    "path_key": "GT_FUKUSHIMA_TURF_1200",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Fukushima"
   },
   "FukushimaKinen": {
@@ -2391,9 +2595,12 @@
    },
    "gametora_name": "Fukushima Kinen",
    "grade": "GIII",
+   "month": 11,
    "name": "Fukushima Kinen (GIII)",
    "new": false,
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Fukushima"
   },
   "FukushimaMimpoHai": {
@@ -2422,10 +2629,13 @@
    },
    "gametora_name": "Fukushima Mimpo Hai",
    "grade": "OP",
+   "month": 4,
    "name": "Fukushima Mimpo Hai (OP)",
    "new": true,
    "path_key": "FUKUSHIMA_2000",
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Fukushima"
   },
   "FukushimaMinyuCup": {
@@ -2454,10 +2664,13 @@
    },
    "gametora_name": "Fukushima Minyu Cup",
    "grade": "OP",
+   "month": 11,
    "name": "Fukushima Minyu Cup (OP)",
    "new": true,
    "path_key": "GT_FUKUSHIMA_DIRT_1700",
+   "season": "autumn",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Fukushima"
   },
   "FukushimaTVOpen": {
@@ -2486,10 +2699,13 @@
    },
    "gametora_name": "Fukushima TV Open",
    "grade": "OP",
+   "month": 7,
    "name": "Fukushima TV Open (OP)",
    "new": true,
    "path_key": "GT_FUKUSHIMA_TURF_1200",
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Fukushima"
   },
   "FukushimaUmamusumeStakes": {
@@ -2518,9 +2734,12 @@
    },
    "gametora_name": "Fukushima Umamusume Stakes",
    "grade": "GIII",
+   "month": 4,
    "name": "Fukushima Umamusume Stakes (GIII)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Fukushima"
   },
   "FuyoStakes": {
@@ -2549,10 +2768,13 @@
    },
    "gametora_name": "Fuyo Stakes",
    "grade": "OP",
+   "month": 9,
    "name": "Fuyo Stakes (OP)",
    "new": true,
    "path_key": "NAKAYAMA_2000",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "GalaxyStakes": {
@@ -2581,10 +2803,13 @@
    },
    "gametora_name": "Galaxy Stakes",
    "grade": "OP",
+   "month": 12,
    "name": "Galaxy Stakes (OP)",
    "new": true,
    "path_key": "HANSHIN_1400",
+   "season": "winter",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "GreenChannelCup": {
@@ -2613,10 +2838,13 @@
    },
    "gametora_name": "Green Channel Cup",
    "grade": "OP",
+   "month": 10,
    "name": "Green Channel Cup (OP)",
    "new": true,
    "path_key": "TOKYO_Dirt_1400",
+   "season": "autumn",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "HabotanSho": {
@@ -2645,10 +2873,13 @@
    },
    "gametora_name": "Habotan Sho",
    "grade": "Pre-OP",
+   "month": 11,
    "name": "Habotan Sho (Pre-OP)",
    "new": true,
    "path_key": "NAKAYAMA_2000",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "HagiStakes": {
@@ -2677,10 +2908,13 @@
    },
    "gametora_name": "Hagi Stakes",
    "grade": "OP",
+   "month": 10,
    "name": "Hagi Stakes (OP)",
    "new": true,
    "path_key": "KYOTO_1800",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "HakodateJuniorStakes": {
@@ -2709,9 +2943,12 @@
    },
    "gametora_name": "Hakodate Junior Stakes",
    "grade": "GIII",
+   "month": 7,
    "name": "Hakodate Junior Stakes (GIII)",
    "new": false,
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hakodate"
   },
   "HakodateKinen": {
@@ -2740,9 +2977,12 @@
    },
    "gametora_name": "Hakodate Kinen",
    "grade": "GIII",
+   "month": 7,
    "name": "Hakodate Kinen (GIII)",
    "new": false,
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hakodate"
   },
   "HakodateSprintStakes": {
@@ -2771,9 +3011,12 @@
    },
    "gametora_name": "Hakodate Sprint Stakes",
    "grade": "GIII",
+   "month": 6,
    "name": "Hakodate Sprint Stakes (GIII)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hakodate"
   },
   "HankyuHai": {
@@ -2802,9 +3045,12 @@
    },
    "gametora_name": "Hankyu Hai",
    "grade": "GIII",
+   "month": 2,
    "name": "Hankyu Hai (GIII)",
    "new": false,
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "HanshinCup": {
@@ -2833,9 +3079,12 @@
    },
    "gametora_name": "Hanshin Cup",
    "grade": "GII",
+   "month": 12,
    "name": "Hanshin Cup (GII)",
    "new": false,
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "HanshinDaishoten": {
@@ -2864,9 +3113,12 @@
    },
    "gametora_name": "Hanshin Daishoten",
    "grade": "GII",
+   "month": 3,
    "name": "Hanshin Daishoten (GII)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "HanshinHimbaStakes": {
@@ -2895,9 +3147,12 @@
    },
    "gametora_name": "Hanshin Umamusume Stakes",
    "grade": "GII",
+   "month": 4,
    "name": "Hanshin Umamusume Stakes (GII)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "HanshinJuvenileFillies": {
@@ -2926,9 +3181,12 @@
    },
    "gametora_name": "Hanshin Juvenile Fillies",
    "grade": "GI",
+   "month": 12,
    "name": "Hanshin Juvenile Fillies (GI)",
    "new": false,
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "HeianStakes": {
@@ -2957,9 +3215,12 @@
    },
    "gametora_name": "Heian Stakes",
    "grade": "GIII",
+   "month": 5,
    "name": "Heian Stakes (GIII)",
    "new": false,
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "HiiragiSho": {
@@ -2988,10 +3249,13 @@
    },
    "gametora_name": "Hiiragi Sho",
    "grade": "Pre-OP",
+   "month": 12,
    "name": "Hiiragi Sho (Pre-OP)",
    "new": true,
    "path_key": "NAKAYAMA_1600",
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "HopefulStakes": {
@@ -3020,9 +3284,12 @@
    },
    "gametora_name": "Hopeful Stakes",
    "grade": "GI",
+   "month": 12,
    "name": "Hopeful Stakes (GI)",
    "new": false,
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "HosuStakes": {
@@ -3051,10 +3318,13 @@
    },
    "gametora_name": "Hosu Stakes",
    "grade": "OP",
+   "month": 5,
    "name": "Hosu Stakes (OP)",
    "new": true,
    "path_key": "KYOTO_1800",
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "HyacinthStakes": {
@@ -3083,10 +3353,13 @@
    },
    "gametora_name": "Hyacinth Stakes",
    "grade": "OP",
+   "month": 2,
    "name": "Hyacinth Stakes (OP)",
    "new": true,
    "path_key": "TOKYO_1600",
+   "season": "winter",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "HyakunichisoTokubetsu": {
@@ -3115,10 +3388,13 @@
    },
    "gametora_name": "Hyakunichiso Tokubetsu",
    "grade": "Pre-OP",
+   "month": 11,
    "name": "Hyakunichiso Tokubetsu (Pre-OP)",
    "new": true,
    "path_key": "TOKYO_2000",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "IbisSummerDash": {
@@ -3147,9 +3423,12 @@
    },
    "gametora_name": "Ibis Summer Dash",
    "grade": "GIII",
+   "month": 7,
    "name": "Ibis Summer Dash (GIII)",
    "new": false,
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Niigata"
   },
   "IdatenStakes": {
@@ -3178,10 +3457,13 @@
    },
    "gametora_name": "Idaten Stakes",
    "grade": "OP",
+   "month": 5,
    "name": "Idaten Stakes (OP)",
    "new": true,
    "path_key": "NIIGATA_1000",
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Niigata"
   },
   "IrelandTrophy": {
@@ -3210,9 +3492,12 @@
    },
    "gametora_name": "Fuchu Umamusume Stakes",
    "grade": "GII",
+   "month": 10,
    "name": "Ireland Trophy (GII)",
    "new": false,
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "IvyStakes": {
@@ -3241,10 +3526,13 @@
    },
    "gametora_name": "Ivy Stakes",
    "grade": "OP",
+   "month": 10,
    "name": "Ivy Stakes (OP)",
    "new": true,
    "path_key": "TOKYO_1800",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "JBCClassic": {
@@ -3273,10 +3561,13 @@
    },
    "gametora_name": "JBC Classic",
    "grade": "GI",
+   "month": 11,
    "name": "JBC Classic (GI)",
    "new": true,
    "path_key": "OOI_2000",
+   "season": "autumn",
    "surface": "dirt",
+   "time_of_day": "evening",
    "venue": "Ooi"
   },
   "JBCLadiesClassic": {
@@ -3305,10 +3596,13 @@
    },
    "gametora_name": "JBC Ladies’ Classic",
    "grade": "GI",
+   "month": 11,
    "name": "JBC Ladies’ Classic (GI)",
    "new": true,
    "path_key": "GT_OOI_DIRT_1800",
+   "season": "autumn",
    "surface": "dirt",
+   "time_of_day": "evening",
    "venue": "Ooi"
   },
   "JBCSprint": {
@@ -3337,10 +3631,13 @@
    },
    "gametora_name": "JBC Sprint",
    "grade": "GI",
+   "month": 11,
    "name": "JBC Sprint (GI)",
    "new": true,
    "path_key": "GT_OOI_DIRT_1200",
+   "season": "autumn",
    "surface": "dirt",
+   "time_of_day": "evening",
    "venue": "Ooi"
   },
   "JanuaryStakes": {
@@ -3369,10 +3666,13 @@
    },
    "gametora_name": "January Stakes",
    "grade": "OP",
+   "month": 1,
    "name": "January Stakes (OP)",
    "new": true,
    "path_key": "NAKAYAMA_1200",
+   "season": "winter",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "JapanCup": {
@@ -3401,9 +3701,12 @@
    },
    "gametora_name": "Japan Cup",
    "grade": "GI",
+   "month": 11,
    "name": "Japan Cup (GI)",
    "new": false,
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "JapanDirtDerby": {
@@ -3432,9 +3735,12 @@
    },
    "gametora_name": "Japan Dirt Derby",
    "grade": "GI",
+   "month": 7,
    "name": "Japan Dirt Derby (GI)",
    "new": false,
+   "season": "summer",
    "surface": "dirt",
+   "time_of_day": "night",
    "venue": "Ooi"
   },
   "JapaneseDerby": {
@@ -3463,9 +3769,12 @@
    },
    "gametora_name": "Tokyo Yushun (Japanese Derby)",
    "grade": "GI",
+   "month": 5,
    "name": "Tokyo Yushun (Japanese Derby) (GI)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "JapaneseOaks": {
@@ -3494,9 +3803,12 @@
    },
    "gametora_name": "Japanese Oaks",
    "grade": "GI",
+   "month": 5,
    "name": "Japanese Oaks (GI)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "JuniorCup": {
@@ -3525,10 +3837,13 @@
    },
    "gametora_name": "Junior Cup",
    "grade": "OP",
+   "month": 1,
    "name": "Junior Cup (OP)",
    "new": true,
    "path_key": "NAKAYAMA_1600",
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "KanetsuStakes": {
@@ -3557,10 +3872,13 @@
    },
    "gametora_name": "Kanetsu Stakes",
    "grade": "OP",
+   "month": 8,
    "name": "Kanetsu Stakes (OP)",
    "new": true,
    "path_key": "NIIGATA_1800",
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Niigata"
   },
   "KantoOaks": {
@@ -3589,10 +3907,13 @@
    },
    "gametora_name": "Kanto Oaks",
    "grade": "GII",
+   "month": 6,
    "name": "Kanto Oaks (GII)",
    "new": true,
    "path_key": "KAWASAKI_2100",
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "night",
    "venue": "Kawasaki"
   },
   "KantsubakiSho": {
@@ -3621,10 +3942,13 @@
    },
    "gametora_name": "Kantsubaki Sho",
    "grade": "Pre-OP",
+   "month": 12,
    "name": "Kantsubaki Sho (Pre-OP)",
    "new": true,
    "path_key": "CHUKYO_1400",
+   "season": "winter",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Chukyo"
   },
   "KashiwaKinen": {
@@ -3653,9 +3977,12 @@
    },
    "gametora_name": "Kashiwa Kinen",
    "grade": "GI",
+   "month": 5,
    "name": "Kashiwa Kinen (GI)",
    "new": false,
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Funabashi"
   },
   "KawasakiKinen": {
@@ -3684,9 +4011,12 @@
    },
    "gametora_name": "Kawasaki Kinen",
    "grade": "GI",
+   "month": 2,
    "name": "Kawasaki Kinen (GI)",
    "new": false,
+   "season": "winter",
    "surface": "dirt",
+   "time_of_day": "evening",
    "venue": "Kawasaki"
   },
   "KeenelandCup": {
@@ -3715,9 +4045,12 @@
    },
    "gametora_name": "Keeneland Cup",
    "grade": "GIII",
+   "month": 8,
    "name": "Keeneland Cup (GIII)",
    "new": false,
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Sapporo"
   },
   "KeihanHai": {
@@ -3746,9 +4079,12 @@
    },
    "gametora_name": "Keihan Hai",
    "grade": "GIII",
+   "month": 11,
    "name": "Keihan Hai (GIII)",
    "new": false,
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "KeioHaiJuniorStakes": {
@@ -3777,9 +4113,12 @@
    },
    "gametora_name": "Keio Hai Junior Stakes",
    "grade": "GII",
+   "month": 11,
    "name": "Keio Hai Junior Stakes (GII)",
    "new": false,
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "KeioHaiSpringCup": {
@@ -3808,9 +4147,12 @@
    },
    "gametora_name": "Keio Hai Spring Cup",
    "grade": "GII",
+   "month": 5,
    "name": "Keio Hai Spring Cup (GII)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "KeiseiHai": {
@@ -3839,9 +4181,12 @@
    },
    "gametora_name": "Keisei Hai",
    "grade": "GIII",
+   "month": 1,
    "name": "Keisei Hai (GIII)",
    "new": false,
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "KeiseiHaiAutumnHandicap": {
@@ -3870,9 +4215,12 @@
    },
    "gametora_name": "Keisei Hai Autumn Handicap",
    "grade": "GIII",
+   "month": 9,
    "name": "Keisei Hai Autumn Handicap (GIII)",
    "new": false,
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "KeiyoStakes": {
@@ -3901,10 +4249,13 @@
    },
    "gametora_name": "Keiyo Stakes",
    "grade": "OP",
+   "month": 4,
    "name": "Keiyo Stakes (OP)",
    "new": true,
    "path_key": "NAKAYAMA_1200",
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "KeyakiStakes": {
@@ -3933,10 +4284,13 @@
    },
    "gametora_name": "Keyaki Stakes",
    "grade": "OP",
+   "month": 5,
    "name": "Keyaki Stakes (OP)",
    "new": true,
    "path_key": "TOKYO_Dirt_1400",
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "KigikuSho": {
@@ -3965,10 +4319,13 @@
    },
    "gametora_name": "Kigiku Sho",
    "grade": "Pre-OP",
+   "month": 11,
    "name": "Kigiku Sho (Pre-OP)",
    "new": true,
    "path_key": "KYOTO_2000",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "KikukaSho": {
@@ -3997,9 +4354,12 @@
    },
    "gametora_name": "Kikuka Sho",
    "grade": "GI",
+   "month": 10,
    "name": "Kikuka Sho (GI)",
    "new": false,
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "KikyoStakes": {
@@ -4028,10 +4388,13 @@
    },
    "gametora_name": "Kikyo Stakes",
    "grade": "OP",
+   "month": 9,
    "name": "Kikyo Stakes (OP)",
    "new": true,
    "path_key": "HANSHIN_1400",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "KimmokuseiTokubetsu": {
@@ -4060,10 +4423,13 @@
    },
    "gametora_name": "Kimmokusei Tokubetsu",
    "grade": "Pre-OP",
+   "month": 11,
    "name": "Kimmokusei Tokubetsu (Pre-OP)",
    "new": true,
    "path_key": "FUKUSHIMA_1800",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Fukushima"
   },
   "KinkoSho": {
@@ -4092,9 +4458,12 @@
    },
    "gametora_name": "Kinko Sho",
    "grade": "GII",
+   "month": 3,
    "name": "Kinko Sho (GII)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Chukyo"
   },
   "KisaragiSho": {
@@ -4123,9 +4492,12 @@
    },
    "gametora_name": "Kisaragi Sho",
    "grade": "GIII",
+   "month": 2,
    "name": "Kisaragi Sho (GIII)",
    "new": false,
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "KitakyushuKinen": {
@@ -4154,9 +4526,12 @@
    },
    "gametora_name": "Kitakyushu Kinen",
    "grade": "GIII",
+   "month": 8,
    "name": "Kitakyushu Kinen (GIII)",
    "new": false,
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kokura"
   },
   "KitakyushuTankyoriStakes": {
@@ -4185,10 +4560,13 @@
    },
    "gametora_name": "Kitakyushu Tankyori Stakes",
    "grade": "OP",
+   "month": 2,
    "name": "Kitakyushu Tankyori Stakes (OP)",
    "new": true,
    "path_key": "KOKURA_1200",
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kokura"
   },
   "KobaiStakes": {
@@ -4217,10 +4595,13 @@
    },
    "gametora_name": "Kobai Stakes",
    "grade": "OP",
+   "month": 1,
    "name": "Kobai Stakes (OP)",
    "new": true,
    "path_key": "KYOTO_1400",
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "KobeShimbunHai": {
@@ -4249,9 +4630,12 @@
    },
    "gametora_name": "Kobe Shimbun Hai",
    "grade": "GII",
+   "month": 9,
    "name": "Kobe Shimbun Hai (GII)",
    "new": false,
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "KochiStakes": {
@@ -4280,10 +4664,13 @@
    },
    "gametora_name": "Kochi Stakes",
    "grade": "OP",
+   "month": 3,
    "name": "Kochi Stakes (OP)",
    "new": true,
    "path_key": "NAKAYAMA_1600",
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "KokuraDaishoten": {
@@ -4312,9 +4699,12 @@
    },
    "gametora_name": "Kokura Daishoten",
    "grade": "GIII",
+   "month": 2,
    "name": "Kokura Daishoten (GIII)",
    "new": false,
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kokura"
   },
   "KokuraJuniorStakes": {
@@ -4343,10 +4733,13 @@
    },
    "gametora_name": "Kokura Junior Stakes",
    "grade": "GIII",
+   "month": 9,
    "name": "Kokura Junior Stakes (GIII)",
    "new": true,
    "path_key": "KOKURA_1200",
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kokura"
   },
   "KokuraKinen": {
@@ -4375,9 +4768,12 @@
    },
    "gametora_name": "Kokura Kinen",
    "grade": "GIII",
+   "month": 8,
    "name": "Kokura Kinen (GIII)",
    "new": false,
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kokura"
   },
   "KokuraNikkeiOpen": {
@@ -4406,10 +4802,13 @@
    },
    "gametora_name": "Kokura Nikkei Open",
    "grade": "OP",
+   "month": 8,
    "name": "Kokura Nikkei Open (OP)",
    "new": true,
    "path_key": "KOKURA_1800",
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kokura"
   },
   "KoyamakiSho": {
@@ -4438,10 +4837,13 @@
    },
    "gametora_name": "Koyamaki Sho",
    "grade": "Pre-OP",
+   "month": 11,
    "name": "Koyamaki Sho (Pre-OP)",
    "new": true,
    "path_key": "CHUKYO_1600",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Chukyo"
   },
   "KuramaStakes": {
@@ -4470,10 +4872,13 @@
    },
    "gametora_name": "Kurama Stakes",
    "grade": "OP",
+   "month": 5,
    "name": "Kurama Stakes (OP)",
    "new": true,
    "path_key": "KYOTO_1200",
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "KuromatsuSho": {
@@ -4502,10 +4907,13 @@
    },
    "gametora_name": "Kuromatsu Sho",
    "grade": "Pre-OP",
+   "month": 12,
    "name": "Kuromatsu Sho (Pre-OP)",
    "new": true,
    "path_key": "NAKAYAMA_1200",
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "KyodoNewsHai": {
@@ -4534,9 +4942,12 @@
    },
    "gametora_name": "Kyodo News Hai",
    "grade": "GIII",
+   "month": 2,
    "name": "Kyodo News Hai (Tokinominoru Kinen) (GIII)",
    "new": false,
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "KyotoDaishoten": {
@@ -4565,9 +4976,12 @@
    },
    "gametora_name": "Kyoto Daishoten",
    "grade": "GII",
+   "month": 10,
    "name": "Kyoto Daishoten (GII)",
    "new": false,
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "KyotoJuniorStakes": {
@@ -4596,9 +5010,12 @@
    },
    "gametora_name": "Kyoto Junior Stakes",
    "grade": "GIII",
+   "month": 11,
    "name": "Kyoto Junior Stakes (GIII)",
    "new": false,
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "KyotoKimpai": {
@@ -4627,9 +5044,12 @@
    },
    "gametora_name": "Kyoto Kimpai",
    "grade": "GIII",
+   "month": 1,
    "name": "Kyoto Kimpai (GIII)",
    "new": false,
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "KyotoKinen": {
@@ -4658,9 +5078,12 @@
    },
    "gametora_name": "Kyoto Kinen",
    "grade": "GII",
+   "month": 2,
    "name": "Kyoto Kinen (GII)",
    "new": false,
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "KyotoShimbunHai": {
@@ -4689,9 +5112,12 @@
    },
    "gametora_name": "Kyoto Shimbun Hai",
    "grade": "GII",
+   "month": 5,
    "name": "Kyoto Shimbun Hai (GII)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "KyotoUmamusumeStakes": {
@@ -4720,10 +5146,13 @@
    },
    "gametora_name": "Kyoto Umamusume Stakes",
    "grade": "GIII",
+   "month": 2,
    "name": "Kyoto Umamusume Stakes (GIII)",
    "new": true,
    "path_key": "KYOTO_1400",
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "LadiesPrelude": {
@@ -4752,10 +5181,13 @@
    },
    "gametora_name": "Ladies' Prelude",
    "grade": "GII",
+   "month": 10,
    "name": "Ladies' Prelude (GII)",
    "new": true,
    "path_key": "GT_OOI_DIRT_1800",
+   "season": "autumn",
    "surface": "dirt",
+   "time_of_day": "night",
    "venue": "Ooi"
   },
   "LapisLazuliStakes": {
@@ -4784,10 +5216,13 @@
    },
    "gametora_name": "Lapis Lazuli Stakes",
    "grade": "OP",
+   "month": 12,
    "name": "Lapis Lazuli Stakes (OP)",
    "new": true,
    "path_key": "NAKAYAMA_1200",
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "LeopardStakes": {
@@ -4816,9 +5251,12 @@
    },
    "gametora_name": "Leopard Stakes",
    "grade": "GIII",
+   "month": 8,
    "name": "Leopard Stakes (GIII)",
    "new": false,
+   "season": "summer",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Niigata"
   },
   "LordDerbyChallengeTrophy": {
@@ -4847,9 +5285,12 @@
    },
    "gametora_name": "Lord Derby Challenge Trophy",
    "grade": "GIII",
+   "month": 4,
    "name": "Lord Derby Challenge Trophy (GIII)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "LumiereAutumnDash": {
@@ -4878,10 +5319,13 @@
    },
    "gametora_name": "Lumiere Autumn Dash",
    "grade": "OP",
+   "month": 10,
    "name": "Lumiere Autumn Dash (OP)",
    "new": true,
    "path_key": "NIIGATA_1000",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Niigata"
   },
   "MCNambuHai": {
@@ -4910,9 +5354,12 @@
    },
    "gametora_name": "M.C. Nambu Hai",
    "grade": "GI",
+   "month": 10,
    "name": "M.C. Nambu Hai (GI)",
    "new": false,
+   "season": "autumn",
    "surface": "dirt",
+   "time_of_day": "night",
    "venue": "Morioka"
   },
   "MainichiHai": {
@@ -4941,9 +5388,12 @@
    },
    "gametora_name": "Mainichi Hai",
    "grade": "GIII",
+   "month": 3,
    "name": "Mainichi Hai (GIII)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "MainichiOkan": {
@@ -4972,9 +5422,12 @@
    },
    "gametora_name": "Mainichi Okan",
    "grade": "GII",
+   "month": 10,
    "name": "Mainichi Okan (GII)",
    "new": false,
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "ManryoSho": {
@@ -5003,10 +5456,13 @@
    },
    "gametora_name": "Manryo Sho",
    "grade": "Pre-OP",
+   "month": 12,
    "name": "Manryo Sho (Pre-OP)",
    "new": true,
    "path_key": "HANSHIN_1400",
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "ManyoStakes": {
@@ -5035,9 +5491,12 @@
    },
    "gametora_name": "Manyo Stakes",
    "grade": "OP",
+   "month": 1,
    "name": "Manyo Stakes (OP)",
    "new": false,
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "MarchStakes": {
@@ -5066,9 +5525,12 @@
    },
    "gametora_name": "March Stakes",
    "grade": "GIII",
+   "month": 3,
    "name": "March Stakes (GIII)",
    "new": false,
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "MargueriteStakes": {
@@ -5097,10 +5559,13 @@
    },
    "gametora_name": "Marguerite Stakes",
    "grade": "OP",
+   "month": 2,
    "name": "Marguerite Stakes (OP)",
    "new": true,
    "path_key": "GT_HANSHIN_TURF_1200",
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "MarineCup": {
@@ -5129,10 +5594,13 @@
    },
    "gametora_name": "Marine Cup",
    "grade": "GIII",
+   "month": 4,
    "name": "Marine Cup (GIII)",
    "new": true,
    "path_key": "FUNABASHI_1600",
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "night",
    "venue": "Funabashi"
   },
   "MarineStakes": {
@@ -5161,10 +5629,13 @@
    },
    "gametora_name": "Marine Stakes",
    "grade": "OP",
+   "month": 7,
    "name": "Marine Stakes (OP)",
    "new": true,
    "path_key": "GT_HAKODATE_DIRT_1700",
+   "season": "summer",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Hakodate"
   },
   "MayStakes": {
@@ -5193,10 +5664,13 @@
    },
    "gametora_name": "May Stakes",
    "grade": "OP",
+   "month": 5,
    "name": "May Stakes (OP)",
    "new": true,
    "path_key": "TOKYO_1800",
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "MeguroKinen": {
@@ -5225,9 +5699,12 @@
    },
    "gametora_name": "Meguro Kinen",
    "grade": "GII",
+   "month": 5,
    "name": "Meguro Kinen (GII)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "MeitetsuHai": {
@@ -5256,10 +5733,13 @@
    },
    "gametora_name": "Meitetsu Hai",
    "grade": "OP",
+   "month": 7,
    "name": "Meitetsu Hai (OP)",
    "new": true,
    "path_key": "CHUKYO_1800",
+   "season": "summer",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Chukyo"
   },
   "MercuryCup": {
@@ -5288,10 +5768,13 @@
    },
    "gametora_name": "Mercury Cup",
    "grade": "GIII",
+   "month": 7,
    "name": "Mercury Cup (GIII)",
    "new": true,
    "path_key": "GT_MORIOKA_DIRT_2000",
+   "season": "summer",
    "surface": "dirt",
+   "time_of_day": "evening",
    "venue": "Morioka"
   },
   "MermaidStakes": {
@@ -5320,10 +5803,13 @@
    },
    "gametora_name": "Mermaid Stakes",
    "grade": "GIII",
+   "month": 6,
    "name": "Mermaid Stakes (GIII)",
    "new": true,
    "path_key": "HANSHIN_2000",
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "MetropolitanStakes": {
@@ -5352,10 +5838,13 @@
    },
    "gametora_name": "Metropolitan Stakes",
    "grade": "OP",
+   "month": 5,
    "name": "Metropolitan Stakes (OP)",
    "new": true,
    "path_key": "TOKYO_2400",
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "MileChampionship": {
@@ -5384,9 +5873,12 @@
    },
    "gametora_name": "Mile Championship",
    "grade": "GI",
+   "month": 11,
    "name": "Mile Championship (GI)",
    "new": false,
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "MilersCup": {
@@ -5415,9 +5907,12 @@
    },
    "gametora_name": "Milers Cup",
    "grade": "GII",
+   "month": 4,
    "name": "Milers Cup (GII)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "MiyakoStakes": {
@@ -5446,9 +5941,12 @@
    },
    "gametora_name": "Miyako Stakes",
    "grade": "GIII",
+   "month": 11,
    "name": "Miyako Stakes (GIII)",
    "new": false,
+   "season": "autumn",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "MiyakoojiStakes": {
@@ -5477,10 +5975,13 @@
    },
    "gametora_name": "Miyakooji Stakes",
    "grade": "OP",
+   "month": 5,
    "name": "Miyakooji Stakes (OP)",
    "new": true,
    "path_key": "KYOTO_1800",
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "MochinokiSho": {
@@ -5509,10 +6010,13 @@
    },
    "gametora_name": "Mochinoki Sho",
    "grade": "Pre-OP",
+   "month": 11,
    "name": "Mochinoki Sho (Pre-OP)",
    "new": true,
    "path_key": "KYOTO_1800",
+   "season": "autumn",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "MomijiStakes": {
@@ -5541,10 +6045,13 @@
    },
    "gametora_name": "Momiji Stakes",
    "grade": "OP",
+   "month": 10,
    "name": "Momiji Stakes (OP)",
    "new": true,
    "path_key": "KYOTO_1400",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "MuromachiStakes": {
@@ -5573,10 +6080,13 @@
    },
    "gametora_name": "Muromachi Stakes",
    "grade": "OP",
+   "month": 10,
    "name": "Muromachi Stakes (OP)",
    "new": true,
    "path_key": "KYOTO_1200",
+   "season": "autumn",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "MusashinoStakes": {
@@ -5605,9 +6115,12 @@
    },
    "gametora_name": "Musashino Stakes",
    "grade": "GIII",
+   "month": 11,
    "name": "Musashino Stakes (GIII)",
    "new": false,
+   "season": "autumn",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "NHK": {
@@ -5636,9 +6149,12 @@
    },
    "gametora_name": "NHK Mile Cup",
    "grade": "GI",
+   "month": 5,
    "name": "NHK Mile Cup (GI)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "NSTSho": {
@@ -5667,10 +6183,13 @@
    },
    "gametora_name": "NST Sho",
    "grade": "OP",
+   "month": 8,
    "name": "NST Sho (OP)",
    "new": true,
    "path_key": "GT_NIIGATA_DIRT_1200",
+   "season": "summer",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Niigata"
   },
   "NadeshikoSho": {
@@ -5699,10 +6218,13 @@
    },
    "gametora_name": "Nadeshiko Sho",
    "grade": "Pre-OP",
+   "month": 10,
    "name": "Nadeshiko Sho (Pre-OP)",
    "new": true,
    "path_key": "KYOTO_1400",
+   "season": "autumn",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "NagatsukiStakes": {
@@ -5731,10 +6253,13 @@
    },
    "gametora_name": "Nagatsuki Stakes",
    "grade": "OP",
+   "month": 9,
    "name": "Nagatsuki Stakes (OP)",
    "new": true,
    "path_key": "NAKAYAMA_1200",
+   "season": "autumn",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "NakayamaHimbaStakes": {
@@ -5763,9 +6288,12 @@
    },
    "gametora_name": "Nakayama Umamusume Stakes",
    "grade": "GIII",
+   "month": 3,
    "name": "Nakayama Umamusume Stakes (GIII)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "NakayamaKimpai": {
@@ -5794,9 +6322,12 @@
    },
    "gametora_name": "Nakayama Kimpai",
    "grade": "GIII",
+   "month": 1,
    "name": "Nakayama Kimpai (GIII)",
    "new": false,
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "NakayamaKinen": {
@@ -5825,9 +6356,12 @@
    },
    "gametora_name": "Nakayama Kinen",
    "grade": "GII",
+   "month": 2,
    "name": "Nakayama Kinen (GII)",
    "new": false,
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "NaruoKinen": {
@@ -5856,9 +6390,12 @@
    },
    "gametora_name": "Naruo Kinen",
    "grade": "GIII",
+   "month": 6,
    "name": "Naruo Kinen (GIII)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "NegishiStakes": {
@@ -5887,9 +6424,12 @@
    },
    "gametora_name": "Negishi Stakes",
    "grade": "GIII",
+   "month": 1,
    "name": "Negishi Stakes (GIII)",
    "new": false,
+   "season": "winter",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "NewYearStakes": {
@@ -5918,10 +6458,13 @@
    },
    "gametora_name": "New Year Stakes",
    "grade": "OP",
+   "month": 1,
    "name": "New Year Stakes (OP)",
    "new": true,
    "path_key": "NAKAYAMA_1600",
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "NewZealandTrophy": {
@@ -5950,9 +6493,12 @@
    },
    "gametora_name": "New Zealand Trophy",
    "grade": "GII",
+   "month": 4,
    "name": "New Zealand Trophy (GII)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "NigawaStakes": {
@@ -5981,10 +6527,13 @@
    },
    "gametora_name": "Nigawa Stakes",
    "grade": "OP",
+   "month": 3,
    "name": "Nigawa Stakes (OP)",
    "new": true,
    "path_key": "HANSHIN_2000",
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "NiigataDaishoten": {
@@ -6013,9 +6562,12 @@
    },
    "gametora_name": "Niigata Daishoten",
    "grade": "GIII",
+   "month": 5,
    "name": "Niigata Daishoten (GIII)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Niigata"
   },
   "NiigataJuniorStakes": {
@@ -6044,9 +6596,12 @@
    },
    "gametora_name": "Niigata Junior Stakes",
    "grade": "GIII",
+   "month": 8,
    "name": "Niigata Junior Stakes (GIII)",
    "new": false,
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Niigata"
   },
   "NiigataKinen": {
@@ -6075,9 +6630,12 @@
    },
    "gametora_name": "Niigata Kinen",
    "grade": "GIII",
+   "month": 9,
    "name": "Niigata Kinen (GIII)",
    "new": false,
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Niigata"
   },
   "NikkeiShinshunHai": {
@@ -6106,9 +6664,12 @@
    },
    "gametora_name": "Nikkei Shinshun Hai",
    "grade": "GII",
+   "month": 1,
    "name": "Nikkei Shinshun Hai (GII)",
    "new": false,
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "NikkeiSho": {
@@ -6137,9 +6698,12 @@
    },
    "gametora_name": "Nikkei Sho",
    "grade": "GII",
+   "month": 3,
    "name": "Nikkei Sho (GII)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "NipponTVHai": {
@@ -6168,10 +6732,13 @@
    },
    "gametora_name": "Sazanka TV Hai",
    "grade": "GII",
+   "month": 9,
    "name": "Sazanka TV Hai (GII)",
    "new": true,
    "path_key": "GT_FUNABASHI_DIRT_1800",
+   "season": "autumn",
    "surface": "dirt",
+   "time_of_day": "night",
    "venue": "Funabashi"
   },
   "NojigikuStakes": {
@@ -6200,10 +6767,13 @@
    },
    "gametora_name": "Nojigiku Stakes",
    "grade": "OP",
+   "month": 9,
    "name": "Nojigiku Stakes (OP)",
    "new": true,
    "path_key": "HANSHIN_1800",
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "OasisStakes": {
@@ -6232,10 +6802,13 @@
    },
    "gametora_name": "Oasis Stakes",
    "grade": "OP",
+   "month": 4,
    "name": "Oasis Stakes (OP)",
    "new": true,
    "path_key": "TOKYO_1600",
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "OceanStakes": {
@@ -6264,9 +6837,12 @@
    },
    "gametora_name": "Ocean Stakes",
    "grade": "GIII",
+   "month": 3,
    "name": "Ocean Stakes (GIII)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "OctoberStakes": {
@@ -6295,10 +6871,13 @@
    },
    "gametora_name": "October Stakes",
    "grade": "OP",
+   "month": 10,
    "name": "October Stakes (OP)",
    "new": true,
    "path_key": "TOKYO_2000",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "OkaSho": {
@@ -6327,9 +6906,12 @@
    },
    "gametora_name": "Oka Sho",
    "grade": "GI",
+   "month": 4,
    "name": "Oka Sho (GI)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "OnumaStakes": {
@@ -6358,10 +6940,13 @@
    },
    "gametora_name": "Onuma Stakes",
    "grade": "OP",
+   "month": 6,
    "name": "Onuma Stakes (OP)",
    "new": true,
    "path_key": "GT_HAKODATE_DIRT_1700",
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Hakodate"
   },
   "OpalStakes": {
@@ -6390,10 +6975,13 @@
    },
    "gametora_name": "Opal Stakes",
    "grade": "OP",
+   "month": 10,
    "name": "Opal Stakes (OP)",
    "new": true,
    "path_key": "KYOTO_1200",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "OroCup": {
@@ -6422,10 +7010,13 @@
    },
    "gametora_name": "Oro Cup",
    "grade": "OP",
+   "month": 11,
    "name": "Oro Cup (OP)",
    "new": true,
    "path_key": "TOKYO_1400",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "OsakaHai": {
@@ -6454,9 +7045,12 @@
    },
    "gametora_name": "Osaka Hai",
    "grade": "GI",
+   "month": 3,
    "name": "Osaka Hai (GI)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "OsakajoStakes": {
@@ -6485,10 +7079,13 @@
    },
    "gametora_name": "Osakajo Stakes",
    "grade": "OP",
+   "month": 3,
    "name": "Osakajo Stakes (OP)",
    "new": true,
    "path_key": "HANSHIN_1800",
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "OxalisSho": {
@@ -6517,10 +7114,13 @@
    },
    "gametora_name": "Oxalis Sho",
    "grade": "Pre-OP",
+   "month": 11,
    "name": "Oxalis Sho (Pre-OP)",
    "new": true,
    "path_key": "TOKYO_Dirt_1400",
+   "season": "autumn",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "ParadiseStakes": {
@@ -6549,10 +7149,13 @@
    },
    "gametora_name": "Paradise Stakes",
    "grade": "OP",
+   "month": 6,
    "name": "Paradise Stakes (OP)",
    "new": true,
    "path_key": "TOKYO_1400",
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "PhoenixSho": {
@@ -6581,10 +7184,13 @@
    },
    "gametora_name": "Phoenix Sho",
    "grade": "OP",
+   "month": 8,
    "name": "Phoenix Sho (OP)",
    "new": true,
    "path_key": "KOKURA_1200",
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kokura"
   },
   "PlatanusSho": {
@@ -6613,10 +7219,13 @@
    },
    "gametora_name": "Platanus Sho",
    "grade": "Pre-OP",
+   "month": 10,
    "name": "Platanus Sho (Pre-OP)",
    "new": true,
    "path_key": "TOKYO_1600",
+   "season": "autumn",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "PolarisStakes": {
@@ -6645,10 +7254,13 @@
    },
    "gametora_name": "Polaris Stakes",
    "grade": "OP",
+   "month": 3,
    "name": "Polaris Stakes (OP)",
    "new": true,
    "path_key": "HANSHIN_1400",
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "PolluxStakes": {
@@ -6677,10 +7289,13 @@
    },
    "gametora_name": "Pollux Stakes",
    "grade": "OP",
+   "month": 1,
    "name": "Pollux Stakes (OP)",
    "new": true,
    "path_key": "NAKAYAMA_1800",
+   "season": "winter",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "PortIslandStakes": {
@@ -6709,10 +7324,13 @@
    },
    "gametora_name": "Port Island Stakes",
    "grade": "OP",
+   "month": 9,
    "name": "Port Island Stakes (OP)",
    "new": true,
    "path_key": "HANSHIN_1600",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "PrincipalStakes": {
@@ -6741,10 +7359,13 @@
    },
    "gametora_name": "Principal Stakes",
    "grade": "OP",
+   "month": 5,
    "name": "Principal Stakes (OP)",
    "new": true,
    "path_key": "TOKYO_2000",
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "PrixFoy": {
@@ -6773,10 +7394,13 @@
    },
    "gametora_name": "Prix Foy",
    "grade": "GII",
+   "month": 9,
    "name": "Prix Foy (GII)",
    "new": true,
    "path_key": "GT_LONGCHAMP_TURF_2400",
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Longchamp"
   },
   "PrixNiel": {
@@ -6805,10 +7429,13 @@
    },
    "gametora_name": "Prix Niel",
    "grade": "GII",
+   "month": 9,
    "name": "Prix Niel (GII)",
    "new": true,
    "path_key": "GT_LONGCHAMP_TURF_2400",
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Longchamp"
   },
   "ProcyonStakes": {
@@ -6837,9 +7464,12 @@
    },
    "gametora_name": "Procyon Stakes",
    "grade": "GIII",
+   "month": 7,
    "name": "Procyon Stakes (GIII)",
    "new": false,
+   "season": "summer",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Chukyo"
   },
   "QueenElizabethIICup": {
@@ -6868,9 +7498,12 @@
    },
    "gametora_name": "Queen Elizabeth II Cup",
    "grade": "GI",
+   "month": 11,
    "name": "Queen Elizabeth II Cup (GI)",
    "new": false,
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "QueenSho": {
@@ -6899,10 +7532,13 @@
    },
    "gametora_name": "Queen Sho",
    "grade": "GIII",
+   "month": 12,
    "name": "Queen Sho (GIII)",
    "new": true,
    "path_key": "GT_FUNABASHI_DIRT_1800",
+   "season": "winter",
    "surface": "dirt",
+   "time_of_day": "night",
    "venue": "Funabashi"
   },
   "QueenStakes": {
@@ -6931,9 +7567,12 @@
    },
    "gametora_name": "Queen Stakes",
    "grade": "GIII",
+   "month": 7,
    "name": "Queen Stakes (GIII)",
    "new": false,
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Sapporo"
   },
   "RadioNikkeiSho": {
@@ -6962,9 +7601,12 @@
    },
    "gametora_name": "Radio Nikkei Sho",
    "grade": "GIII",
+   "month": 7,
    "name": "Radio Nikkei Sho (GIII)",
    "new": false,
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Fukushima"
   },
   "RadioNipponSho": {
@@ -6993,10 +7635,13 @@
    },
    "gametora_name": "Radio Nippon Sho",
    "grade": "OP",
+   "month": 9,
    "name": "Radio Nippon Sho (OP)",
    "new": true,
    "path_key": "NAKAYAMA_1800",
+   "season": "summer",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "RakuyoStakes": {
@@ -7025,10 +7670,13 @@
    },
    "gametora_name": "Rakuyo Stakes",
    "grade": "OP",
+   "month": 2,
    "name": "Rakuyo Stakes (OP)",
    "new": true,
    "path_key": "KYOTO_1600",
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "RigelStakes": {
@@ -7057,10 +7705,13 @@
    },
    "gametora_name": "Rigel Stakes",
    "grade": "OP",
+   "month": 12,
    "name": "Rigel Stakes (OP)",
    "new": true,
    "path_key": "HANSHIN_1600",
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "RindoSho": {
@@ -7089,10 +7740,13 @@
    },
    "gametora_name": "Rindo Sho",
    "grade": "Pre-OP",
+   "month": 10,
    "name": "Rindo Sho (Pre-OP)",
    "new": true,
    "path_key": "KYOTO_1400",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "RittoStakes": {
@@ -7121,10 +7775,13 @@
    },
    "gametora_name": "Ritto Stakes",
    "grade": "OP",
+   "month": 5,
    "name": "Ritto Stakes (OP)",
    "new": true,
    "path_key": "KYOTO_1400",
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "RokkoStakes": {
@@ -7153,10 +7810,13 @@
    },
    "gametora_name": "Rokko Stakes",
    "grade": "OP",
+   "month": 3,
    "name": "Rokko Stakes (OP)",
    "new": true,
    "path_key": "HANSHIN_1600",
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "RoseStakes": {
@@ -7185,9 +7845,12 @@
    },
    "gametora_name": "Rose Stakes",
    "grade": "GII",
+   "month": 9,
    "name": "Rose Stakes (GII)",
    "new": false,
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "SaffronSho": {
@@ -7216,10 +7879,13 @@
    },
    "gametora_name": "Saffron Sho",
    "grade": "Pre-OP",
+   "month": 9,
    "name": "Saffron Sho (Pre-OP)",
    "new": true,
    "path_key": "NAKAYAMA_1600",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "SannomiyaStakes": {
@@ -7248,10 +7914,13 @@
    },
    "gametora_name": "Sannomiya Stakes",
    "grade": "OP",
+   "month": 6,
    "name": "Sannomiya Stakes (OP)",
    "new": true,
    "path_key": "HANSHIN_1800",
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "SapporoJuniorStakes": {
@@ -7280,9 +7949,12 @@
    },
    "gametora_name": "Sapporo Junior Stakes",
    "grade": "GIII",
+   "month": 9,
    "name": "Sapporo Junior Stakes (GIII)",
    "new": false,
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Sapporo"
   },
   "SapporoKinen": {
@@ -7311,9 +7983,12 @@
    },
    "gametora_name": "Sapporo Kinen",
    "grade": "GII",
+   "month": 8,
    "name": "Sapporo Kinen (GII)",
    "new": false,
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Sapporo"
   },
   "SapporoNikkeiOpen": {
@@ -7342,10 +8017,13 @@
    },
    "gametora_name": "Sapporo Nikkei Open",
    "grade": "OP",
+   "month": 8,
    "name": "Sapporo Nikkei Open (OP)",
    "new": true,
    "path_key": "GT_SAPPORO_TURF_2600",
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Sapporo"
   },
   "SatsukiSho": {
@@ -7374,9 +8052,12 @@
    },
    "gametora_name": "Satsuki Sho",
    "grade": "GI",
+   "month": 4,
    "name": "Satsuki Sho (GI)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "SaudiArabiaRoyalCup": {
@@ -7405,9 +8086,12 @@
    },
    "gametora_name": "Saudi Arabia Royal Cup",
    "grade": "GIII",
+   "month": 10,
    "name": "Saudi Arabia Royal Cup (GIII)",
    "new": false,
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "SazankaSho": {
@@ -7436,10 +8120,13 @@
    },
    "gametora_name": "Sazanka Sho",
    "grade": "Pre-OP",
+   "month": 12,
    "name": "Sazanka Sho (Pre-OP)",
    "new": true,
    "path_key": "GT_HANSHIN_TURF_1200",
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "SeiryuStakes": {
@@ -7468,10 +8155,13 @@
    },
    "gametora_name": "Seiryu Stakes",
    "grade": "OP",
+   "month": 5,
    "name": "Seiryu Stakes (OP)",
    "new": true,
    "path_key": "TOKYO_1600",
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "SekiyaKinen": {
@@ -7500,9 +8190,12 @@
    },
    "gametora_name": "Sekiya Kinen",
    "grade": "GIII",
+   "month": 8,
    "name": "Sekiya Kinen (GIII)",
    "new": false,
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Niigata"
   },
   "SenryoSho": {
@@ -7531,10 +8224,13 @@
    },
    "gametora_name": "Senryo Sho",
    "grade": "Pre-OP",
+   "month": 12,
    "name": "Senryo Sho (Pre-OP)",
    "new": true,
    "path_key": "HANSHIN_1600",
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "ShigikuSho": {
@@ -7563,10 +8259,13 @@
    },
    "gametora_name": "Shigiku Sho",
    "grade": "Pre-OP",
+   "month": 10,
    "name": "Shigiku Sho (Pre-OP)",
    "new": true,
    "path_key": "KYOTO_2000",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "ShimotsukiStakes": {
@@ -7595,10 +8294,13 @@
    },
    "gametora_name": "Shimotsuki Stakes",
    "grade": "OP",
+   "month": 11,
    "name": "Shimotsuki Stakes (OP)",
    "new": true,
    "path_key": "TOKYO_Dirt_1400",
+   "season": "autumn",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "ShinetsuStakes": {
@@ -7627,10 +8329,13 @@
    },
    "gametora_name": "Shinetsu Stakes",
    "grade": "OP",
+   "month": 10,
    "name": "Shinetsu Stakes (OP)",
    "new": true,
    "path_key": "GT_NIIGATA_TURF_1400",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Niigata"
   },
   "ShinzanKinen": {
@@ -7659,9 +8364,12 @@
    },
    "gametora_name": "Shinzan Kinen",
    "grade": "GIII",
+   "month": 1,
    "name": "Shinzan Kinen (GIII)",
    "new": false,
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "ShionStakes": {
@@ -7690,9 +8398,12 @@
    },
    "gametora_name": "Shion Stakes",
    "grade": "GIII",
+   "month": 9,
    "name": "Shion Stakes (GIII)",
    "new": false,
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "ShirafujiStakes": {
@@ -7721,10 +8432,13 @@
    },
    "gametora_name": "Shirafuji Stakes",
    "grade": "OP",
+   "month": 1,
    "name": "Shirafuji Stakes (OP)",
    "new": true,
    "path_key": "TOKYO_2000",
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "ShiragikuSho": {
@@ -7753,10 +8467,13 @@
    },
    "gametora_name": "Shiragiku Sho",
    "grade": "Pre-OP",
+   "month": 11,
    "name": "Shiragiku Sho (Pre-OP)",
    "new": true,
    "path_key": "KYOTO_1600",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "ShirayuriStakes": {
@@ -7785,10 +8502,13 @@
    },
    "gametora_name": "Shirayuri Stakes",
    "grade": "OP",
+   "month": 5,
    "name": "Shirayuri Stakes (OP)",
    "new": true,
    "path_key": "KYOTO_1800",
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "ShiwasuStakes": {
@@ -7817,10 +8537,13 @@
    },
    "gametora_name": "Shiwasu Stakes",
    "grade": "OP",
+   "month": 12,
    "name": "Shiwasu Stakes (OP)",
    "new": true,
    "path_key": "NAKAYAMA_1800",
+   "season": "winter",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "ShoryuStakes": {
@@ -7849,10 +8572,13 @@
    },
    "gametora_name": "Shoryu Stakes",
    "grade": "OP",
+   "month": 3,
    "name": "Shoryu Stakes (OP)",
    "new": true,
    "path_key": "CHUKYO_1400",
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Chukyo"
   },
   "ShukaSho": {
@@ -7881,9 +8607,12 @@
    },
    "gametora_name": "Shuka Sho",
    "grade": "GI",
+   "month": 10,
    "name": "Shuka Sho (GI)",
    "new": false,
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "ShumeigikuSho": {
@@ -7912,10 +8641,13 @@
    },
    "gametora_name": "Shumeigiku Sho",
    "grade": "Pre-OP",
+   "month": 11,
    "name": "Shumeigiku Sho (Pre-OP)",
    "new": true,
    "path_key": "KYOTO_1400",
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "ShunraiStakes": {
@@ -7944,10 +8676,13 @@
    },
    "gametora_name": "Shunrai Stakes",
    "grade": "OP",
+   "month": 4,
    "name": "Shunrai Stakes (OP)",
    "new": true,
    "path_key": "NAKAYAMA_1200",
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "SilkRoadStakes": {
@@ -7976,9 +8711,12 @@
    },
    "gametora_name": "Silk Road Stakes",
    "grade": "GIII",
+   "month": 1,
    "name": "Silk Road Stakes (GIII)",
    "new": false,
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "SiriusStakes": {
@@ -8007,9 +8745,12 @@
    },
    "gametora_name": "Sirius Stakes",
    "grade": "GIII",
+   "month": 9,
    "name": "Sirius Stakes (GIII)",
    "new": false,
+   "season": "autumn",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "SleipnirStakes": {
@@ -8038,10 +8779,13 @@
    },
    "gametora_name": "Sleipnir Stakes",
    "grade": "OP",
+   "month": 6,
    "name": "Sleipnir Stakes (OP)",
    "new": true,
    "path_key": "GT_TOKYO_DIRT_2100",
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "SobuStakes": {
@@ -8070,10 +8814,13 @@
    },
    "gametora_name": "Sobu Stakes",
    "grade": "OP",
+   "month": 2,
    "name": "Sobu Stakes (OP)",
    "new": true,
    "path_key": "NAKAYAMA_1800",
+   "season": "winter",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "SparkingLadyCup": {
@@ -8102,10 +8849,13 @@
    },
    "gametora_name": "Sparking Lady Cup",
    "grade": "GIII",
+   "month": 7,
    "name": "Sparking Lady Cup (GIII)",
    "new": true,
    "path_key": "KAWASAKI_1600",
+   "season": "summer",
    "surface": "dirt",
+   "time_of_day": "night",
    "venue": "Kawasaki"
   },
   "SpringStakes": {
@@ -8134,9 +8884,12 @@
    },
    "gametora_name": "Spring Stakes",
    "grade": "GII",
+   "month": 3,
    "name": "Spring Stakes (GII)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "SprintersStakes": {
@@ -8165,9 +8918,12 @@
    },
    "gametora_name": "Sprinters Stakes",
    "grade": "GI",
+   "month": 9,
    "name": "Sprinters Stakes (GI)",
    "new": false,
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "StLiteKinen": {
@@ -8196,9 +8952,12 @@
    },
    "gametora_name": "St. Lite Kinen",
    "grade": "GII",
+   "month": 9,
    "name": "St. Lite Kinen (GII)",
    "new": false,
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "StayersStakes": {
@@ -8227,9 +8986,12 @@
    },
    "gametora_name": "Stayers Stakes",
    "grade": "GII",
+   "month": 12,
    "name": "Sports Nippon Sho Stayers Stakes (GII)",
    "new": false,
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "SubaruStakes": {
@@ -8258,10 +9020,13 @@
    },
    "gametora_name": "Subaru Stakes",
    "grade": "OP",
+   "month": 1,
    "name": "Subaru Stakes (OP)",
    "new": true,
    "path_key": "KYOTO_1400",
+   "season": "winter",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "SumireStakes": {
@@ -8290,10 +9055,13 @@
    },
    "gametora_name": "Sumire Stakes",
    "grade": "OP",
+   "month": 2,
    "name": "Sumire Stakes (OP)",
    "new": true,
    "path_key": "HANSHIN_2200",
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "SuzuranSho": {
@@ -8322,10 +9090,13 @@
    },
    "gametora_name": "Suzuran Sho",
    "grade": "OP",
+   "month": 9,
    "name": "Suzuran Sho (OP)",
    "new": true,
    "path_key": "SAPPORO_1200",
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Sapporo"
   },
   "SwanStakes": {
@@ -8354,9 +9125,12 @@
    },
    "gametora_name": "Swan Stakes",
    "grade": "GII",
+   "month": 10,
    "name": "MBS Sho Swan Stakes (GII)",
    "new": false,
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "SweetpeaStakes": {
@@ -8385,10 +9159,13 @@
    },
    "gametora_name": "Sweetpea Stakes",
    "grade": "OP",
+   "month": 4,
    "name": "Sweetpea Stakes (OP)",
    "new": true,
    "path_key": "TOKYO_1800",
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "TCKJoOHai": {
@@ -8417,10 +9194,13 @@
    },
    "gametora_name": "TCK Jo-o Hai",
    "grade": "GIII",
+   "month": 1,
    "name": "TCK Jo-o Hai (GIII)",
    "new": true,
    "path_key": "GT_OOI_DIRT_1800",
+   "season": "winter",
    "surface": "dirt",
+   "time_of_day": "evening",
    "venue": "Ooi"
   },
   "TachibanaStakes": {
@@ -8449,10 +9229,13 @@
    },
    "gametora_name": "Tachibana Stakes",
    "grade": "OP",
+   "month": 4,
    "name": "Tachibana Stakes (OP)",
    "new": true,
    "path_key": "KYOTO_1400",
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "TakamatsunomiyaKinen": {
@@ -8481,9 +9264,12 @@
    },
    "gametora_name": "Takamatsunomiya Kinen",
    "grade": "GI",
+   "month": 3,
    "name": "Takamatsunomiya Kinen (GI)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Chukyo"
   },
   "TakarazukaKinen": {
@@ -8512,9 +9298,12 @@
    },
    "gametora_name": "Takarazuka Kinen",
    "grade": "GI",
+   "month": 6,
    "name": "Takarazuka Kinen (GI)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "TanabataSho": {
@@ -8543,9 +9332,12 @@
    },
    "gametora_name": "Tanabata Sho",
    "grade": "GIII",
+   "month": 7,
    "name": "Tanabata Sho (GIII)",
    "new": false,
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Fukushima"
   },
   "TanchoStakes": {
@@ -8574,10 +9366,13 @@
    },
    "gametora_name": "Tancho Stakes",
    "grade": "OP",
+   "month": 9,
    "name": "Tancho Stakes (OP)",
    "new": true,
    "path_key": "GT_SAPPORO_TURF_2600",
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Sapporo"
   },
   "TangoStakes": {
@@ -8606,10 +9401,13 @@
    },
    "gametora_name": "Tango Stakes",
    "grade": "OP",
+   "month": 4,
    "name": "Tango Stakes (OP)",
    "new": true,
    "path_key": "KYOTO_1400",
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "TanigawadakeStakes": {
@@ -8638,10 +9436,13 @@
    },
    "gametora_name": "Tanigawadake Stakes",
    "grade": "OP",
+   "month": 5,
    "name": "Tanigawadake Stakes (OP)",
    "new": true,
    "path_key": "NIIGATA_1600",
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Niigata"
   },
   "TanzaniteStakes": {
@@ -8670,10 +9471,13 @@
    },
    "gametora_name": "Tanzanite Stakes",
    "grade": "OP",
+   "month": 12,
    "name": "Tanzanite Stakes (OP)",
    "new": true,
    "path_key": "GT_HANSHIN_TURF_1200",
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "TeioSho": {
@@ -8702,9 +9506,12 @@
    },
    "gametora_name": "Teio Sho",
    "grade": "GI",
+   "month": 6,
    "name": "Teio Sho (GI)",
    "new": false,
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "night",
    "venue": "Ooi"
   },
   "TempozanStakes": {
@@ -8733,10 +9540,13 @@
    },
    "gametora_name": "Tempozan Stakes",
    "grade": "OP",
+   "month": 6,
    "name": "Tempozan Stakes (OP)",
    "new": true,
    "path_key": "HANSHIN_1400",
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "TennoShoAutumn": {
@@ -8765,9 +9575,12 @@
    },
    "gametora_name": "Tenno Sho (Autumn)",
    "grade": "GI",
+   "month": 10,
    "name": "Tenno Sho (Autumn) (GI)",
    "new": false,
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "TennoShoSpring": {
@@ -8796,9 +9609,12 @@
    },
    "gametora_name": "Tenno Sho (Spring)",
    "grade": "GI",
+   "month": 4,
    "name": "Tenno Sho (Spring) (GI)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "TennozanStakes": {
@@ -8827,10 +9643,13 @@
    },
    "gametora_name": "Tennozan Stakes",
    "grade": "OP",
+   "month": 4,
    "name": "Tennozan Stakes (OP)",
    "new": true,
    "path_key": "KYOTO_1200",
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "TokaiStakes": {
@@ -8859,9 +9678,12 @@
    },
    "gametora_name": "Tokai Stakes",
    "grade": "GII",
+   "month": 1,
    "name": "Tokai Stakes (GII)",
    "new": false,
+   "season": "winter",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Chukyo"
   },
   "TokiStakes": {
@@ -8890,10 +9712,13 @@
    },
    "gametora_name": "Toki Stakes",
    "grade": "OP",
+   "month": 8,
    "name": "Toki Stakes (OP)",
    "new": true,
    "path_key": "GT_NIIGATA_TURF_1400",
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Niigata"
   },
   "TokyoDaishoten": {
@@ -8922,9 +9747,12 @@
    },
    "gametora_name": "Tokyo Daishoten",
    "grade": "GI",
+   "month": 12,
    "name": "Tokyo Daishoten (GI)",
    "new": false,
+   "season": "winter",
    "surface": "dirt",
+   "time_of_day": "evening",
    "venue": "Ooi"
   },
   "TokyoHai": {
@@ -8953,10 +9781,13 @@
    },
    "gametora_name": "Tokyo Hai",
    "grade": "GII",
+   "month": 10,
    "name": "Tokyo Hai (GII)",
    "new": true,
    "path_key": "GT_OOI_DIRT_1200",
+   "season": "autumn",
    "surface": "dirt",
+   "time_of_day": "night",
    "venue": "Ooi"
   },
   "TokyoShimbunHai": {
@@ -8985,9 +9816,12 @@
    },
    "gametora_name": "Tokyo Shimbun Hai",
    "grade": "GIII",
+   "month": 2,
    "name": "Tokyo Shimbun Hai (GIII)",
    "new": false,
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "TokyoSportsHaiJuniorStakes": {
@@ -9016,9 +9850,12 @@
    },
    "gametora_name": "Tokyo Sports Hai Junior Stakes",
    "grade": "GIII",
+   "month": 11,
    "name": "Tokyo Sports Hai Junior Stakes (GIII)",
    "new": false,
+   "season": "autumn",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "TokyoSprint": {
@@ -9047,10 +9884,13 @@
    },
    "gametora_name": "Tokyo Sprint",
    "grade": "GIII",
+   "month": 4,
    "name": "Tokyo Sprint (GIII)",
    "new": true,
    "path_key": "GT_OOI_DIRT_1200",
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "night",
    "venue": "Ooi"
   },
   "TomoeSho": {
@@ -9079,10 +9919,13 @@
    },
    "gametora_name": "Tomoe Sho",
    "grade": "OP",
+   "month": 7,
    "name": "Tomoe Sho (OP)",
    "new": true,
    "path_key": "GT_HAKODATE_TURF_1800",
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hakodate"
   },
   "TsuwabukiSho": {
@@ -9111,10 +9954,13 @@
    },
    "gametora_name": "Tsuwabuki Sho",
    "grade": "Pre-OP",
+   "month": 12,
    "name": "Tsuwabuki Sho (Pre-OP)",
    "new": true,
    "path_key": "CHUKYO_1400",
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Chukyo"
   },
   "TulipSho": {
@@ -9143,9 +9989,12 @@
    },
    "gametora_name": "Tulip Sho",
    "grade": "GII",
+   "month": 3,
    "name": "Tulip Sho (GII)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "TurquoiseStakes": {
@@ -9174,9 +10023,12 @@
    },
    "gametora_name": "Turquoise Stakes",
    "grade": "GIII",
+   "month": 12,
    "name": "Turquoise Stakes (GIII)",
    "new": false,
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "UHBSho": {
@@ -9205,10 +10057,13 @@
    },
    "gametora_name": "UHB Sho",
    "grade": "OP",
+   "month": 8,
    "name": "UHB Sho (OP)",
    "new": true,
    "path_key": "SAPPORO_1200",
+   "season": "summer",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Sapporo"
   },
   "UnicornStakes": {
@@ -9237,9 +10092,12 @@
    },
    "gametora_name": "Unicorn Stakes",
    "grade": "GIII",
+   "month": 6,
    "name": "Unicorn Stakes (GIII)",
    "new": false,
+   "season": "spring",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "UzumasaStakes": {
@@ -9268,10 +10126,13 @@
    },
    "gametora_name": "Uzumasa Stakes",
    "grade": "OP",
+   "month": 10,
    "name": "Uzumasa Stakes (OP)",
    "new": true,
    "path_key": "KYOTO_1800",
+   "season": "autumn",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "ValentineStakes": {
@@ -9300,10 +10161,13 @@
    },
    "gametora_name": "Valentine Stakes",
    "grade": "OP",
+   "month": 2,
    "name": "Valentine Stakes (OP)",
    "new": true,
    "path_key": "TOKYO_Dirt_1400",
+   "season": "winter",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "VictoriaMileTokyo": {
@@ -9332,9 +10196,12 @@
    },
    "gametora_name": "Victoria Mile",
    "grade": "GI",
+   "month": 5,
    "name": "Victoria Mile Tokyo (GI)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "WakabaStakes": {
@@ -9363,10 +10230,13 @@
    },
    "gametora_name": "Wakaba Stakes",
    "grade": "OP",
+   "month": 3,
    "name": "Wakaba Stakes (OP)",
    "new": true,
    "path_key": "HANSHIN_2000",
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "WakagomaStakes": {
@@ -9395,10 +10265,13 @@
    },
    "gametora_name": "Wakagoma Stakes",
    "grade": "OP",
+   "month": 1,
    "name": "Wakagoma Stakes (OP)",
    "new": true,
    "path_key": "KYOTO_2000",
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "WasurenagusaSho": {
@@ -9427,10 +10300,13 @@
    },
    "gametora_name": "Wasurenagusa Sho",
    "grade": "OP",
+   "month": 4,
    "name": "Wasurenagusa Sho (OP)",
    "new": true,
    "path_key": "HANSHIN_2000",
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "YamatoStakes": {
@@ -9459,10 +10335,13 @@
    },
    "gametora_name": "Yamato Stakes",
    "grade": "OP",
+   "month": 2,
    "name": "Yamato Stakes (OP)",
    "new": true,
    "path_key": "KYOTO_1200",
+   "season": "winter",
    "surface": "dirt",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "YasudaKinen": {
@@ -9491,9 +10370,12 @@
    },
    "gametora_name": "Yasuda Kinen",
    "grade": "GI",
+   "month": 6,
    "name": "Yasuda Kinen (GI)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Tokyo"
   },
   "YayoiSho": {
@@ -9522,9 +10404,12 @@
    },
    "gametora_name": "Yayoi Sho",
    "grade": "GII",
+   "month": 3,
    "name": "Yayoi Sho Deep Impact Kinen (GII)",
    "new": false,
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Nakayama"
   },
   "YodoTankyoriStakes": {
@@ -9553,10 +10438,13 @@
    },
    "gametora_name": "Yodo Tankyori Stakes",
    "grade": "OP",
+   "month": 1,
    "name": "Yodo Tankyori Stakes (OP)",
    "new": true,
    "path_key": "KYOTO_1200",
+   "season": "winter",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Kyoto"
   },
   "YonagoStakes": {
@@ -9585,10 +10473,13 @@
    },
    "gametora_name": "Yonago Stakes",
    "grade": "OP",
+   "month": 6,
    "name": "Yonago Stakes (OP)",
    "new": true,
    "path_key": "HANSHIN_1600",
+   "season": "spring",
    "surface": "turf",
+   "time_of_day": "day",
    "venue": "Hanshin"
   },
   "ZenNipponJuniorYushun": {
@@ -9617,9 +10508,12 @@
    },
    "gametora_name": "Zen-Nippon Junior Yushun",
    "grade": "GI",
+   "month": 12,
    "name": "Zen-Nippon Junior Yushun (GI)",
    "new": false,
+   "season": "winter",
    "surface": "dirt",
+   "time_of_day": "night",
    "venue": "Kawasaki"
   }
  }
