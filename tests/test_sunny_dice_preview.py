@@ -36,6 +36,15 @@ class SunnyDicePreviewTests(unittest.IsolatedAsyncioTestCase):
         _, sun_count = await self.render({"new_score": 50, "game": {"weather": "sunny"}}, {}, sunny_overlay=False)
         self.assertEqual(sun_count, 0)
 
+    async def test_snowy_game_draws_blue_tint_without_sun(self):
+        result = {"total": 50}
+        snowy, sun_count = await self.render({"new_score": 50, "game": {"weather": "snowy"}}, result)
+        normal, _ = await self.render({"new_score": 50, "game": {"weather": "none"}}, result)
+        snowy_red, _, snowy_blue, _ = snowy.getpixel((10, 10))
+        normal_red, _, normal_blue, _ = normal.getpixel((10, 10))
+        self.assertGreater(snowy_blue - snowy_red, normal_blue - normal_red)
+        self.assertEqual(sun_count, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

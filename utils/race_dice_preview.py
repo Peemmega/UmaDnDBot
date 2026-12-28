@@ -508,5 +508,9 @@ async def create_race_dice_preview(
         # Add a light orange tint while keeping the artwork visible.
         overlay = Image.new("RGBA", card.size, (255, 119, 0, 35))
         card = Image.alpha_composite(card, overlay)
+    elif (payload.get("game") or {}).get("weather") == "snowy":
+        # Same light tint as sunny weather, in a cold blue.
+        overlay = Image.new("RGBA", card.size, (60, 150, 255, 35))
+        card = Image.alpha_composite(card, overlay)
 
     return card
