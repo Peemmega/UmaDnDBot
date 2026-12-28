@@ -266,7 +266,7 @@ RACES = {
         "story": "รายการ Meguro Kinen (GII) ที่สนาม Tokyo",
     },
     "FuchuHimbaStakes": {
-        "name": "Fuchu Himba Stakes (GIII)",
+        "name": "Fuchu Umamusume Stakes (GIII)",
         "thumnail": G3_RACE_THUMBNAIL,
         "image": G3_RACE_THUMBNAIL,
         "track": "turf",
@@ -278,7 +278,7 @@ RACES = {
         },
         "path": TRACK_PATHS["TOKYO_1800"],
         "fans": {"required": None, "reward_first": None},
-        "story": "รายการ Fuchu Himba Stakes (GIII) ที่สนาม Tokyo",
+        "story": "รายการ Fuchu Umamusume Stakes (GIII) ที่สนาม Tokyo",
     },
     "MainichiOkan": {
         "name": "Mainichi Okan (GII)",

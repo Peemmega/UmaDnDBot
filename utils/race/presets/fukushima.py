@@ -17,17 +17,6 @@ RACES = {
         'story': 'รายการ Fukushima Umamusume Stakes (GIII) ที่สนาม Fukushima',
 
     },
-    'FukushimaHimbaStakes': {
-        'name': 'Fukushima Himba Stakes (GIII)',
-        'thumnail': G3_RACE_THUMBNAIL,
-        'image': G3_RACE_THUMBNAIL,
-        'track': 'turf',
-        'course': {'venue': 'Fukushima', 'surface': 'turf', 'distance_m': 1800, 'direction': 'right'},
-        'path': TRACK_PATHS['FUKUSHIMA_1800'],
-        'fans': {'required': None, 'reward_first': None},
-        'story': 'รายการ Fukushima Himba Stakes (GIII) ที่สนาม Fukushima',
-
-    },
     'RadioNikkeiSho': {
         'name': 'Radio Nikkei Sho (GIII)',
         'thumnail': G3_RACE_THUMBNAIL,

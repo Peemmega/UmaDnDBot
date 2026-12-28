@@ -178,14 +178,14 @@ RACES = {
 
     },
     'NakayamaHimbaStakes': {
-        'name': 'Nakayama Himba Stakes (GIII)',
+        'name': 'Nakayama Umamusume Stakes (GIII)',
         'thumnail': G3_RACE_THUMBNAIL,
         'image': G3_RACE_THUMBNAIL,
         'track': 'turf',
         'course': {'venue': 'Nakayama', 'surface': 'turf', 'distance_m': 1800, 'direction': 'right'},
         'path': TRACK_PATHS['NAKAYAMA_1800'],
         'fans': {'required': None, 'reward_first': None},
-        'story': 'รายการ Nakayama Himba Stakes (GIII) ที่สนาม Nakayama',
+        'story': 'รายการ Nakayama Umamusume Stakes (GIII) ที่สนาม Nakayama',
 
     },
     'FlowerCup': {

@@ -156,14 +156,14 @@ RACES = {
 
     },
     'HanshinHimbaStakes': {
-        'name': 'Hanshin Himba Stakes (GII)',
+        'name': 'Hanshin Umamusume Stakes (GII)',
         'thumnail': G2_RACE_THUMBNAIL,
         'image': G2_RACE_THUMBNAIL,
         'track': 'turf',
         'course': {'venue': 'Hanshin', 'surface': 'turf', 'distance_m': 1600, 'direction': 'right'},
         'path': TRACK_PATHS['HANSHIN_1600'],
         'fans': {'required': None, 'reward_first': None},
-        'story': 'รายการ Hanshin Himba Stakes (GII) ที่สนาม Hanshin',
+        'story': 'รายการ Hanshin Umamusume Stakes (GII) ที่สนาม Hanshin',
 
     },
     'AntaresStakes': {

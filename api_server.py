@@ -87,6 +87,7 @@ from utils.game_config import (
 from utils.race.race_presets import (
     RACE_SCHEDULE,
     RACE_PRESET,
+    get_race_distance_m,
     get_race_distance_type,
     get_race_turns,
     get_race_venue,
@@ -2241,6 +2242,7 @@ def api_get_all_races(distance: str = "all"):
         result.append({
             "id": race_id,
             "name": race.get("name"),
+            "grade": race.get("grade"),
             "image": race.get("image"),
             "thumbnail": race.get("thumnail"),
             "track": race.get("track"),
@@ -2257,6 +2259,8 @@ def api_get_all_races(distance: str = "all"):
             ),
             "fans_required": (race.get("fans") or {}).get("required"),
             "fans_reward_first": (race.get("fans") or {}).get("reward_first"),
+            "fans_rewards": (race.get("fans") or {}).get("rewards", {}),
+            "distance_m": get_race_distance_m(race),
             "course": race.get("course", {}),
         })
 

@@ -285,7 +285,7 @@ RACE_SCHEDULE = [
             ),
             (
                 "NakayamaHimbaStakes",
-                "Laurel R.C. Sho Nakayama Himba Stakes (GIII)",
+                "Laurel R.C. Sho Nakayama Umamusume Stakes (GIII)",
                 "Nakayama",
                 "2026-03-07",
             ),
@@ -336,7 +336,7 @@ RACE_SCHEDULE = [
             ("NewZealandTrophy", "New Zealand Trophy (GII)", "Nakayama", "2026-04-11"),
             (
                 "HanshinHimbaStakes",
-                "Sankei Sports Hai Hanshin Himba Stakes (GII)",
+                "Sankei Sports Hai Hanshin Umamusume Stakes (GII)",
                 "Hanshin",
                 "2026-04-11",
             ),
@@ -365,7 +365,7 @@ RACE_SCHEDULE = [
                 "Hakodate",
                 "2026-06-13",
             ),
-            ("FuchuHimbaStakes", "Fuchu Himba Stakes (GIII)", "Tokyo", "2026-06-21"),
+            ("FuchuHimbaStakes", "Fuchu Umamusume Stakes (GIII)", "Tokyo", "2026-06-21"),
             ("ShirasagiStakes", "Shirasagi Stakes (GIII)", "Hanshin", "2026-06-21"),
             ("RadioNikkeiSho", "Radio Nikkei Sho (GIII)", "Fukushima", "2026-06-28"),
             ("HakodateKinen", "Hakodate Kinen (GIII)", "Hakodate", "2026-06-28"),
@@ -494,25 +494,10 @@ RACE_SCHEDULE.extend(
             1600,
         ),
         _local_dirt_race(
-            "BluebirdCup", "Bluebird Cup", "Funabashi", "2026-01-21", "GIII", 1800
-        ),
-        _local_dirt_race(
-            "KumotoriSho", "Kumotori Sho", "Oi", "2026-02-18", "GIII", 1800
-        ),
-        _local_dirt_race("KeihinHai", "Keihin Hai", "Oi", "2026-03-25", "GII", 1700),
-        _local_dirt_race("HanedaHai", "Haneda Hai", "Oi", "2026-04-29", "GI", 1800),
-        _local_dirt_race("TokyoDerby", "Tokyo Derby", "Oi", "2026-06-10", "GI", 2000),
-        _local_dirt_race(
             "KantoOaks", "Kanto Oaks", "Kawasaki", "2026-06-17", "GII", 2100
         ),
         _local_dirt_race(
-            "FuraikataSho", "Furaikata Sho", "Morioka", "2026-09-01", "GII", 2000
-        ),
-        _local_dirt_race(
             "MarineCup", "Marine Cup", "Funabashi", "2026-10-01", "GIII", 1800
-        ),
-        _local_dirt_race(
-            "JapanDirtClassic", "Japan Dirt Classic", "Oi", "2026-10-07", "GI", 2000
         ),
         _local_dirt_race(
             "QueenSho", "Queen Sho", "Funabashi", "2026-02-11", "GIII", 1800

@@ -20,14 +20,14 @@ RACES = {
 
     },
     'KokuraHimbaStakes': {
-        'name': 'Kokura Himba Stakes (GIII)',
+        'name': 'Kokura Umamusume Stakes (GIII)',
         'thumnail': G3_RACE_THUMBNAIL,
         'image': G3_RACE_THUMBNAIL,
         'track': 'turf',
         'course': {'venue': 'Kokura', 'surface': 'turf', 'distance_m': 2000, 'direction': 'right'},
         'path': TRACK_PATHS['KOKURA_2000'],
         'fans': {'required': None, 'reward_first': None},
-        'story': 'รายการ Kokura Himba Stakes (GIII) ที่สนาม Kokura',
+        'story': 'รายการ Kokura Umamusume Stakes (GIII) ที่สนาม Kokura',
 
     },
     'KokuraDaishoten': {

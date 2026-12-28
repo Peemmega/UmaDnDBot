@@ -1,5 +1,9 @@
 """Central race preset catalogue and path-derived race metadata."""
 
+import json
+import re
+from pathlib import Path
+
 from utils.race.race_preset_constants import G2_RACE_THUMBNAIL, G3_RACE_THUMBNAIL
 from utils.race.presets.chukyo import RACES as CHUKYO_RACES, TRACK_PATHS as CHUKYO_PATHS
 from utils.race.presets.fukushima import RACES as FUKUSHIMA_RACES, TRACK_PATHS as FUKUSHIMA_PATHS
@@ -57,9 +61,65 @@ _VENUE_PATHS = (
     TOKYO_PATHS,
     TOKYO_STEEPLECHASE_PATHS,
 )
+# Data imported by scripts/import_gametora_race_data.py. GameTora is the primary
+# source for grade, venue, distance and fans, and it supplies the races that the
+# handwritten venue files do not have.
+_GAMETORA = json.loads(Path(__file__).with_name("gametora_race_data.json").read_text(encoding="utf-8"))
+_PATHS_BY_KEY = {key: path for paths in (*_VENUE_PATHS, _GAMETORA["paths"]) for key, path in paths.items()}
+# Grade icons stand in for grades that have no shared thumbnail of their own.
+_GRADE_ICON = "https://media.gametora.com/umamusume/races/grades/en/{}.png"
+_GRADE_THUMBNAILS = {
+    "GI": _GRADE_ICON.format("g1"),
+    "GII": G2_RACE_THUMBNAIL,
+    "GIII": G3_RACE_THUMBNAIL,
+    "OP": _GRADE_ICON.format("op"),
+    "Pre-OP": _GRADE_ICON.format("preop"),
+}
+_VENUE_PRESETS = {venue: dict(races) for venue, races in _VENUE_PRESETS.items()}
+
+
+def _apply_gametora_data() -> None:
+    for race_id, data in _GAMETORA["races"].items():
+        venue = next((name for name, races in _VENUE_PRESETS.items() if race_id in races), None)
+        race = dict(_VENUE_PRESETS[venue].pop(race_id)) if venue else {}
+        if not race:
+            thumbnail = _GRADE_THUMBNAILS[data["grade"]]
+            race = {
+                "thumnail": thumbnail,
+                "image": thumbnail,
+                "story": f"รายการ {data['name']} ที่สนาม {data['venue']}",
+            }
+        elif not data["new"]:
+            # Replace shared grade art and the generated story; keep custom ones.
+            for field in ("thumnail", "image"):
+                if race.get(field) in (G2_RACE_THUMBNAIL, G3_RACE_THUMBNAIL):
+                    race[field] = _GRADE_THUMBNAILS[data["grade"]]
+            if str(race.get("story", "")).startswith("รายการ "):
+                race["story"] = f"รายการ {data['name']} ที่สนาม {data['venue']}"
+            # A medium course on an 8-turn path keeps a web finish line runners can reach.
+            if len(race.get("path") or []) == 8 and data["distance_m"] > 1800:
+                race["finish_distance"] = 1800
+        race["name"] = data["name"]
+        race["grade"] = data["grade"]
+        race["track"] = data["surface"]
+        race["course"] = {
+            **(race.get("course") or {}),
+            "venue": data["venue"],
+            "surface": data["surface"],
+            "distance_m": data["distance_m"],
+            "direction": data["direction"],
+        }
+        if "path_key" in data:
+            race["path"] = _PATHS_BY_KEY[data["path_key"]]
+        rewards = {int(order): value for order, value in data["fans_rewards"].items()}
+        race["fans"] = {"required": data["fans_required"], "reward_first": rewards[1], "rewards": rewards}
+        _VENUE_PRESETS.setdefault(data["venue"], {})[race_id] = race
+
+
+_apply_gametora_data()
 RACETRACKS = {
     path_key: path
-    for venue_paths in _VENUE_PATHS
+    for venue_paths in (*_VENUE_PATHS, _GAMETORA["paths"])
     for path_key, path in venue_paths.items()
 }
 
@@ -75,6 +135,8 @@ RACE_PRESET = {
 
 # Consistent grade artwork for races without individual artwork.
 for _race in RACE_PRESET.values():
+    _match = re.search(r"\((GI{1,3}|OP|Pre-OP)\)", str(_race.get("name", "")))
+    _race.setdefault("grade", _match.group(1) if _match else None)
     _name = str(_race.get("name", ""))
     if "(GII)" in _name:
         _race["thumnail"] = G2_RACE_THUMBNAIL
@@ -96,8 +158,11 @@ def get_race_turns(race: dict | None) -> int:
 
 
 def get_race_distance_m(race: dict | None) -> int:
-    """Get the distance encoded by the selected path layout/course key."""
+    """Get the course distance, falling back to the selected path layout/course key."""
     race = race or {}
+    course = race.get("course") or {}
+    if course.get("distance_m") is not None:
+        return max(1, int(course["distance_m"]))
     race_path = race.get("path")
     if race_path is not None:
         for path_key, path in RACETRACKS.items():
@@ -105,9 +170,6 @@ def get_race_distance_m(race: dict | None) -> int:
                 suffix = path_key.rsplit("_", 1)[-1]
                 if suffix.isdigit():
                     return int(suffix)
-    course = race.get("course") or {}
-    if course.get("distance_m") is not None:
-        return max(1, int(course["distance_m"]))
     # Fallback for custom entries that only provide a category.
     distance_type = str(race.get("distance_type") or "medium").lower()
     return {"sprint": 1400, "mile": 1600, "medium": 2000, "long": 3000}.get(distance_type, 2000)
