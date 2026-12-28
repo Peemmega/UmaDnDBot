@@ -2262,9 +2262,11 @@ def api_get_all_races(distance: str = "all"):
             "fans_reward_first": (race.get("fans") or {}).get("reward_first"),
             "fans_rewards": (race.get("fans") or {}).get("rewards", {}),
             "distance_m": get_race_distance_m(race),
+            "month": race.get("month"),
             "season": race.get("season"),
             "time_of_day": race.get("time_of_day"),
             "possible_weather": race.get("possible_weather", []),
+            "weather_weights": race.get("weather_weights", {}),
             "course": race.get("course", {}),
         })
 
