@@ -84,6 +84,7 @@ from utils.game_config import (
     STAMINA_PENALTY_BASE_PERCENT,
     STAMINA_PENALTY_GUTS_REDUCTION,
 )
+from utils.race.race_catalogue import build_race_catalogue
 from utils.race.race_presets import (
     RACE_SCHEDULE,
     RACE_PRESET,
@@ -2232,45 +2233,7 @@ def api_update_player_zone(payload: ZoneUpdatePayload):
 
 @app.get("/races")
 def api_get_all_races(distance: str = "all"):
-    result = []
-
-    for race_id, race in RACE_PRESET.items():
-        race_distance = get_race_distance_type(race)
-
-        if distance != "all" and race_distance.lower() != distance.lower():
-            continue
-
-        result.append({
-            "id": race_id,
-            "name": race.get("name"),
-            "grade": race.get("grade"),
-            "image": race.get("image"),
-            "thumbnail": race.get("thumnail"),
-            "track": race.get("track"),
-            "venue": get_race_venue(race_id),
-            "distance": race_distance,
-            "turn": get_race_turns(race),
-            "path": race.get("path", []),
-            "finish_distance": get_web_race_finish_distance(race),
-            "description": race.get("story"),
-            "requirements": (
-                {"fans_required": (race.get("fans") or {}).get("required")}
-                if (race.get("fans") or {}).get("required") is not None
-                else {}
-            ),
-            "fans_required": (race.get("fans") or {}).get("required"),
-            "fans_reward_first": (race.get("fans") or {}).get("reward_first"),
-            "fans_rewards": (race.get("fans") or {}).get("rewards", {}),
-            "distance_m": get_race_distance_m(race),
-            "month": race.get("month"),
-            "season": race.get("season"),
-            "time_of_day": race.get("time_of_day"),
-            "possible_weather": race.get("possible_weather", []),
-            "weather_weights": race.get("weather_weights", {}),
-            "course": race.get("course", {}),
-        })
-
-    return result
+    return build_race_catalogue(distance)
 
 
 @app.get("/race-history")

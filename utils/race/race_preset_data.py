@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import Path
 
+from utils.profile_images import get_public_base_url
 from utils.race.race_climate import weather_weights
 from utils.race.race_preset_constants import G2_RACE_THUMBNAIL, G3_RACE_THUMBNAIL
 from utils.race.presets.chukyo import RACES as CHUKYO_RACES, TRACK_PATHS as CHUKYO_PATHS
@@ -167,6 +168,14 @@ for _race_id, _race in RACE_PRESET.items():
     _race["time_of_day"] = _time
     _race["weather_weights"] = weather_weights(_month, _time, _venue)
     _race["possible_weather"] = list(_race["weather_weights"])
+
+
+# Races with their own artwork in assets/race_thumnail (128x64 webp). Discord embeds
+# need a public URL; the room preview image finds the local file by race id.
+_LOCAL_ART_RACES = ("JBCClassic", "JBCLadiesClassic", "JBCSprint")
+for _race_id in _LOCAL_ART_RACES:
+    _art = f"{get_public_base_url()}/app/assets/race_thumnail/{_race_id}.webp"
+    RACE_PRESET[_race_id].update(thumnail=_art, image=_art)
 
 
 def get_race_venue(race_id: str) -> str:
