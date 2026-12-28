@@ -113,7 +113,14 @@ def _apply_gametora_data() -> None:
         }
         if "path_key" in data:
             race["path"] = _PATHS_BY_KEY[data["path_key"]]
-        rewards = {int(order): value for order, value in data["fans_rewards"].items()}
+        # The fan table always lists 18 places; keep only those the course can field.
+        if "max_gates" in data:
+            race["max_gates"] = data["max_gates"]
+        rewards = {
+            int(order): value
+            for order, value in data["fans_rewards"].items()
+            if int(order) <= data.get("max_gates", 18)
+        }
         race["fans"] = {"required": data["fans_required"], "reward_first": rewards[1], "rewards": rewards}
         _VENUE_PRESETS.setdefault(data["venue"], {})[race_id] = race
 
