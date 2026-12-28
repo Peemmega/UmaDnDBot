@@ -5,6 +5,7 @@ import re
 from pathlib import Path
 
 from utils.profile_images import get_public_base_url
+from utils.race.race_art import get_race_art_name
 from utils.race.race_climate import weather_weights
 from utils.race.race_preset_constants import G2_RACE_THUMBNAIL, G3_RACE_THUMBNAIL
 from utils.race.presets.chukyo import RACES as CHUKYO_RACES, TRACK_PATHS as CHUKYO_PATHS
@@ -142,15 +143,10 @@ RACE_PRESET = {
     for race_id, race in races.items()
 }
 
-# Consistent grade artwork for races without individual artwork.
+# Grade parsed from the name for races GameTora does not cover.
 for _race in RACE_PRESET.values():
     _match = re.search(r"\((GI{1,3}|OP|Pre-OP)\)", str(_race.get("name", "")))
     _race.setdefault("grade", _match.group(1) if _match else None)
-    _name = str(_race.get("name", ""))
-    if "(GII)" in _name:
-        _race["thumnail"] = G2_RACE_THUMBNAIL
-    elif "(GIII)" in _name:
-        _race["thumnail"] = G3_RACE_THUMBNAIL
 
 
 # Race season and time of day decide which weather a course can roll. Races GameTora
@@ -176,12 +172,12 @@ for _race_id, _race in RACE_PRESET.items():
     _race["possible_weather"] = list(_race["weather_weights"])
 
 
-# Races with their own artwork in assets/race_thumnail (128x64 webp). Discord embeds
-# need a public URL; the room preview image finds the local file by race id.
-_LOCAL_ART_RACES = ("JBCClassic", "JBCLadiesClassic", "JBCSprint")
-for _race_id in _LOCAL_ART_RACES:
-    _art = f"{get_public_base_url()}/app/assets/race_thumnail/{_race_id}.webp"
-    RACE_PRESET[_race_id].update(thumnail=_art, image=_art)
+# Discord embeds use the same artwork as the dashboard and the room preview image,
+# served from assets/race_thumnail so no embed depends on an expiring link.
+for _race_id, _race in RACE_PRESET.items():
+    _art_name = get_race_art_name(_race_id, _race["name"])
+    _art = f"{get_public_base_url()}/app/assets/race_thumnail/{_art_name}.webp"
+    _race.update(thumnail=_art, image=_art)
 
 
 def get_race_venue(race_id: str) -> str:

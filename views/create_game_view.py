@@ -91,7 +91,6 @@ def build_lobby_embed(channel_id: int) -> discord.Embed:
     embed.add_field(
         name="🗺️ เส้นทาง", value=render_path(stage_data["path"]), inline=False
     )
-    embed.set_image(url=stage_data["image"])
 
     embed.add_field(
         name="📢 วิธีเล่น",
@@ -131,7 +130,6 @@ def build_stage_preview_embed(stage, *, is_legend=False):
     )
 
     embed.set_thumbnail(url=stage["thumnail"])
-    embed.set_image(url=stage["image"])
 
     embed.add_field(name="⏱️ เทิร์น", value=get_race_turns(stage))
     embed.add_field(name="🗺️ เส้นทาง", value=render_path(stage["path"]), inline=False)

@@ -4,12 +4,13 @@ import math
 
 from PIL import Image, ImageDraw, ImageFont
 
+from utils.race.race_art import RACE_ART_DIR as RACE_THUMBNAIL_DIR, get_race_art_name
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 ASSETS_DIR = BASE_DIR / "assets"
 
 BG_PATH = ASSETS_DIR / "raceroom_temp.png"
-RACE_THUMBNAIL_DIR = ASSETS_DIR / "race_thumnail"
 FONT_BOLD_PATH = ASSETS_DIR / "fonts" / "Prompt-Bold.ttf"
 FONT_REGULAR_PATH = ASSETS_DIR / "fonts" / "Prompt-Regular.ttf"
 
@@ -77,23 +78,8 @@ def _resolve_race_thumbnail(stage: dict[str, Any]) -> Path | None:
         return explicit
 
     key = stage.get("thumbnail_key") or stage.get("race_key")
-    if key:
-        key_path = RACE_THUMBNAIL_DIR / str(key)
-        if key_path.suffix:
-            if key_path.exists():
-                return key_path
-        else:
-            webp_path = key_path.with_suffix(".webp")
-            if webp_path.exists():
-                return webp_path
-
-    name_key = "".join(ch for ch in str(stage.get("name", "")) if ch.isalnum())
-    for thumbnail in RACE_THUMBNAIL_DIR.glob("*.webp"):
-        stem_key = "".join(ch for ch in thumbnail.stem if ch.isalnum())
-        if stem_key and stem_key in name_key:
-            return thumbnail
-
-    return None
+    art_name = get_race_art_name(key, stage.get("name", ""))
+    return _resolve_path(RACE_THUMBNAIL_DIR / f"{art_name}.webp")
 
 
 def _load_image(
