@@ -96,7 +96,7 @@ SKILL_TAG_OPTIONS = [
     ("all", "ทั้งหมด"),
     ("corner", "สกิลทางโค้ง"),
     ("straight", "สกิลทางตรง"),
-    ("uphill", "สกินขึ้นเนิน"),
+    ("uphill", "สกิลขึ้นเนิน"),
     ("downhill", "สกิลลงเนิน"),
     ("velocity", "เพิ่มความเร็ว"),
     ("acceleration", "เพิ่มความเร่ง"),
@@ -117,136 +117,103 @@ SKILL_TAG_OPTIONS = [
 # skill can be used; detail describes its effect or activation characteristic.
 # The game still evaluates the original trigger/tags fields.
 SKILL_APTITUDE_OPTIONS = [
-    ("all", "All aptitudes"),
-    ("turf", "Turf"),
-    ("dirt", "Dirt"),
-    ("sprint", "Sprint"),
-    ("mile", "Mile"),
-    ("medium", "Medium"),
-    ("long", "Long"),
-    ("front", "Front"),
-    ("pace", "Pace"),
-    ("late", "Late"),
-    ("end", "End"),
+    ("all", "ทั้งหมด"),
+    ("turf", "สนามหญ้า"),
+    ("dirt", "สนามดิน"),
+    ("sprint", "ระยะสั้น"),
+    ("mile", "ระยะไมล์"),
+    ("medium", "ระยะกลาง"),
+    ("long", "ระยะไกล"),
+    ("front", "แผนวิ่ง Front"),
+    ("pace", "แผนวิ่ง Pace"),
+    ("late", "แผนวิ่ง Late"),
+    ("end", "แผนวิ่ง End"),
 ]
 
+# Detail lists what a skill does, worded like the effect text on its card.
 SKILL_DETAIL_OPTIONS = [
-    ("all", "All details"),
-    ("acceleration", "Acceleration"),
-    ("velocity", "Velocity"),
-    ("recovery", "Recovery"),
-    ("debuff", "Debuff"),
-    ("passive", "Passive"),
-    ("blind", "Blind"),
-    # ("unique", "Unique"),
-    ("concentration", "Concentration"),
-    ("vision", "Vision"),
-    ("positioning", "Positioning"),
-    ("corner", "Corner"),
-    ("straight", "Straight"),
-    ("final_corner", "Final corner"),
-    ("uphill", "Uphill"),
-    ("downhill", "Downhill"),
-    ("early_race", "Early race"),
-    ("mid_race", "Mid race"),
-    ("late_race", "Late race"),
-    ("lastspurt", "Last spurt"),
-    # ("front_position", "Front position"),
-    # ("middle_position", "Middle position"),
-    # ("back_position", "Back position"),
-    # ("front_blocked", "Front blocked"),
-    # ("target_ahead", "Target ahead"),
-    # ("target_behind", "Target behind"),
-    # ("nearby_uma", "Nearby Uma"),
-    # ("followed", "Being followed"),
-    # ("stability", "Stability"),
-    ("cap_boost", "Cap boost"),
-    # ("blocked", "Blocked"),
-    ("burst", "Dice"),
-    # ("sustain", "Sustain"),
-    ("power", "Power"),
-    ("stamina", "Stamina"),
-    # ("mindgame", "Mind game"),
+    ("all", "ทุกผลของสกิล"),
+    ("velocity", "เพิ่มผลรวมการวิ่ง"),
+    ("roll_bonus", "เพิ่มโบนัสคะแนนทอย"),
+    ("acceleration", "เร่งความเร็วปัจจุบัน"),
+    ("speed_cap", "เพิ่มเพดานความเร็ว"),
+    ("burst", "เพิ่มจำนวนลูกเต๋า"),
+    ("cap_boost", "เพิ่มแต้มสูงสุด/ขั้นต่ำลูกเต๋า"),
+    ("stats", "เพิ่ม Stats ในการแข่ง"),
+    ("recovery", "ฟื้นฟู Stamina"),
+    ("vision", "เพิ่มระยะ In Pack"),
+    ("positioning", "เปลี่ยนเลน"),
+    ("speed_down", "ลด CurrentSpeed เป้าหมาย"),
+    ("stamina_drain", "ลด Stamina เป้าหมาย"),
+    ("blind", "ลดระยะ In Pack ศัตรู"),
+    ("rush", "บังคับเป้าหมายใช้ Rush"),
 ]
 
-_DETAIL_KEYS = {key for key, _ in SKILL_DETAIL_OPTIONS if key != "all"}
 _STYLE_TO_APTITUDE = {"Front": "front", "Pace": "pace", "Late": "late", "End": "end"}
-_ICON_TO_DETAIL = {
-    "Acceleration": "acceleration",
-    "Acceleration_rare": "acceleration",
-    "acceleration": "acceleration",
-    "UniqueAcceleration": "acceleration",
-    "Velocity": "velocity",
-    "Velocity_rare": "velocity",
-    "velocity": "velocity",
-    "UniqueVelocity": "velocity",
-    "Recovery": "recovery",
-    "Recovery_rare": "recovery",
-    "UniqueRecovery": "recovery",
-    "stamina": "recovery",
-    "Passive": "passive",
-    "Passive_rare": "passive",
-    "Concentration": "concentration",
-    "Concentration_rare": "concentration",
-    "LookUp": "vision",
-    "LookUp_rare": "vision",
-    "DecreaseVelocity": "debuff",
-    "DecreaseVelocity_rare": "debuff",
-    "ReduceSTA": "debuff",
-    "ReduceSTA_rare": "debuff",
-    "Blind": "debuff",
-    "Blind_rare": "debuff",
+_EFFECT_TO_DETAIL = {
+    "modify_velocity": {"velocity"},
+    "add_race_velocity_bonus": {"roll_bonus"},
+    "modify_current_speed": {"acceleration"},
+    "modify_speed_cap": {"speed_cap"},
+    "add_d": {"burst"},
+    "add_kh": {"burst"},
+    "add_dkh": {"burst"},
+    "cap_floor": {"cap_boost"},
+    "modify_roll_cap_floor": {"cap_boost"},
+    "modify_roll_floor": {"cap_boost"},
+    "modify_race_stats": {"stats"},
+    # Healing always applies to the user, whatever the skill targets.
+    "recover_stamina": {"recovery"},
+    "self_heal_stamina": {"recovery"},
+    "modify_gold_range": {"vision"},
+    "modify_gold_lane_range": {"vision"},
+    "resolve_pending_lane_now": {"positioning"},
+    "modify_enemy_gold_range": {"blind"},
+    "modify_enemy_gold_lane_range": {"blind"},
+    "force_rush": {"rush"},
 }
 
 
+def _effect_categories(effect: dict, targets_self: bool) -> set[str]:
+    """Categories describing what one effect actually does in a race."""
+    effect_type = effect.get("type")
+    value = effect.get("value") or 0
+
+    # These three depend on who is affected or on the sign of the value.
+    if effect_type == "modify_current_speed_delta":
+        return {"acceleration"} if value > 0 else {"speed_down"}
+    if effect_type == "modify_roll_cap":
+        return {"cap_boost"} if value > 0 else set()
+    if effect_type == "reduce_stamina":
+        return set() if targets_self else {"stamina_drain"}
+    return _EFFECT_TO_DETAIL.get(effect_type, set())
+
+
 def get_skill_category_groups(skill: dict) -> dict[str, list[str]]:
-    """Return stable aptitude/detail categories for a skill preset."""
+    """Return stable aptitude/detail categories for a skill preset.
+
+    Categories come from effects and trigger rather than from ``tags``, which
+    drive game rules and AI scoring.
+    """
     trigger = skill.get("trigger", {})
-    tags = {str(tag).lower() for tag in skill.get("tags", [])}
+    effects = skill.get("effects", [])
     aptitude = set()
     detail = set()
 
-    track = str(trigger.get("track", "")).lower()
-    if track in {"turf", "dirt"}:
-        aptitude.add(track)
-    distance = str(trigger.get("distance_type", "")).lower()
-    if distance in {"sprint", "mile", "medium", "long"}:
-        aptitude.add(distance)
-    style = _STYLE_TO_APTITUDE.get(trigger.get("style"))
-    if style:
-        aptitude.add(style)
+    for source in (trigger, *((effect.get("condition") or {}) for effect in effects)):
+        track = str(source.get("track", "")).lower()
+        if track in {"turf", "dirt"}:
+            aptitude.add(track)
+        distance = str(source.get("distance_type", "")).lower()
+        if distance in {"sprint", "mile", "medium", "long"}:
+            aptitude.add(distance)
+        style = _STYLE_TO_APTITUDE.get(source.get("style"))
+        if style:
+            aptitude.add(style)
 
-    for effect in skill.get("effects", []):
-        condition = effect.get("condition") or {}
-        condition_track = str(condition.get("track", "")).lower()
-        if condition_track in {"turf", "dirt"}:
-            aptitude.add(condition_track)
-        condition_distance = str(condition.get("distance_type", "")).lower()
-        if condition_distance in {"sprint", "mile", "medium", "long"}:
-            aptitude.add(condition_distance)
-        condition_style = _STYLE_TO_APTITUDE.get(condition.get("style"))
-        if condition_style:
-            aptitude.add(condition_style)
-    detail_aliases = {
-        "start": "early_race",
-        "last_spurt": "lastspurt",
-        "straightaway": "straight",
-        "mid_late": "late_race",
-    }
-    for tag in tags:
-        normalized = detail_aliases.get(tag, tag)
-        if normalized in _DETAIL_KEYS:
-            detail.add(normalized)
-    path_detail = {1: "straight", 2: "corner", 3: "uphill", 4: "downhill"}.get(
-        trigger.get("path_type")
-    )
-    if path_detail:
-        detail.add(path_detail)
-    if trigger.get("lastspurt"):
-        detail.add("lastspurt")
-    icon_detail = _ICON_TO_DETAIL.get(skill.get("icon"))
-    if icon_detail:
-        detail.add(icon_detail)
+    targets_self = skill.get("target", {}).get("scope", "self") == "self"
+    for effect in effects:
+        detail |= _effect_categories(effect, targets_self)
 
     return {
         "aptitude": [key for key, _ in SKILL_APTITUDE_OPTIONS if key in aptitude],

@@ -166,6 +166,11 @@ def _canonical_skill_tags(skill: dict) -> list[str]:
         if condition_style in {"front", "pace", "late", "end"}:
             tags.add(condition_style)
 
+    # A skill that only targets its user is not a debuff: any STA it spends is a
+    # cost, and the NoDebuff rule must not block it.
+    if scope in (None, "self"):
+        tags.discard("debuff")
+
     return sorted(tags, key=lambda tag: (_TAG_ORDER_INDEX.get(tag, len(_TAG_ORDER)), tag))
 
 

@@ -23,6 +23,7 @@ class RaceHistoryTrainerTests(unittest.TestCase):
                 trainer_id TEXT, trainer_name TEXT, participant_type TEXT, running_style TEXT,
                 final_rank INTEGER, final_score INTEGER, snapshot_json TEXT);
             CREATE TABLE profile_presets (user_id TEXT, profile_type TEXT, name TEXT);
+            CREATE TABLE players (user_id INTEGER PRIMARY KEY, username TEXT);
             CREATE TABLE race_participant_turns (race_id TEXT, turn_number INTEGER, position INTEGER, participant_id TEXT);
             CREATE TABLE race_participant_actions (race_id TEXT, turn_number INTEGER, action_id INTEGER);
             INSERT INTO race_history VALUES ('r1', 'race', '2026-01-01', 'practice', 0);
@@ -40,9 +41,17 @@ class RaceHistoryTrainerTests(unittest.TestCase):
             detail = race_history.get_race_by_id("r1")
             history = race_history.get_participant_history(column="uma_id", value="u1", is_admin=True)
             races = race_history.list_race_history(is_admin=True)
-        self.assertEqual([p["trainer_name"] for p in detail["participants"]], ["Current Trainer Name", "Snapshot Name", None])
+        self.assertEqual([p["trainer_name"] for p in detail["participants"]], ["Current Trainer Name", "Current Trainer Name", None])
         self.assertEqual(history[0]["trainer_name"], "Current Trainer Name")
         self.assertEqual(races[0]["winner_trainer_name"], "Current Trainer Name")
+
+        conn.executescript("INSERT INTO players VALUES (1, 'account_uma'); INSERT INTO players VALUES (9, 'account_trainer');")
+        conn.execute("UPDATE race_participants SET uma_id = '1', trainer_id = '9' WHERE participant_id = 'u1'")
+        with patch.object(race_history, "database_connection", connection):
+            winner = race_history.get_race_by_id("r1")["participants"][0]
+            listed = race_history.list_race_history(is_admin=True)[0]
+        self.assertEqual((winner["uma_name"], winner["trainer_name"]), ("account_uma", "account_trainer"))
+        self.assertEqual((listed["winner_name"], listed["winner_trainer_name"]), ("account_uma", "account_trainer"))
 
 
 class RaceHistoryVisibilityTests(unittest.TestCase):
@@ -57,6 +66,7 @@ class RaceHistoryVisibilityTests(unittest.TestCase):
                 trainer_id TEXT, trainer_name TEXT, participant_type TEXT, running_style TEXT,
                 final_rank INTEGER, final_score INTEGER, snapshot_json TEXT);
             CREATE TABLE profile_presets (user_id TEXT, profile_type TEXT, name TEXT);
+            CREATE TABLE players (user_id INTEGER PRIMARY KEY, username TEXT);
             INSERT INTO race_history VALUES ('off', 's1', 'race', '2026-01-02', 'official', 0);
             INSERT INTO race_history VALUES ('prac', 's1', 'race', '2026-01-01', 'practice', 0);
             INSERT INTO race_participants VALUES ('off', '10', '10', 'Uma A', '90', NULL, 'uma', 'Pace', 1, 100, '{}');

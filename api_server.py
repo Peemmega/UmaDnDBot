@@ -2837,7 +2837,7 @@ def api_get_skill_tags():
 
 @app.get("/skills/categories")
 def api_get_skill_categories():
-    """Category metadata for the two skill-library filters."""
+    """Category metadata for the skill-library filters."""
     return {
         "aptitude": [
             {"value": value, "label": label}

@@ -104,6 +104,18 @@ def _json(value: Any) -> str:
     return json.dumps(value, ensure_ascii=False, default=str, separators=(",", ":"))
 
 
+# Names shown for past races follow the account username; the recorded name only
+# covers mobs, presets and accounts that no longer exist.
+_UMA_NAME_SQL = """COALESCE((SELECT NULLIF(account.username, '') FROM players account
+                      WHERE account.user_id = CAST(p.uma_id AS INTEGER)), p.uma_name)"""
+# Trainers go by the name on their trainer profile, not the login username.
+_TRAINER_NAME_SQL = """COALESCE((SELECT NULLIF(preset.name, '') FROM profile_presets preset
+                   WHERE preset.user_id = p.trainer_id AND preset.profile_type = 'trainer'),
+                  NULLIF(p.trainer_name, ''),
+                  (SELECT NULLIF(account.username, '') FROM players account
+                   WHERE account.user_id = CAST(p.trainer_id AS INTEGER)))"""
+
+
 def _participant_identity(player_id, player: dict) -> dict:
     is_mob = bool(player.get("is_mob")) or str(player_id).startswith("mob_")
     persistent_uma = not is_mob and not player.get("using_mob_preset")
@@ -609,9 +621,8 @@ def get_race_by_id(race_id: str) -> dict | None:
         participants = [
             dict(row)
             for row in cursor.execute(
-                """SELECT p.*, COALESCE(NULLIF(p.trainer_name, ''),
-                           (SELECT NULLIF(preset.name, '') FROM profile_presets preset
-                            WHERE preset.user_id = p.trainer_id AND preset.profile_type = 'trainer')) AS resolved_trainer_name
+                f"""SELECT p.*, {_UMA_NAME_SQL} AS resolved_uma_name,
+                           {_TRAINER_NAME_SQL} AS resolved_trainer_name
                    FROM race_participants p WHERE p.race_id = ?
                    ORDER BY p.final_rank ASC, p.participant_id ASC""",
                 (race_id,),
@@ -632,6 +643,7 @@ def get_race_by_id(race_id: str) -> dict | None:
             ).fetchall()
         ]
     for row in participants:
+        row["uma_name"] = row.pop("resolved_uma_name")
         row["trainer_name"] = row.pop("resolved_trainer_name")
         _decode(row, "snapshot_json")
         row["snapshot"] = _hydrate_participant_snapshot(row.get("snapshot"))
@@ -697,13 +709,11 @@ def list_race_history(
                          WHERE p.race_id = h.race_id
                          ORDER BY p.final_rank ASC, p.final_score DESC, p.participant_id ASC
                          LIMIT 1) AS winner_id,
-                       (SELECT p.uma_name FROM race_participants p
+                       (SELECT {_UMA_NAME_SQL} FROM race_participants p
                          WHERE p.race_id = h.race_id
                          ORDER BY p.final_rank ASC, p.final_score DESC, p.participant_id ASC
                          LIMIT 1) AS winner_name,
-                       (SELECT COALESCE(NULLIF(p.trainer_name, ''),
-                                  (SELECT NULLIF(preset.name, '') FROM profile_presets preset
-                                   WHERE preset.user_id = p.trainer_id AND preset.profile_type = 'trainer'))
+                       (SELECT {_TRAINER_NAME_SQL}
                          FROM race_participants p
                          WHERE p.race_id = h.race_id
                          ORDER BY p.final_rank ASC, p.final_score DESC, p.participant_id ASC
@@ -772,10 +782,8 @@ def get_participant_history(
         params.extend(visibility_params)
     with database_connection() as conn:
         rows = conn.execute(
-            f"""SELECT h.*, p.participant_id, p.uma_id, p.uma_name, p.trainer_id,
-                       COALESCE(NULLIF(p.trainer_name, ''),
-                           (SELECT NULLIF(preset.name, '') FROM profile_presets preset
-                            WHERE preset.user_id = p.trainer_id AND preset.profile_type = 'trainer')) AS trainer_name,
+            f"""SELECT h.*, p.participant_id, p.uma_id, {_UMA_NAME_SQL} AS uma_name, p.trainer_id,
+                       {_TRAINER_NAME_SQL} AS trainer_name,
                        p.participant_type, p.running_style,
                        p.final_rank, p.final_score
                 FROM race_participants p JOIN race_history h ON h.race_id = p.race_id
@@ -792,8 +800,8 @@ def get_course_leaderboard(
     """One best official score per persistent Uma for the course."""
     with database_connection() as conn:
         rows = conn.execute(
-            """WITH ranked AS (
-                    SELECT p.uma_id AS user_id, p.uma_name AS username,
+            f"""WITH ranked AS (
+                    SELECT p.uma_id AS user_id, {_UMA_NAME_SQL} AS username,
                            p.final_score AS best_score, p.running_style AS style,
                            h.finished_at AS updated_at, h.record_type,
                            ROW_NUMBER() OVER (
